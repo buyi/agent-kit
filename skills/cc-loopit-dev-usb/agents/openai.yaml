@@ -1,0 +1,5 @@
+interface:
+  display_name: /dev-usb
+  short_description: Claude 兼容入口：启动 USB 真机调试 Metro（自动 adb reverse / iproxy 转发 8081）
+policy:
+  allow_implicit_invocation: false

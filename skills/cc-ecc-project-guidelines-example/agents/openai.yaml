@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:project-guidelines-example
+  short_description: Claude 兼容入口：Project Guidelines Skill (Example)
+policy:
+  allow_implicit_invocation: false

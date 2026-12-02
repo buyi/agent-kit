@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:security-review
+  short_description: 'Claude 兼容入口：Use this skill when adding authentication, handling '
+policy:
+  allow_implicit_invocation: false

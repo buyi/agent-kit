@@ -1,0 +1,5 @@
+interface:
+  display_name: /connectonion:aaron-review-my-code
+  short_description: Claude 兼容入口：Get reviewed by Aaron (ConnectOnion creator) - Princ
+policy:
+  allow_implicit_invocation: false

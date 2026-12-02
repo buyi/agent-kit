@@ -1,0 +1,22 @@
+{
+  "source": "commit-commands@claude-code-plugins/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/commit-commands/1.0.0/commands/commit.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/commit-commands/1.0.0/commands/commit.md",
+  "relative": "commit",
+  "source_name": "commit",
+  "original": "/commit-commands:commit",
+  "description": "Create a git commit",
+  "sha256": "d1acbc2bf0c50164f48d6bda872de6a343cd9390954ce903c3431c3119e7f8c4",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/commit-commands/1.0.0",
+  "source_base": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/commit-commands/1.0.0/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-git-commit",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-git-commit/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-git-commit/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Loopit RN Architecture"
+  short_description: "Scaffold and audit Loopit RN slices"
+  default_prompt: "Use $loopit-rn-architecture to scaffold a Loopit RN feature and audit its layer dependencies."

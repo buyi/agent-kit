@@ -1,0 +1,22 @@
+{
+  "source": "loopit-commands",
+  "kind": "command",
+  "path": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi/maestro-test.md",
+  "realpath": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi/maestro-test.md",
+  "relative": "buyi/maestro-test",
+  "source_name": "maestro-test",
+  "original": "/buyi:maestro-test",
+  "description": "运行单次 Maestro UI 测试并报告结果",
+  "sha256": "68210102b0bf19b5f25152845a3259d7f827c8f5ab32f409210f03eac626d2e3",
+  "repository": "/Users/buyi/yongyue/leap_loopit_rn",
+  "plugin_root": null,
+  "source_base": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-loopit-buyi-maestro-test",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-buyi-maestro-test/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-buyi-maestro-test/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

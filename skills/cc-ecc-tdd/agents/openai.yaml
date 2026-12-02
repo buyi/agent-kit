@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:tdd
+  short_description: Claude 兼容入口：Enforce test-driven development workflow. Scaffold i
+policy:
+  allow_implicit_invocation: false

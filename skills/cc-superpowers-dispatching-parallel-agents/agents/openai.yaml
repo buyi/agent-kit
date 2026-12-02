@@ -1,0 +1,5 @@
+interface:
+  display_name: /superpowers:dispatching-parallel-agents
+  short_description: Claude 兼容入口：Use when facing 2+ independent tasks that can be wor
+policy:
+  allow_implicit_invocation: false

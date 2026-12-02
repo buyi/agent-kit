@@ -1,0 +1,22 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/loopit-verify-ios/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/loopit-verify-ios/SKILL.md",
+  "relative": "loopit-verify-ios",
+  "source_name": "loopit-verify-ios",
+  "original": "/loopit-verify-ios",
+  "description": "用 iOS 模拟器/真机验证 Loopit 图片与头像渲染（SmartCachedImage 的 [imgchk] dev 日志 + scripts/verify-images.mjs + xcrun simctl 遍历各场景路由）。Android 版走 loopit-verify。触发：iOS 图片验收 / iOS 真机验证图片 / 模拟器验证 SmartCachedImage / simctl 抓图片日志 / loopit-verify-ios。",
+  "sha256": "c4a3645053cb325d8e649f558721369eec759145371e51cc493d1790b738b6af",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/loopit-verify-ios",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-loopit-verify-ios",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-verify-ios/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-verify-ios/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

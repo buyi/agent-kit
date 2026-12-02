@@ -1,0 +1,22 @@
+{
+  "source": "superpowers@superpowers-marketplace/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/systematic-debugging/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/systematic-debugging/SKILL.md",
+  "relative": "systematic-debugging",
+  "source_name": "systematic-debugging",
+  "original": "/superpowers:systematic-debugging",
+  "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+  "sha256": "3b20719eca4f0461cb51a195221320d775dcf03b6859271066a03a5132a6ce7a",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/systematic-debugging",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-superpowers-systematic-debugging",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-systematic-debugging/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-systematic-debugging/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

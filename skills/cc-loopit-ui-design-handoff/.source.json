@@ -1,0 +1,22 @@
+{
+  "source": "loopit-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/yongyue/leap_loopit_rn/.claude/skills/ui-design-handoff/SKILL.md",
+  "realpath": "/Users/buyi/yongyue/leap_loopit_rn/.claude/skills/ui-design-handoff/SKILL.md",
+  "relative": "ui-design-handoff",
+  "source_name": "ui-design-handoff",
+  "original": "/ui-design-handoff",
+  "description": "视觉验收 + 双平台截图 + 录像 + 飞书推送给设计师。手动触发命中视觉验收/设计验收/发设计师/给设计/还原度达标/通过验收/handoff/visual acceptance/send to designer 等关键词；自动触发由 ui-fidelity-check 评分 ≥96% 时链入。判断不准就触发。",
+  "sha256": "8797513781c963be29f9e0b0d2610088a2b0679c01aac28384292d8000974896",
+  "repository": "/Users/buyi/yongyue/leap_loopit_rn",
+  "plugin_root": null,
+  "source_base": "/Users/buyi/yongyue/leap_loopit_rn/.claude/skills/ui-design-handoff",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-loopit-ui-design-handoff",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-ui-design-handoff/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-ui-design-handoff/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

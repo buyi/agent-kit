@@ -1,0 +1,22 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/buyi/lib-select/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/buyi/lib-select/SKILL.md",
+  "relative": "buyi/lib-select",
+  "source_name": "lib-select",
+  "original": "/buyi:lib-select",
+  "description": "Use when selecting third-party libraries, comparing tech solutions, or making technology decisions",
+  "sha256": "e2b03e8eb450e8623667ba6a4df95a7dc76d0e89df6a4f0cb9fe01056c7848de",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/buyi/lib-select",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-buyi-lib-select-guide",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-lib-select-guide/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-lib-select-guide/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,22 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/buyi/hello-world/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/buyi/hello-world/SKILL.md",
+  "relative": "buyi/hello-world",
+  "source_name": "hello-world",
+  "original": "/buyi:hello-world",
+  "description": "Use when user says hello, hi, greets, or asks for a greeting",
+  "sha256": "9509fe087f7fe1072a0a550f404fc9fa844c8b8a6940bfad035b8100963e6f89",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/buyi/hello-world",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-buyi-hello-world-guide",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-hello-world-guide/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-hello-world-guide/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,5 @@
+interface:
+  display_name: /superpowers:writing-skills
+  short_description: Claude 兼容入口：Use when creating new skills, editing existing skill
+policy:
+  allow_implicit_invocation: false

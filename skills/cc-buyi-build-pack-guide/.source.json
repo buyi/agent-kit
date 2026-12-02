@@ -1,0 +1,22 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/buyi/build-pack/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/buyi/build-pack/SKILL.md",
+  "relative": "buyi/build-pack",
+  "source_name": "build-pack",
+  "original": "/buyi:build-pack",
+  "description": "Use when building, packaging, or preparing for deployment",
+  "sha256": "dff393ae4a1ceaf213fa5de2b5c7c43307e9189bbc0a23fbcfd6aa191bc409ed",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/buyi/build-pack",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-buyi-build-pack-guide",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-build-pack-guide/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-build-pack-guide/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

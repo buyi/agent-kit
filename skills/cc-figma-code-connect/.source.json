@@ -1,0 +1,24 @@
+{
+  "source": "figma@claude-plugins-official/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/claude-plugins-official/figma/2.2.111/skills/figma-code-connect/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/claude-plugins-official/figma/2.2.111/skills/figma-code-connect/SKILL.md",
+  "relative": "figma-code-connect",
+  "source_name": "figma-code-connect",
+  "original": "/figma:figma-code-connect",
+  "description": "Creates and maintains Figma Code Connect template files that map Figma components to code snippets. Use when the user mentions Code Connect, Figma component mapping, design-to-code translation, or asks to create/update .figma.ts or .figma.js files.",
+  "sha256": "87af3996edb167d6aa3c044cb1bbb6a0d8e2d631c731bb896b1e1e8669640415",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/claude-plugins-official/figma/2.2.111",
+  "source_base": "/Users/buyi/.claude/plugins/cache/claude-plugins-official/figma/2.2.111/skills/figma-code-connect",
+  "status": "adapter_dependency",
+  "reason": "codex_adapter",
+  "target_name": "cc-figma-code-connect",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-figma-code-connect/SKILL.md",
+  "dependencies": [
+    "Figma MCP/plugin connection"
+  ],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-figma-code-connect/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,22 @@
+{
+  "source": "superpowers@superpowers-marketplace/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/using-superpowers/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/using-superpowers/SKILL.md",
+  "relative": "using-superpowers",
+  "source_name": "using-superpowers",
+  "original": "/superpowers:using-superpowers",
+  "description": "Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions",
+  "sha256": "918562bbba1c73d1407c50de77a92eeaa6930508bdb57a64324d7d508a9069e1",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/using-superpowers",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-superpowers-using-superpowers",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-using-superpowers/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-using-superpowers/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,22 @@
+{
+  "source": "superpowers-developing-for-claude-code@superpowers-marketplace/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-developing-for-claude-code/0.3.1/skills/working-with-claude-code/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-developing-for-claude-code/0.3.1/skills/working-with-claude-code/SKILL.md",
+  "relative": "working-with-claude-code",
+  "source_name": "working-with-claude-code",
+  "original": "/superpowers-developing-for-claude-code:working-with-claude-code",
+  "description": "Use when working with Claude Code CLI, plugins, hooks, MCP servers, skills, configuration, or any Claude Code feature - provides comprehensive official documentation for all aspects of Claude Code",
+  "sha256": "6c40b4ff8d100ae60dbc33d23605fba015f38f80a5694fb00167ee093958d186",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-developing-for-claude-code/0.3.1",
+  "source_base": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-developing-for-claude-code/0.3.1/skills/working-with-claude-code",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-superpowers-claude-working-with-claude-code",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-claude-working-with-claude-code/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-claude-working-with-claude-code/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,24 @@
+{
+  "source": "figma@claude-plugins-official/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/claude-plugins-official/figma/2.2.111/skills/figma-generative-plugins/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/claude-plugins-official/figma/2.2.111/skills/figma-generative-plugins/SKILL.md",
+  "relative": "figma-generative-plugins",
+  "source_name": "figma-generative-plugins",
+  "original": "/figma:figma-generative-plugins",
+  "description": "**MANDATORY prerequisite** — load this skill before calling `create_generative_plugin` or `update_generative_plugin`. Use when the user asks to create, author, change, fix, or extend a reusable generative Figma plugin.",
+  "sha256": "b97eb184a1f6b6545f3b8266a4d1a1e29304888904db7daed2864b9fd036b124",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/claude-plugins-official/figma/2.2.111",
+  "source_base": "/Users/buyi/.claude/plugins/cache/claude-plugins-official/figma/2.2.111/skills/figma-generative-plugins",
+  "status": "adapter_dependency",
+  "reason": "codex_adapter",
+  "target_name": "cc-figma-generative-plugins",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-figma-generative-plugins/SKILL.md",
+  "dependencies": [
+    "Figma MCP/plugin connection"
+  ],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-figma-generative-plugins/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,22 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/synced/21f7bd10-1532-4939-a093-14d4e9383901_4c929cc9-e1e7-448c-b44f-709327cfefd0/vps-static-site-deploy/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/synced/21f7bd10-1532-4939-a093-14d4e9383901_4c929cc9-e1e7-448c-b44f-709327cfefd0/vps-static-site-deploy/SKILL.md",
+  "relative": "synced/21f7bd10-1532-4939-a093-14d4e9383901_4c929cc9-e1e7-448c-b44f-709327cfefd0/vps-static-site-deploy",
+  "source_name": "vps-static-site-deploy",
+  "original": "/synced:21f7bd10-1532-4939-a093-14d4e9383901_4c929cc9-e1e7-448c-b44f-709327cfefd0:vps-static-site-deploy",
+  "description": "把一个静态站部署到自己的 DigitalOcean VPS（nginx）并挂到 Cloudflare 上，含无 SSH 时走 DO 网页控制台传文件、DNS/SSL、Search Console、Umami、Email Routing 的完整收尾。",
+  "sha256": "e61cfd43980198201cf2cf45610f9c86a96e4c4433ea791c14d263347500893d",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/synced/21f7bd10-1532-4939-a093-14d4e9383901_4c929cc9-e1e7-448c-b44f-709327cfefd0/vps-static-site-deploy",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-synced-vps-static-site-deploy",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-synced-vps-static-site-deploy/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-synced-vps-static-site-deploy/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

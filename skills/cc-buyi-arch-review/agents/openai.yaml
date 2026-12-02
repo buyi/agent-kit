@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:arch-review
+  short_description: Claude 兼容入口：设计文档 vs 代码实现的结构化审计：抽设计契约 → 扫耦合/分层/铁律 → 出问题清单 → 一项一项过
+policy:
+  allow_implicit_invocation: false

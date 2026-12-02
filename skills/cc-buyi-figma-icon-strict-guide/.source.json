@@ -1,0 +1,22 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/buyi/figma-icon-strict/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/buyi/figma-icon-strict/SKILL.md",
+  "relative": "buyi/figma-icon-strict",
+  "source_name": "figma-icon-strict",
+  "original": "/buyi:figma-icon-strict",
+  "description": "Strict variant of figma-mcp-restore. Same cross-platform layout (safe areas, full-width column, flex chrome, Hero cover) + Figma MCP extraction (§8 metadata geometry, naming rules), PLUS §10.5 hard rule — every icon / small vector must be exported from Figma as a static SVG and stored under assets/icons; bans third-party icon libraries (lucide / heroicons / material-symbols / fontawesome / feather / tabler / phosphor / bootstrap-icons / icon fonts), emoji-as-icon, hand-drawn approximations, and any leftover figma-alpha-api.s3.* / figma.com/* asset URLs in code. Ignore StatusBar and Tab Bar—do not implement on pages. Use for Figma URLs, design-to-code, or component extraction whenever icon source-of-truth must come from Figma.",
+  "sha256": "8df68da8157be661cfbed44ed0b47b5c0cd80086f049195c86bd34046f487568",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/buyi/figma-icon-strict",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-buyi-figma-icon-strict-guide",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-figma-icon-strict-guide/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-figma-icon-strict-guide/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

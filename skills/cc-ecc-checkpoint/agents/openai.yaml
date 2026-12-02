@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:checkpoint
+  short_description: Claude 兼容入口：Checkpoint Command
+policy:
+  allow_implicit_invocation: false

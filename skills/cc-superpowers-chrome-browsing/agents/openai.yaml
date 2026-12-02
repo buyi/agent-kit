@@ -1,0 +1,5 @@
+interface:
+  display_name: /superpowers-chrome:browsing
+  short_description: Claude 兼容入口：Use when you need direct browser control - teaches C
+policy:
+  allow_implicit_invocation: false

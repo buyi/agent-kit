@@ -1,0 +1,22 @@
+{
+  "source": "loopit-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/yongyue/leap_loopit_rn/.claude/skills/loopit-global-motion-rules/SKILL.md",
+  "realpath": "/Users/buyi/yongyue/leap_loopit_rn/.claude/skills/loopit-global-motion-rules/SKILL.md",
+  "relative": "loopit-global-motion-rules",
+  "source_name": "loopit-global-motion-rules",
+  "original": "/loopit-global-motion-rules",
+  "description": "用于 Loopit RN 项目中任何动效、全局动效规则、动画曲线、动画时长、页面侧拉/返回、push/pop、底部面板、半屏面板、bottom sheet、gorhom sheet、弹窗、确认弹窗、alert/dialog、权限引导、Toast/轻提示、popover/气泡、tab 切换、底 tab 反馈、reduceMotion、motion token、motion adapter 的设计、实现、迁移或 review。输出与说明必须使用中文，英文术语只作为代码/API alias。",
+  "sha256": "0d8d5ad5171a03e59f41de7fd880d93a77647bd8e5091b120ab861bb0f24038f",
+  "repository": "/Users/buyi/yongyue/leap_loopit_rn",
+  "plugin_root": null,
+  "source_base": "/Users/buyi/yongyue/leap_loopit_rn/.claude/skills/loopit-global-motion-rules",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-loopit-global-motion-rules",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-global-motion-rules/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-global-motion-rules/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

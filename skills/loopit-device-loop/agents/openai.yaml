@@ -1,0 +1,5 @@
+interface:
+  display_name: "已过期：Loopit Device Loop"
+  short_description: "历史流程入口已过期；新的 Loopit 设备验证请使用 device harness"
+policy:
+  allow_implicit_invocation: false

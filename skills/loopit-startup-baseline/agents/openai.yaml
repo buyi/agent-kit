@@ -1,0 +1,4 @@
+interface:
+  display_name: "Loopit 启动业务基线"
+  short_description: "记录 Android/iOS 桌面启动到首页的业务基线、完整日志范围与分步耗时"
+  default_prompt: "使用 $loopit-startup-baseline，按指定版本核对 Loopit 启动基线 Case，采集桌面图标到首页的日志与视觉证据，并分别报告平台覆盖、计时和收尾结果。"

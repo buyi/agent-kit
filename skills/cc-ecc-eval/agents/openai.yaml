@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:eval
+  short_description: Claude 兼容入口：Eval Command
+policy:
+  allow_implicit_invocation: false

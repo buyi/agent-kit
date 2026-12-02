@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/learn.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/learn.md",
+  "relative": "learn",
+  "source_name": "learn",
+  "original": "/everything-claude-code:learn",
+  "description": "/learn - Extract Reusable Patterns",
+  "sha256": "696c0a0aa3d5053ff3b383f167225fcc8dc8b91f1bc54fea2bf3826e830a70e8",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-learn",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-learn/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-learn/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

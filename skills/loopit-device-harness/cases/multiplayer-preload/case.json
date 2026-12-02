@@ -1,0 +1,28 @@
+{
+  "schema": "loopit-device-case/2",
+  "id": "multiplayer-playing-now-first-preload",
+  "target": {
+    "platform": "android",
+    "app": "com.seedleap.loopitapp.test",
+    "content": "01a0e8cd-30d6-7e3e-b55e-59a0049cb88d"
+  },
+  "conditions": ["off", "on"],
+  "reset": "Same installed APK; force-stop app and load the selected Metro JS bundle; Home > Multiplayer > Playing Now first item",
+  "actions": [
+    {"id": "open-first-playing-now", "intent": "Tap the first Playing Now game"}
+  ],
+  "checks": [
+    {
+      "id": "visualReady",
+      "afterAction": "open-first-playing-now",
+      "sources": ["log"],
+      "expect": {"op": "number", "unit": "ms", "derivedField": "visualReadyMs"}
+    },
+    {
+      "id": "target-visible",
+      "afterAction": "open-first-playing-now",
+      "sources": ["screenshot"],
+      "expect": {"op": "review"}
+    }
+  ]
+}

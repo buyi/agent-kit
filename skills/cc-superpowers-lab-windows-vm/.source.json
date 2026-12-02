@@ -1,0 +1,22 @@
+{
+  "source": "superpowers-lab@superpowers-marketplace/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-lab/0.5.0/skills/windows-vm/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-lab/0.5.0/skills/windows-vm/SKILL.md",
+  "relative": "windows-vm",
+  "source_name": "windows-vm",
+  "original": "/superpowers-lab:windows-vm",
+  "description": "Create, manage, or connect to a headless Windows 11 VM running in Docker with SSH access. Use when the user wants to spin up, stop, restart, or SSH into a Windows VM.",
+  "sha256": "7aa90971d3d049f0ddddc6972b40b219633c7bdbadde6572549638ab4adedfa4",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-lab/0.5.0",
+  "source_base": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-lab/0.5.0/skills/windows-vm",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-superpowers-lab-windows-vm",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-lab-windows-vm/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-lab-windows-vm/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

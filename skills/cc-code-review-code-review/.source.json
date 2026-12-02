@@ -1,0 +1,22 @@
+{
+  "source": "code-review@claude-code-plugins/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/code-review/1.0.0/commands/code-review.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/code-review/1.0.0/commands/code-review.md",
+  "relative": "code-review",
+  "source_name": "code-review",
+  "original": "/code-review:code-review",
+  "description": "Code review a pull request",
+  "sha256": "62bc0050bd620273533e29f048d5263e8e312da4980988e727b1615e46ec5f96",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/code-review/1.0.0",
+  "source_base": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/code-review/1.0.0/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-code-review-code-review",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-code-review-code-review/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-code-review-code-review/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

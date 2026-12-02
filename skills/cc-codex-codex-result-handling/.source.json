@@ -1,0 +1,24 @@
+{
+  "source": "codex@openai-codex/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/skills/codex-result-handling/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/skills/codex-result-handling/SKILL.md",
+  "relative": "codex-result-handling",
+  "source_name": "codex-result-handling",
+  "original": "/codex:codex-result-handling",
+  "description": "Internal guidance for presenting Codex helper output back to the user",
+  "sha256": "99fcbbebaeac1e1504b8adfba513bd5964e171414f6709034f3f980a1f2385a8",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6",
+  "source_base": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/skills/codex-result-handling",
+  "status": "adapter_dependency",
+  "reason": "codex_adapter",
+  "target_name": "cc-codex-codex-result-handling",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-codex-codex-result-handling/SKILL.md",
+  "dependencies": [
+    "original codex-companion CLI scripts; Claude-only gate flags do not port"
+  ],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-codex-codex-result-handling/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

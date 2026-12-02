@@ -1,0 +1,22 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/buyi/code-lint/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/buyi/code-lint/SKILL.md",
+  "relative": "buyi/code-lint",
+  "source_name": "code-lint",
+  "original": "/buyi:code-lint",
+  "description": "Use when checking code quality, linting, or formatting before commit",
+  "sha256": "12f72a8d3c2c1d3d58b4643929b277c339b309534a6c15e9346387e5fbbb1902",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/buyi/code-lint",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-buyi-code-lint-guide",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-code-lint-guide/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-code-lint-guide/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

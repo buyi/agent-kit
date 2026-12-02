@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:hello-world
+  short_description: 'Claude 兼容入口：Use when user says hello, hi, greets, or asks for a '
+policy:
+  allow_implicit_invocation: false

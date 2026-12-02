@@ -1,0 +1,24 @@
+{
+  "source": "loopit-commands",
+  "kind": "command",
+  "path": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi/ui-check.md",
+  "realpath": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi/ui-check.md",
+  "relative": "buyi/ui-check",
+  "source_name": "ui-check",
+  "original": "/buyi:ui-check",
+  "description": "UI 验证命令",
+  "sha256": "3889179661f47a27fb1008cf8e3efed5435a377d5639648835f824a62b7f59cf",
+  "repository": "/Users/buyi/yongyue/leap_loopit_rn",
+  "plugin_root": null,
+  "source_base": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi",
+  "status": "adapter_dependency",
+  "reason": "codex_adapter",
+  "target_name": "cc-loopit-buyi-ui-check",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-buyi-ui-check/SKILL.md",
+  "dependencies": [
+    "Chrome browser provider; map its real current API before use"
+  ],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-buyi-ui-check/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

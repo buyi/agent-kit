@@ -1,0 +1,23 @@
+{
+  "verification": "Codex skills/list, no model requests or workflow execution",
+  "results": [
+    {
+      "cwd": "/Users/buyi/yongyue/skill",
+      "total": 199,
+      "new_expected": 132,
+      "new_discovered": 132,
+      "missing": [],
+      "duplicate_new_entries": [],
+      "parse_errors": []
+    },
+    {
+      "cwd": "/Users/buyi/yongyue/leap_loopit_rn",
+      "total": 224,
+      "new_expected": 132,
+      "new_discovered": 132,
+      "missing": [],
+      "duplicate_new_entries": [],
+      "parse_errors": []
+    }
+  ]
+}

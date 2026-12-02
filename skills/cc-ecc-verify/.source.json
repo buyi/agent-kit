@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/verify.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/verify.md",
+  "relative": "verify",
+  "source_name": "verify",
+  "original": "/everything-claude-code:verify",
+  "description": "Verification Command",
+  "sha256": "22ad1cca29aa497327d466836e16604a9b4561c2fd6a293ec7ab5780f9966708",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-verify",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-verify/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-verify/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

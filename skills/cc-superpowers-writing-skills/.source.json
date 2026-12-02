@@ -1,0 +1,22 @@
+{
+  "source": "superpowers@superpowers-marketplace/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/writing-skills/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/writing-skills/SKILL.md",
+  "relative": "writing-skills",
+  "source_name": "writing-skills",
+  "original": "/superpowers:writing-skills",
+  "description": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
+  "sha256": "f01f666a4426ce800d40649704104c252e6607c196656e5ce6a28e9f51650f3a",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/writing-skills",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-superpowers-writing-skills",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-writing-skills/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-writing-skills/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

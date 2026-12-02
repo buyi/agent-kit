@@ -1,0 +1,24 @@
+{
+  "source": "codex@openai-codex/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/commands/result.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/commands/result.md",
+  "relative": "result",
+  "source_name": "result",
+  "original": "/codex:result",
+  "description": "Show the stored final output for a finished Codex job in this repository",
+  "sha256": "2d996b04f51c6618e76fa142524a0cdf42ccf04fb70cd65bdc74f237de00873d",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6",
+  "source_base": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/commands",
+  "status": "adapter_dependency",
+  "reason": "codex_adapter",
+  "target_name": "cc-codex-result",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-codex-result/SKILL.md",
+  "dependencies": [
+    "original codex-companion CLI scripts; Claude-only gate flags do not port"
+  ],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-codex-result/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

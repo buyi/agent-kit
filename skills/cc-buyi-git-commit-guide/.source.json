@@ -1,0 +1,22 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/buyi/git-commit/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/buyi/git-commit/SKILL.md",
+  "relative": "buyi/git-commit",
+  "source_name": "git-commit",
+  "original": "/buyi:git-commit",
+  "description": "Git 提交信息规范",
+  "sha256": "c512b855992d30ef8d0292420c94ec693beef558404ed9377c4d525f2cfc96c3",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/buyi/git-commit",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-buyi-git-commit-guide",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-git-commit-guide/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-git-commit-guide/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,5 @@
+interface:
+  display_name: /codex:rescue
+  short_description: 'Claude 兼容入口：Delegate investigation, an explicit fix request, or '
+policy:
+  allow_implicit_invocation: false

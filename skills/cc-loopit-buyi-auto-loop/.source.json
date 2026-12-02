@@ -1,0 +1,22 @@
+{
+  "source": "loopit-commands",
+  "kind": "command",
+  "path": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi/auto-loop.md",
+  "realpath": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi/auto-loop.md",
+  "relative": "buyi/auto-loop",
+  "source_name": "auto-loop",
+  "original": "/buyi:auto-loop",
+  "description": "自动循环执行任务直到达成验收标准。用户只需提供目标、验收标准、最大重试次数，agent 自主完成。",
+  "sha256": "e9743877bd26e418b2ae1b85520aa10239ad41b670615e181e508f2085916515",
+  "repository": "/Users/buyi/yongyue/leap_loopit_rn",
+  "plugin_root": null,
+  "source_base": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-loopit-buyi-auto-loop",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-buyi-auto-loop/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-buyi-auto-loop/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

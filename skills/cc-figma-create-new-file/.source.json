@@ -1,0 +1,24 @@
+{
+  "source": "figma@claude-plugins-official/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/claude-plugins-official/figma/2.2.111/skills/figma-create-new-file/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/claude-plugins-official/figma/2.2.111/skills/figma-create-new-file/SKILL.md",
+  "relative": "figma-create-new-file",
+  "source_name": "figma-create-new-file",
+  "original": "/figma:figma-create-new-file",
+  "description": "**MANDATORY prerequisite** — you MUST invoke this skill BEFORE every `create_new_file` tool call. NEVER call `create_new_file` directly without loading this skill first. Trigger whenever the user wants a new blank Figma file — a new design, FigJam, or Slides file — or when you need a fresh file before calling `use_figma`. Usage — /figma-create-new-file [editorType] [fileName] (e.g. /figma-create-new-file figjam My Whiteboard, /figma-create-new-file slides Q3 Review)",
+  "sha256": "82e0a018692d3d009b5d2c83ecce9203a4ce7dfbdb98b7b13a4f7e5b11832bc2",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/claude-plugins-official/figma/2.2.111",
+  "source_base": "/Users/buyi/.claude/plugins/cache/claude-plugins-official/figma/2.2.111/skills/figma-create-new-file",
+  "status": "adapter_dependency",
+  "reason": "codex_adapter",
+  "target_name": "cc-figma-create-new-file",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-figma-create-new-file/SKILL.md",
+  "dependencies": [
+    "Figma MCP/plugin connection"
+  ],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-figma-create-new-file/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

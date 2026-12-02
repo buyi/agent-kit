@@ -1,0 +1,22 @@
+{
+  "source": "frontend-design@claude-code-plugins/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/frontend-design/1.1.0/skills/frontend-design/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/frontend-design/1.1.0/skills/frontend-design/SKILL.md",
+  "relative": "frontend-design",
+  "source_name": "frontend-design",
+  "original": "/frontend-design:frontend-design",
+  "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+  "sha256": "1608ea77fbb6fc30d13a97d12cfa8ebf31358d40f0dd97beed24829d6b3f45dd",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/frontend-design/1.1.0",
+  "source_base": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/frontend-design/1.1.0/skills/frontend-design",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-frontend-design-frontend-design",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-frontend-design-frontend-design/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-frontend-design-frontend-design/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

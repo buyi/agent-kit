@@ -1,0 +1,22 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/slocal-db-triage/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/slocal-db-triage/SKILL.md",
+  "relative": "slocal-db-triage",
+  "source_name": "slocal-db-triage",
+  "original": "/slocal-db-triage",
+  "description": "Use when diagnosing Slock Local SQLite state in /Users/buyi/.slock-local/slock-local.db, especially stale agents, missing replies, daemon disconnects, stuck deliveries, empty/idle turns, task/thread delivery issues, Web UI status mismatches, or questions about agent_message_deliveries, agent_delivery_events, agent_activity_events, local_daemons, agent_delivery_state, and Slock delivery watchdog behavior.",
+  "sha256": "c8421d8f78a236edbae6084a37ce39de65ac218a5198aac0e7899eba59ef494f",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/slocal-db-triage",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-slocal-db-triage",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-slocal-db-triage/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-slocal-db-triage/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

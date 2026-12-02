@@ -1,0 +1,5 @@
+interface:
+  display_name: /superpowers:receiving-code-review
+  short_description: Claude 兼容入口：Use when receiving code review feedback, before impl
+policy:
+  allow_implicit_invocation: false

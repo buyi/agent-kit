@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/frontend-patterns/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/frontend-patterns/SKILL.md",
+  "relative": "frontend-patterns",
+  "source_name": "frontend-patterns",
+  "original": "/everything-claude-code:frontend-patterns",
+  "description": "Frontend development patterns for React, Next.js, state management, performance optimization, and UI best practices.",
+  "sha256": "193bfa61755991340c89e033b860fe7e84dd47ab013c844c09069e6e3543f21a",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/frontend-patterns",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-frontend-patterns",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-frontend-patterns/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-frontend-patterns/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,22 @@
+{
+  "source": "loopit-commands",
+  "kind": "command",
+  "path": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi/maestro-watch.md",
+  "realpath": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi/maestro-watch.md",
+  "relative": "buyi/maestro-watch",
+  "source_name": "maestro-watch",
+  "original": "/buyi:maestro-watch",
+  "description": "启动 Maestro 持续监控模式，自动检测并修复测试失败",
+  "sha256": "86890b95e7c335cab9d2d750b188bd83c1fe216c91a6c0274a8f59ecf8901276",
+  "repository": "/Users/buyi/yongyue/leap_loopit_rn",
+  "plugin_root": null,
+  "source_base": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-loopit-buyi-maestro-watch",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-buyi-maestro-watch/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-buyi-maestro-watch/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,5 @@
+interface:
+  display_name: /superpowers:verification-before-completion
+  short_description: 'Claude 兼容入口：Use when about to claim work is complete, fixed, or '
+policy:
+  allow_implicit_invocation: false

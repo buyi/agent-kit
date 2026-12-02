@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:coding-standards
+  short_description: Claude 兼容入口：Universal coding standards, best practices, and patt
+policy:
+  allow_implicit_invocation: false

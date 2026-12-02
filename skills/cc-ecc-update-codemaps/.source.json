@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/update-codemaps.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/update-codemaps.md",
+  "relative": "update-codemaps",
+  "source_name": "update-codemaps",
+  "original": "/everything-claude-code:update-codemaps",
+  "description": "Update Codemaps",
+  "sha256": "c59a8c73f414b12747bb20611ca6cf204e3c552935d050af5adf704efac4723c",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-update-codemaps",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-update-codemaps/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-update-codemaps/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

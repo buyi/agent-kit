@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/security-review/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/security-review/SKILL.md",
+  "relative": "security-review",
+  "source_name": "security-review",
+  "original": "/everything-claude-code:security-review",
+  "description": "Use this skill when adding authentication, handling user input, working with secrets, creating API endpoints, or implementing payment/sensitive features. Provides comprehensive security checklist and patterns.",
+  "sha256": "b4fbed82c5a1741432f0da689fd96e9fa0c40011d9450ca61065dad772758494",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/security-review",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-security-review",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-security-review/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-security-review/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

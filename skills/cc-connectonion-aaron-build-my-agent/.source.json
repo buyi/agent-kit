@@ -1,0 +1,22 @@
+{
+  "source": "connectonion@connectonion-marketplace/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/connectonion-marketplace/connectonion/1.0.1/commands/aaron-build-my-agent.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/connectonion-marketplace/connectonion/1.0.1/commands/aaron-build-my-agent.md",
+  "relative": "aaron-build-my-agent",
+  "source_name": "aaron-build-my-agent",
+  "original": "/connectonion:aaron-build-my-agent",
+  "description": "Let Aaron build your agent - From simple to complex, done right",
+  "sha256": "28d3548ee223786fde8258e262fc064d0247d931ba66c780d162e6beca2ded5b",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/connectonion-marketplace/connectonion/1.0.1",
+  "source_base": "/Users/buyi/.claude/plugins/cache/connectonion-marketplace/connectonion/1.0.1/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-connectonion-aaron-build-my-agent",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-connectonion-aaron-build-my-agent/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-connectonion-aaron-build-my-agent/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,5 @@
+interface:
+  display_name: /codex:setup
+  short_description: Claude 兼容入口：Check whether the local Codex CLI is ready and optio
+policy:
+  allow_implicit_invocation: false

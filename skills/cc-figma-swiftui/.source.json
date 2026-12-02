@@ -1,0 +1,24 @@
+{
+  "source": "figma@claude-plugins-official/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/claude-plugins-official/figma/2.2.111/skills/figma-swiftui/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/claude-plugins-official/figma/2.2.111/skills/figma-swiftui/SKILL.md",
+  "relative": "figma-swiftui",
+  "source_name": "figma-swiftui",
+  "original": "/figma:figma-swiftui",
+  "description": "SwiftUI ↔ Figma translation. Use whenever the user mentions Swift, SwiftUI, iOS, iPhone, or iPad — in EITHER direction — translating a Figma design into SwiftUI (design → code), or pushing SwiftUI views / screens / tokens back into a Figma file (code → design). Triggers on phrases like 'implement this Figma design in SwiftUI', 'build this screen in Swift', 'push this SwiftUI view to Figma', 'mirror my Swift code in a Figma file', or whenever a Figma URL appears alongside `.swift` files / an `.xcodeproj`. Routes to a direction-specific reference doc; loads alongside `figma-use` for the code → design path.",
+  "sha256": "868c4defe2c0854f5a3e27594d3fa0f20347c86a9b15d103483b7488bfa8affe",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/claude-plugins-official/figma/2.2.111",
+  "source_base": "/Users/buyi/.claude/plugins/cache/claude-plugins-official/figma/2.2.111/skills/figma-swiftui",
+  "status": "adapter_dependency",
+  "reason": "codex_adapter",
+  "target_name": "cc-figma-swiftui",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-figma-swiftui/SKILL.md",
+  "dependencies": [
+    "Figma MCP/plugin connection"
+  ],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-figma-swiftui/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,24 @@
+{
+  "source": "figma@claude-plugins-official/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/claude-plugins-official/figma/2.2.111/skills/figma-generate-design/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/claude-plugins-official/figma/2.2.111/skills/figma-generate-design/SKILL.md",
+  "relative": "figma-generate-design",
+  "source_name": "figma-generate-design",
+  "original": "/figma:figma-generate-design",
+  "description": "Use this skill alongside figma-use when the task involves translating an application page, view, or multi-section layout into Figma. Triggers: 'write to Figma', 'create in Figma from code', 'push page to Figma', 'take this app/page and build it in Figma', 'create a screen', 'build a landing page in Figma', 'update the Figma screen to match code', 'convert this modal/dialog/drawer/panel to Figma'. This is the preferred workflow skill whenever the user wants to build or update a full page, modal, dialog, drawer, sidebar, panel, or any composed multi-section view in Figma from code or a description. Discovers design system components, variables, and styles from Code Connect files, existing screens, and library search, then imports them and assembles views incrementally section-by-section using design system tokens instead of hardcoded values.",
+  "sha256": "8e8370840f983df0639c7c78048d80693113ddd59668bfe0c4f79d6c621d1b19",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/claude-plugins-official/figma/2.2.111",
+  "source_base": "/Users/buyi/.claude/plugins/cache/claude-plugins-official/figma/2.2.111/skills/figma-generate-design",
+  "status": "adapter_dependency",
+  "reason": "codex_adapter",
+  "target_name": "cc-figma-generate-design",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-figma-generate-design/SKILL.md",
+  "dependencies": [
+    "Figma MCP/plugin connection"
+  ],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-figma-generate-design/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:clickhouse-io
+  short_description: Claude 兼容入口：ClickHouse database patterns, query optimization, an
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:ui-refine
+  short_description: Claude 兼容入口：启动一轮 UI 细节打磨会话。按 4 阶段流程：收集上下文 → 现状分析 + 根因 → 给方案等审批 →
+policy:
+  allow_implicit_invocation: false

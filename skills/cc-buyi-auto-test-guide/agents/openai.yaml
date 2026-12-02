@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:auto-test
+  short_description: Claude 兼容入口：Use when writing tests, running tests, or checking t
+policy:
+  allow_implicit_invocation: false

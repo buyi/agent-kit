@@ -1,0 +1,22 @@
+{
+  "source": "superpowers@superpowers-marketplace/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/dispatching-parallel-agents/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/dispatching-parallel-agents/SKILL.md",
+  "relative": "dispatching-parallel-agents",
+  "source_name": "dispatching-parallel-agents",
+  "original": "/superpowers:dispatching-parallel-agents",
+  "description": "Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies",
+  "sha256": "f0df13f584049059cc5619f90061405b89dcc6e28ab3f2a8517d27d99c7a46a6",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/dispatching-parallel-agents",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-superpowers-dispatching-parallel-agents",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-dispatching-parallel-agents/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-dispatching-parallel-agents/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

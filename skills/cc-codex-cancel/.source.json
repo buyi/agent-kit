@@ -1,0 +1,24 @@
+{
+  "source": "codex@openai-codex/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/commands/cancel.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/commands/cancel.md",
+  "relative": "cancel",
+  "source_name": "cancel",
+  "original": "/codex:cancel",
+  "description": "Cancel an active background Codex job in this repository",
+  "sha256": "e01ce5fbed90f4e65e21b39052cc018f091ad9cb8756629483ef09d6d00fba20",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6",
+  "source_base": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/commands",
+  "status": "adapter_dependency",
+  "reason": "codex_adapter",
+  "target_name": "cc-codex-cancel",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-codex-cancel/SKILL.md",
+  "dependencies": [
+    "original codex-companion CLI scripts; Claude-only gate flags do not port"
+  ],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-codex-cancel/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

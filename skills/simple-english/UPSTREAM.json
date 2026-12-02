@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/AminBlg/SimpleEnglish",
+  "revision": "300432a9e4c473229a7049ab61b8ca2522d9214c",
+  "source_path": "skills/simple-english",
+  "installation": "Shared skill exposed to Codex and Claude Code through symlinks",
+  "upstream_skill_modified": false
+}

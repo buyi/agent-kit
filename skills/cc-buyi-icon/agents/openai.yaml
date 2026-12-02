@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:icon
+  short_description: Claude 兼容入口：Figma 图标严格模式 — 在 figma-mcp-restore 的全套布局/MCP/命名规则之上，
+policy:
+  allow_implicit_invocation: false

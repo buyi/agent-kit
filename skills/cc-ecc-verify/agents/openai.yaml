@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:verify
+  short_description: Claude 兼容入口：Verification Command
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:auto-loop
+  short_description: Claude 兼容入口：自动循环执行任务直到达成验收标准。用户只需提供目标、验收标准、最大重试次数，agent 自主完成。
+policy:
+  allow_implicit_invocation: false

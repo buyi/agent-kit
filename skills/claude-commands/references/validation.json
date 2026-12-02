@@ -1,0 +1,25 @@
+{
+  "source_entries": 212,
+  "skill_format_checks_passed": 132,
+  "source_and_snapshot_checks_passed": 131,
+  "compatibility_tests_passed": 7,
+  "repeat_scan_entries": 212,
+  "claude_source_files_preserved": true,
+  "business_workflows_executed": false,
+  "invocation_mode": "manual",
+  "manual_policy_checks_passed": 132,
+  "manual_discovery": [
+    {
+      "cwd": "/Users/buyi/yongyue/skill",
+      "new_manual_skills_discovered": 132,
+      "missing": [],
+      "duplicates": []
+    },
+    {
+      "cwd": "/Users/buyi/yongyue/leap_loopit_rn",
+      "new_manual_skills_discovered": 132,
+      "missing": [],
+      "duplicates": []
+    }
+  ]
+}

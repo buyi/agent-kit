@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:ui-check
+  short_description: Claude 兼容入口：UI 验证命令
+policy:
+  allow_implicit_invocation: false

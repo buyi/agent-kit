@@ -1,0 +1,22 @@
+{
+  "source": "personal-commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/commands/buyi/arch-review.md",
+  "realpath": "/Users/buyi/.claude/commands/buyi/arch-review.md",
+  "relative": "buyi/arch-review",
+  "source_name": "arch-review",
+  "original": "/buyi:arch-review",
+  "description": "设计文档 vs 代码实现的结构化审计：抽设计契约 → 扫耦合/分层/铁律 → 出问题清单 → 一项一项过 → 输出 v1.X 设计文档草稿。中文沟通，强制人在回路。",
+  "sha256": "c2ef7523d914a5ac732053ddc5ab6a291646197a21b263e1e0d55fe6ead1a1f7",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/commands/buyi",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-buyi-arch-review",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-arch-review/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-arch-review/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

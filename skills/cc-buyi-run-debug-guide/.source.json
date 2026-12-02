@@ -1,0 +1,22 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/buyi/run-debug/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/buyi/run-debug/SKILL.md",
+  "relative": "buyi/run-debug",
+  "source_name": "run-debug",
+  "original": "/buyi:run-debug",
+  "description": "Use when debugging code, encountering errors, or troubleshooting issues",
+  "sha256": "809ff38a662e6cfbe8baaf7e3b8af0ab250ff0d74296e812b97884abbc234a3f",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/buyi/run-debug",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-buyi-run-debug-guide",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-run-debug-guide/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-run-debug-guide/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,22 @@
+{
+  "source": "superpowers@superpowers-marketplace/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/receiving-code-review/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/receiving-code-review/SKILL.md",
+  "relative": "receiving-code-review",
+  "source_name": "receiving-code-review",
+  "original": "/superpowers:receiving-code-review",
+  "description": "Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation",
+  "sha256": "647036bbdab7bf2317e14e079595e984c9030f64295e2b4c0fb57dbeb48f25dd",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/receiving-code-review",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-superpowers-receiving-code-review",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-receiving-code-review/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-receiving-code-review/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,22 @@
+{
+  "source": "superpowers@superpowers-marketplace/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/finishing-a-development-branch/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/finishing-a-development-branch/SKILL.md",
+  "relative": "finishing-a-development-branch",
+  "source_name": "finishing-a-development-branch",
+  "original": "/superpowers:finishing-a-development-branch",
+  "description": "Use when implementation is complete, all tests pass, and you need to decide how to integrate the work - guides completion of development work by presenting structured options for merge, PR, or cleanup",
+  "sha256": "e6d4a812de900d33c6eacfb40747f99427f25c304a7b7099120f9373b115a47f",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/finishing-a-development-branch",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-superpowers-finishing-a-development-branch",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-finishing-a-development-branch/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-finishing-a-development-branch/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

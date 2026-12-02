@@ -1,0 +1,22 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/buyi/auto-test/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/buyi/auto-test/SKILL.md",
+  "relative": "buyi/auto-test",
+  "source_name": "auto-test",
+  "original": "/buyi:auto-test",
+  "description": "Use when writing tests, running tests, or checking test coverage",
+  "sha256": "6fd982d3305bfe4a3265f4880d41e5394241478dbdfab399f9cdeee5e8a1a81e",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/buyi/auto-test",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-buyi-auto-test-guide",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-auto-test-guide/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-auto-test-guide/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

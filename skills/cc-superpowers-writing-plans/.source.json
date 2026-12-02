@@ -1,0 +1,22 @@
+{
+  "source": "superpowers@superpowers-marketplace/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/writing-plans/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/writing-plans/SKILL.md",
+  "relative": "writing-plans",
+  "source_name": "writing-plans",
+  "original": "/superpowers:writing-plans",
+  "description": "Use when you have a spec or requirements for a multi-step task, before touching code",
+  "sha256": "272e1af349f5062c28dc282b3e21b220d58d683a7314a10c455b7432ec91d845",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/writing-plans",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-superpowers-writing-plans",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-writing-plans/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-writing-plans/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

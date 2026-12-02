@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:build-fix
+  short_description: Claude 兼容入口：Build and Fix
+policy:
+  allow_implicit_invocation: false

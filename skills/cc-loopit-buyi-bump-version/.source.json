@@ -1,0 +1,22 @@
+{
+  "source": "loopit-commands",
+  "kind": "command",
+  "path": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi/bump-version.md",
+  "realpath": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi/bump-version.md",
+  "relative": "buyi/bump-version",
+  "source_name": "bump-version",
+  "original": "/buyi:bump-version",
+  "description": "升级 Loopit 项目版本号和构建号",
+  "sha256": "dd79529054b6d3fbdbcb0833a9ee0ab2b8b60f395b777cae699eed477bc17ea4",
+  "repository": "/Users/buyi/yongyue/leap_loopit_rn",
+  "plugin_root": null,
+  "source_base": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-loopit-buyi-bump-version",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-buyi-bump-version/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-buyi-bump-version/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

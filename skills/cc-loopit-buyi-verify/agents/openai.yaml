@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:verify
+  short_description: Claude 兼容入口：代码验证命令
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: /superpowers:using-git-worktrees
+  short_description: 'Claude 兼容入口：Use when starting feature work that needs isolation '
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: /codex:review
+  short_description: Claude 兼容入口：Run a Codex code review against local git state
+policy:
+  allow_implicit_invocation: false

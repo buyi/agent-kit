@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:verification-loop
+  short_description: Claude 兼容入口：Verification Loop Skill
+policy:
+  allow_implicit_invocation: false

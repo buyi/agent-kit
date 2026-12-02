@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/tdd-workflow/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/tdd-workflow/SKILL.md",
+  "relative": "tdd-workflow",
+  "source_name": "tdd-workflow",
+  "original": "/everything-claude-code:tdd-workflow",
+  "description": "Use this skill when writing new features, fixing bugs, or refactoring code. Enforces test-driven development with 80%+ coverage including unit, integration, and E2E tests.",
+  "sha256": "2b5f62f68752e7c21dd217c9274b23290a5b8a6d40454125a27560a905e3da92",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/tdd-workflow",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-tdd-workflow",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-tdd-workflow/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-tdd-workflow/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

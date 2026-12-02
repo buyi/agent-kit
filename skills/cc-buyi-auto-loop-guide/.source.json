@@ -1,0 +1,22 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/buyi/auto-loop/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/buyi/auto-loop/SKILL.md",
+  "relative": "buyi/auto-loop",
+  "source_name": "buyi:auto-loop",
+  "original": "/buyi:auto-loop",
+  "description": "自动循环执行任务直到达成验收标准。用户只需提供目标、验收标准、最大重试次数，agent 自主完成。",
+  "sha256": "9bee588e10c96b494a488f385a27b6fa6a14d54d3b75d370bb76e1d7eb17110a",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/buyi/auto-loop",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-buyi-auto-loop-guide",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-auto-loop-guide/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-auto-loop-guide/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

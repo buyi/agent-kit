@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:maestro-test
+  short_description: Claude 兼容入口：运行单次 Maestro UI 测试并报告结果
+policy:
+  allow_implicit_invocation: false

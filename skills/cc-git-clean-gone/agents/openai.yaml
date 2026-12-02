@@ -1,0 +1,5 @@
+interface:
+  display_name: /commit-commands:clean_gone
+  short_description: Claude 兼容入口：Cleans up all git branches marked as [gone] (branche
+policy:
+  allow_implicit_invocation: false

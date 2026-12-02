@@ -1,0 +1,22 @@
+{
+  "source": "superpowers@superpowers-marketplace/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/test-driven-development/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/test-driven-development/SKILL.md",
+  "relative": "test-driven-development",
+  "source_name": "test-driven-development",
+  "original": "/superpowers:test-driven-development",
+  "description": "Use when implementing any feature or bugfix, before writing implementation code",
+  "sha256": "b5b4717b8b761cce15a6cfe9022e33fd959e0894c0c39d72c9cb49c23486c10e",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/test-driven-development",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-superpowers-test-driven-development",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-test-driven-development/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-test-driven-development/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

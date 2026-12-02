@@ -1,0 +1,24 @@
+{
+  "source": "superpowers-chrome@superpowers-marketplace/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-chrome/3.0.2/skills/browsing/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-chrome/3.0.2/skills/browsing/SKILL.md",
+  "relative": "browsing",
+  "source_name": "browsing",
+  "original": "/superpowers-chrome:browsing",
+  "description": "Use when you need direct browser control - teaches Chrome DevTools Protocol for controlling existing browser sessions, multi-tab management, form automation, and content extraction via use_browser MCP tool",
+  "sha256": "0540fee22dbb72bcf055c47518522e179c738647bff8930027fd3b12e470128a",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-chrome/3.0.2",
+  "source_base": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-chrome/3.0.2/skills/browsing",
+  "status": "adapter_dependency",
+  "reason": "codex_adapter",
+  "target_name": "cc-superpowers-chrome-browsing",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-chrome-browsing/SKILL.md",
+  "dependencies": [
+    "Chrome browser provider; map its real current API before use"
+  ],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-chrome-browsing/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

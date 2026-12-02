@@ -1,0 +1,22 @@
+{
+  "source": "superpowers@superpowers-marketplace/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/executing-plans/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/executing-plans/SKILL.md",
+  "relative": "executing-plans",
+  "source_name": "executing-plans",
+  "original": "/superpowers:executing-plans",
+  "description": "Use when you have a written implementation plan to execute in a separate session with review checkpoints",
+  "sha256": "b357c2a2e5bf24adf237b5d4a83cacd828f07b886d0873ad91546aa3c99905c9",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/executing-plans",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-superpowers-executing-plans",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-executing-plans/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-executing-plans/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

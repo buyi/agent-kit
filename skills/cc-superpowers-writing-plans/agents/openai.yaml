@@ -1,0 +1,5 @@
+interface:
+  display_name: /superpowers:writing-plans
+  short_description: Claude 兼容入口：Use when you have a spec or requirements for a multi
+policy:
+  allow_implicit_invocation: false

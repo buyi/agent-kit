@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/setup-pm.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/setup-pm.md",
+  "relative": "setup-pm",
+  "source_name": "setup-pm",
+  "original": "/everything-claude-code:setup-pm",
+  "description": "Configure your preferred package manager (npm/pnpm/yarn/bun)",
+  "sha256": "163b3cd106028d21dbd2a91b47f1cf99957e40a78ed9e5e5dc8507e225f73a2d",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-setup-pm",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-setup-pm/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-setup-pm/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

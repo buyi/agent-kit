@@ -1,0 +1,5 @@
+interface:
+  display_name: /codex:adversarial-review
+  short_description: Claude 兼容入口：Run a Codex review that challenges the implementatio
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Roblox API & DOM Tools"
+  short_description: "分析 Roblox API 请求响应，并按需解析模型、动画和实例属性"
+  default_prompt: "使用 $roblox-dom-tools 查看 API 请求和响应，并按数据格式选择合适的解析工具。"
+
+policy:
+  allow_implicit_invocation: true

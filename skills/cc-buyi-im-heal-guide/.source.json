@@ -1,0 +1,22 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/buyi/im-heal/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/buyi/im-heal/SKILL.md",
+  "relative": "buyi/im-heal",
+  "source_name": "buyi:im-heal",
+  "original": "/buyi:im-heal",
+  "description": "native-im 自愈 loop（交互档 A）。跑 E2E case → 发现问题 → 定根因 → 改 native-im 源码 → 重装复跑，直到绿或止损。改工作区+跑绿即止，diff 给人过目，绝不 commit。触发：native-im 自愈 / im heal / 跑 im case 自己修 / 修到绿。",
+  "sha256": "ce93bda58a74684e33b76527a55e3dc21ac3b0fa7fc4494d0e94e7a9d07005e2",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/buyi/im-heal",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-buyi-im-heal-guide",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-im-heal-guide/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-im-heal-guide/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

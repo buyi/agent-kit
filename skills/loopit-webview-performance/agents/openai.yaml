@@ -1,0 +1,4 @@
+interface:
+  display_name: "Loopit WebView 游戏性能"
+  short_description: "结合 Perfetto、真机 CDP 与 Playwright 定位游戏帧率和方法热点"
+  default_prompt: "使用 $loopit-webview-performance 度量 Loopit Android 真机 WebView 游戏，定位进程、线程与 JS 调用栈瓶颈并给出证据及复测方案。"

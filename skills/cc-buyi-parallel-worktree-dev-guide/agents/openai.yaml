@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:parallel-worktree-dev
+  short_description: Claude 兼容入口：Use when starting parallel development tasks — simul
+policy:
+  allow_implicit_invocation: false

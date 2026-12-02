@@ -1,0 +1,5 @@
+interface:
+  display_name: Claude 命令目录
+  short_description: 手动查找 Claude 原命令对应的 Codex 入口与依赖
+policy:
+  allow_implicit_invocation: false

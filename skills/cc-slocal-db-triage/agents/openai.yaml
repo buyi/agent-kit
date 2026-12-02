@@ -1,0 +1,5 @@
+interface:
+  display_name: /slocal-db-triage
+  short_description: Claude 兼容入口：Use when diagnosing Slock Local SQLite state in /Use
+policy:
+  allow_implicit_invocation: false

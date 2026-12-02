@@ -1,0 +1,5 @@
+interface:
+  display_name: /figma:figma-design-to-code
+  short_description: Claude 兼容入口：**MANDATORY prerequisite** — you MUST invoke this sk
+policy:
+  allow_implicit_invocation: false

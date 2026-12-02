@@ -1,0 +1,22 @@
+{
+  "source": "loopit-commands",
+  "kind": "command",
+  "path": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi/maestro-fix.md",
+  "realpath": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi/maestro-fix.md",
+  "relative": "buyi/maestro-fix",
+  "source_name": "maestro-fix",
+  "original": "/buyi:maestro-fix",
+  "description": "分析测试失败报告并自动修复代码问题",
+  "sha256": "31937d7857540bcedbc1f211d709efe87d13c10a5f1fecbf27bdba99def935c3",
+  "repository": "/Users/buyi/yongyue/leap_loopit_rn",
+  "plugin_root": null,
+  "source_base": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-loopit-buyi-maestro-fix",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-buyi-maestro-fix/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-buyi-maestro-fix/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

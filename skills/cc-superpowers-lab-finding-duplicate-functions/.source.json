@@ -1,0 +1,22 @@
+{
+  "source": "superpowers-lab@superpowers-marketplace/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-lab/0.5.0/skills/finding-duplicate-functions/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-lab/0.5.0/skills/finding-duplicate-functions/SKILL.md",
+  "relative": "finding-duplicate-functions",
+  "source_name": "finding-duplicate-functions",
+  "original": "/superpowers-lab:finding-duplicate-functions",
+  "description": "Use when auditing a codebase for semantic duplication - functions that do the same thing but have different names or implementations. Especially useful for LLM-generated codebases where new functions are often created rather than reusing existing ones.",
+  "sha256": "fa3782c9d7e583665cd18ff39981d7dc8a7dededb60942b97995653101eb66b3",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-lab/0.5.0",
+  "source_base": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-lab/0.5.0/skills/finding-duplicate-functions",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-superpowers-lab-finding-duplicate-functions",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-lab-finding-duplicate-functions/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-lab-finding-duplicate-functions/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

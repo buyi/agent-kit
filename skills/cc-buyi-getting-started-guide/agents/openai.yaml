@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:getting-started
+  short_description: Claude 兼容入口：buyi/getting-started
+policy:
+  allow_implicit_invocation: false

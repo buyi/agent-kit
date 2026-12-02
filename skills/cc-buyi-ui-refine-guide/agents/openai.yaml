@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:ui-refine
+  short_description: Claude 兼容入口：Use when buyi reports UI 细节问题（间距/字号/对齐/颜色/字重/布局错位/相对
+policy:
+  allow_implicit_invocation: false

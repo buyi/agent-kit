@@ -1,0 +1,5 @@
+interface:
+  display_name: /figma:figma-use-motion
+  short_description: Claude 兼容入口：Motion / animation context for the `use_figma` MCP t
+policy:
+  allow_implicit_invocation: false

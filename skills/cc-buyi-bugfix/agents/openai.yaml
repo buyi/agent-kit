@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:bugfix
+  short_description: Claude 兼容入口：一键 bugfix 工作流：systematic-debugging 找根因 → 等方案确认 → 改代码
+policy:
+  allow_implicit_invocation: false

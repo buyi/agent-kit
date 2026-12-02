@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/eval.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/eval.md",
+  "relative": "eval",
+  "source_name": "eval",
+  "original": "/everything-claude-code:eval",
+  "description": "Eval Command",
+  "sha256": "7c8e20c659952ce33b248d83517ad988abefe0bff31580a937896b3531a8798f",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-eval",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-eval/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-eval/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

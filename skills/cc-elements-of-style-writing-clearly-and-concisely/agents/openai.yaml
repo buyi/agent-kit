@@ -1,0 +1,5 @@
+interface:
+  display_name: /elements-of-style:writing-clearly-and-concisely
+  short_description: Claude 兼容入口：Apply Strunk's timeless writing rules to ANY prose h
+policy:
+  allow_implicit_invocation: false

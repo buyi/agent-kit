@@ -1,0 +1,22 @@
+{
+  "source": "loopit-commands",
+  "kind": "command",
+  "path": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi/cn-commit.md",
+  "realpath": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi/cn-commit.md",
+  "relative": "buyi/cn-commit",
+  "source_name": "cn-commit",
+  "original": "/buyi:cn-commit",
+  "description": "中国版提交命令",
+  "sha256": "e2aee78aadce6a7b12d80179c145104c1ae356f7637db22e93f4894963d96378",
+  "repository": "/Users/buyi/yongyue/leap_loopit_rn",
+  "plugin_root": null,
+  "source_base": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-loopit-buyi-cn-commit",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-buyi-cn-commit/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-buyi-cn-commit/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

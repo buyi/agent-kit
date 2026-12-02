@@ -1,0 +1,4 @@
+interface:
+  display_name: "Loopit 客户端日志"
+  short_description: "上传运行时与本地日志，按设备或用户线索查询，补充结构化关键日志"
+  default_prompt: "使用 $loopit-runtime-logs 完成 Loopit 客户端日志上传、查询或关键日志补充，并说明验证边界。"

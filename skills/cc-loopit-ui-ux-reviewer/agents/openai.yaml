@@ -1,0 +1,5 @@
+interface:
+  display_name: /ui-ux-reviewer
+  short_description: Claude 兼容入口：UI 视觉 + UX 交互整套验收。默认两域全跑，按关键词可只跑其一。覆盖：视觉（配色/字体/图标/按钮
+policy:
+  allow_implicit_invocation: false

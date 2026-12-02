@@ -1,0 +1,5 @@
+interface:
+  display_name: /codex:transfer
+  short_description: Claude 兼容入口：Transfer the current Claude Code session into a resu
+policy:
+  allow_implicit_invocation: false

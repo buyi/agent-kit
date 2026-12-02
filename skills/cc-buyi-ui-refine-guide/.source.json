@@ -1,0 +1,24 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/buyi/ui-refine/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/buyi/ui-refine/SKILL.md",
+  "relative": "buyi/ui-refine",
+  "source_name": "ui-refine",
+  "original": "/buyi:ui-refine",
+  "description": "Use when buyi reports UI 细节问题（间距/字号/对齐/颜色/字重/布局错位/相对位置）并提供 figma 参考。专门处理已有屏幕的\"对比修正\"，不用于从 0 落码（那个走 figma-mcp-restore）。",
+  "sha256": "9b4e5c474479881d3faca5b555fdbd35c46c22db6220e4c7b2b80edde06f2923",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/buyi/ui-refine",
+  "status": "adapter_dependency",
+  "reason": "codex_adapter",
+  "target_name": "cc-buyi-ui-refine-guide",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-ui-refine-guide/SKILL.md",
+  "dependencies": [
+    "Figma MCP/plugin connection"
+  ],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-ui-refine-guide/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

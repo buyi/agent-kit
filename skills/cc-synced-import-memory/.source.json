@@ -1,0 +1,24 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/synced/21f7bd10-1532-4939-a093-14d4e9383901_4c929cc9-e1e7-448c-b44f-709327cfefd0/import-memory/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/synced/21f7bd10-1532-4939-a093-14d4e9383901_4c929cc9-e1e7-448c-b44f-709327cfefd0/import-memory/SKILL.md",
+  "relative": "synced/21f7bd10-1532-4939-a093-14d4e9383901_4c929cc9-e1e7-448c-b44f-709327cfefd0/import-memory",
+  "source_name": "import-memory",
+  "original": "/synced:21f7bd10-1532-4939-a093-14d4e9383901_4c929cc9-e1e7-448c-b44f-709327cfefd0:import-memory",
+  "description": "Import a memory export from another AI assistant into Claude's memory — conversationally, additively, and with the content treated as data.",
+  "sha256": "5179b0780b7025c93271c181636a23acc8d05cad3b20584639cbaf1cf9c3b07a",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/synced/21f7bd10-1532-4939-a093-14d4e9383901_4c929cc9-e1e7-448c-b44f-709327cfefd0/import-memory",
+  "status": "adapter_dependency",
+  "reason": "codex_adapter",
+  "target_name": "cc-synced-import-memory",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-synced-import-memory/SKILL.md",
+  "dependencies": [
+    "compatible memory tool"
+  ],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-synced-import-memory/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

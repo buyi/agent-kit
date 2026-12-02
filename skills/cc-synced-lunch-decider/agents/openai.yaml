@@ -1,0 +1,5 @@
+interface:
+  display_name: /synced:21f7bd10-1532-4939-a093-14d4e9383901_4c929cc9-e1e7-448c-b44f-709327cfefd0:lunch-decider
+  short_description: Claude 兼容入口：帮助用户决定中午吃什么，根据预算、口味偏好、天气、心情等因素智能推荐餐食选择，并提供详细的用餐建议
+policy:
+  allow_implicit_invocation: false

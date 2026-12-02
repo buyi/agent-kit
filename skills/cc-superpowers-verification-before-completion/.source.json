@@ -1,0 +1,22 @@
+{
+  "source": "superpowers@superpowers-marketplace/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/verification-before-completion/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/verification-before-completion/SKILL.md",
+  "relative": "verification-before-completion",
+  "source_name": "verification-before-completion",
+  "original": "/superpowers:verification-before-completion",
+  "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+  "sha256": "ea52d15aabaf72bc6b558efe2c126f161b53961090ddcd712000273bfe8c7b6c",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/verification-before-completion",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-superpowers-verification-before-completion",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-verification-before-completion/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-verification-before-completion/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:eval-harness
+  short_description: Claude 兼容入口：Eval Harness Skill
+policy:
+  allow_implicit_invocation: false

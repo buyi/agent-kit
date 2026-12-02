@@ -1,0 +1,22 @@
+{
+  "source": "superpowers@superpowers-marketplace/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/brainstorming/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/brainstorming/SKILL.md",
+  "relative": "brainstorming",
+  "source_name": "brainstorming",
+  "original": "/superpowers:brainstorming",
+  "description": "You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior. Explores user intent, requirements and design before implementation.",
+  "sha256": "e14914605f640e0841758e45d0ab2a53243b59b921f929e47921c99668f2e61d",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/brainstorming",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-superpowers-brainstorming",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-brainstorming/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-brainstorming/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

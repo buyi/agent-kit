@@ -1,0 +1,22 @@
+{
+  "source": "superpowers@superpowers-marketplace/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/subagent-driven-development/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/subagent-driven-development/SKILL.md",
+  "relative": "subagent-driven-development",
+  "source_name": "subagent-driven-development",
+  "original": "/superpowers:subagent-driven-development",
+  "description": "Use when executing implementation plans with independent tasks in the current session",
+  "sha256": "41ab239a6ad1c487cd839fdac972a8c9cf0f5e90efa59a63f963767864f0df4c",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers/6.0.3/skills/subagent-driven-development",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-superpowers-subagent-driven-development",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-subagent-driven-development/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-subagent-driven-development/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

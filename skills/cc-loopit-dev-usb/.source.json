@@ -1,0 +1,22 @@
+{
+  "source": "loopit-commands",
+  "kind": "command",
+  "path": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/dev-usb.md",
+  "realpath": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/dev-usb.md",
+  "relative": "dev-usb",
+  "source_name": "dev-usb",
+  "original": "/dev-usb",
+  "description": "启动 USB 真机调试 Metro（自动 adb reverse / iproxy 转发 8081）",
+  "sha256": "bdaf6f3b8fe9d9e8ed744202dc80e8841e1e138c22137eb3b7cb370229b47a42",
+  "repository": "/Users/buyi/yongyue/leap_loopit_rn",
+  "plugin_root": null,
+  "source_base": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-loopit-dev-usb",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-dev-usb/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-dev-usb/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

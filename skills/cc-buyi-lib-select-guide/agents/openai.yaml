@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:lib-select
+  short_description: 'Claude 兼容入口：Use when selecting third-party libraries, comparing '
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: /connectonion:generate-code-map-headers
+  short_description: Claude 兼容入口：---
+policy:
+  allow_implicit_invocation: false

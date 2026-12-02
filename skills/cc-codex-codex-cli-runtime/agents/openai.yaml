@@ -1,0 +1,5 @@
+interface:
+  display_name: /codex:codex-cli-runtime
+  short_description: Claude 兼容入口：Internal helper contract for calling the codex-compa
+policy:
+  allow_implicit_invocation: false

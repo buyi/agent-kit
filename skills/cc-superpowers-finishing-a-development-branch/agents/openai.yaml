@@ -1,0 +1,5 @@
+interface:
+  display_name: /superpowers:finishing-a-development-branch
+  short_description: Claude 兼容入口：Use when implementation is complete, all tests pass,
+policy:
+  allow_implicit_invocation: false

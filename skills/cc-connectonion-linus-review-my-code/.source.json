@@ -1,0 +1,22 @@
+{
+  "source": "connectonion@connectonion-marketplace/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/connectonion-marketplace/connectonion/1.0.1/commands/linus-review-my-code.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/connectonion-marketplace/connectonion/1.0.1/commands/linus-review-my-code.md",
+  "relative": "linus-review-my-code",
+  "source_name": "linus-review-my-code",
+  "original": "/connectonion:linus-review-my-code",
+  "description": "Get roasted! Direct, brutally honest code review that kills complexity and over-engineering",
+  "sha256": "da5ffcc452a055c2011cc46de4822d60985e5c54edef01e45bd3c91d07ff3add",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/connectonion-marketplace/connectonion/1.0.1",
+  "source_base": "/Users/buyi/.claude/plugins/cache/connectonion-marketplace/connectonion/1.0.1/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-connectonion-linus-review-my-code",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-connectonion-linus-review-my-code/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-connectonion-linus-review-my-code/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/update-docs.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/update-docs.md",
+  "relative": "update-docs",
+  "source_name": "update-docs",
+  "original": "/everything-claude-code:update-docs",
+  "description": "Update Documentation",
+  "sha256": "752fc73c254d74039d5046cfb2f77b132cd990fa78b97c0ee9d6e72d91db4976",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-update-docs",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-update-docs/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-update-docs/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

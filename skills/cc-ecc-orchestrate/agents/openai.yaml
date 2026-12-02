@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:orchestrate
+  short_description: Claude 兼容入口：Orchestrate Command
+policy:
+  allow_implicit_invocation: false

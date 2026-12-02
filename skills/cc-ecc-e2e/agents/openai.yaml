@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:e2e
+  short_description: Claude 兼容入口：Generate and run end-to-end tests with Playwright. C
+policy:
+  allow_implicit_invocation: false

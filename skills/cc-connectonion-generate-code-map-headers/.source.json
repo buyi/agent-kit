@@ -1,0 +1,22 @@
+{
+  "source": "connectonion@connectonion-marketplace/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/connectonion-marketplace/connectonion/1.0.1/commands/generate-code-map-headers.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/connectonion-marketplace/connectonion/1.0.1/commands/generate-code-map-headers.md",
+  "relative": "generate-code-map-headers",
+  "source_name": "generate-code-map-headers",
+  "original": "/connectonion:generate-code-map-headers",
+  "description": "---",
+  "sha256": "000e960b7dae65e71ebcae73af4875197e2779b4b3ff5d3daef24a0c99ddf408",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/connectonion-marketplace/connectonion/1.0.1",
+  "source_base": "/Users/buyi/.claude/plugins/cache/connectonion-marketplace/connectonion/1.0.1/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-connectonion-generate-code-map-headers",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-connectonion-generate-code-map-headers/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-connectonion-generate-code-map-headers/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

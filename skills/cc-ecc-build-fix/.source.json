@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/build-fix.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/build-fix.md",
+  "relative": "build-fix",
+  "source_name": "build-fix",
+  "original": "/everything-claude-code:build-fix",
+  "description": "Build and Fix",
+  "sha256": "0f032c67e3ea07cf479c5658ee2d52a5d72a68fe222d6b8644865f08676d0eaf",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-build-fix",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-build-fix/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-build-fix/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

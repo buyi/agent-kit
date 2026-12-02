@@ -1,0 +1,24 @@
+{
+  "source": "codex@openai-codex/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/skills/gpt-5-4-prompting/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/skills/gpt-5-4-prompting/SKILL.md",
+  "relative": "gpt-5-4-prompting",
+  "source_name": "gpt-5-4-prompting",
+  "original": "/codex:gpt-5-4-prompting",
+  "description": "Internal guidance for composing Codex and GPT-5.4 prompts for coding, review, diagnosis, and research tasks inside the Codex Claude Code plugin",
+  "sha256": "48222490b629e0e5cf7372253b864cc03b7780ce7afeaab4129f3dd2efdbf5d9",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6",
+  "source_base": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/skills/gpt-5-4-prompting",
+  "status": "adapter_dependency",
+  "reason": "codex_adapter",
+  "target_name": "cc-codex-gpt-5-4-prompting",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-codex-gpt-5-4-prompting/SKILL.md",
+  "dependencies": [
+    "original codex-companion CLI scripts; Claude-only gate flags do not port"
+  ],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-codex-gpt-5-4-prompting/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

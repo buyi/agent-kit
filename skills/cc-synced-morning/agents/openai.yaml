@@ -1,0 +1,5 @@
+interface:
+  display_name: /synced:21f7bd10-1532-4939-a093-14d4e9383901_4c929cc9-e1e7-448c-b44f-709327cfefd0:morning
+  short_description: Claude 兼容入口：Render the user's morning brief as a styled HTML art
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: /figma:figma-generate-library
+  short_description: Claude 兼容入口：Build or update a professional-grade design system i
+policy:
+  allow_implicit_invocation: false

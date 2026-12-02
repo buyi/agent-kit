@@ -1,0 +1,22 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/buyi/getting-started/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/buyi/getting-started/SKILL.md",
+  "relative": "buyi/getting-started",
+  "source_name": "getting-started",
+  "original": "/buyi:getting-started",
+  "description": "buyi/getting-started",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/buyi/getting-started",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-buyi-getting-started-guide",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-getting-started-guide/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-getting-started-guide/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

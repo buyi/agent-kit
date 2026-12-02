@@ -1,0 +1,5 @@
+interface:
+  display_name: /figma:figma-implement-motion
+  short_description: Claude 兼容入口：Translates Figma motion and animations into producti
+policy:
+  allow_implicit_invocation: false

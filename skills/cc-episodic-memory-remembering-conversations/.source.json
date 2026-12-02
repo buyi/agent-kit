@@ -1,0 +1,25 @@
+{
+  "source": "episodic-memory@superpowers-marketplace/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/episodic-memory/1.4.2/skills/remembering-conversations/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/episodic-memory/1.4.2/skills/remembering-conversations/SKILL.md",
+  "relative": "remembering-conversations",
+  "source_name": "remembering-conversations",
+  "original": "/episodic-memory:remembering-conversations",
+  "description": "You MUST invoke this skill before saying \"I don't know,\" guessing, or treating any topic as new, no matter how trivial the question seems. It supplements other memory systems, which only hold partial records. Searching past conversations is the only way to recover what was actually said.",
+  "sha256": "1bbb41afa737c2766aef0822e8e04c18d94f334be555a41f351024aece095fe8",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/episodic-memory/1.4.2",
+  "source_base": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/episodic-memory/1.4.2/skills/remembering-conversations",
+  "status": "adapter_dependency",
+  "reason": "codex_adapter",
+  "target_name": "cc-episodic-memory-remembering-conversations",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-episodic-memory-remembering-conversations/SKILL.md",
+  "dependencies": [
+    "episodic-memory MCP service",
+    "compatible memory tool"
+  ],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-episodic-memory-remembering-conversations/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

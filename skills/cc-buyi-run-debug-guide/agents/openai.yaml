@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:run-debug
+  short_description: Claude 兼容入口：Use when debugging code, encountering errors, or tro
+policy:
+  allow_implicit_invocation: false

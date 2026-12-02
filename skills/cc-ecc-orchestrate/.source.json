@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/orchestrate.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/orchestrate.md",
+  "relative": "orchestrate",
+  "source_name": "orchestrate",
+  "original": "/everything-claude-code:orchestrate",
+  "description": "Orchestrate Command",
+  "sha256": "a9d8de11e90a08b9d6dc2b879e7aa12c19335c5adf37c4d5d6d2b4904ecbe443",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-orchestrate",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-orchestrate/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-orchestrate/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

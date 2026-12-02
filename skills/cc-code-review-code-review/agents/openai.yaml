@@ -1,0 +1,5 @@
+interface:
+  display_name: /code-review:code-review
+  short_description: Claude 兼容入口：Code review a pull request
+policy:
+  allow_implicit_invocation: false

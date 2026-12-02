@@ -1,0 +1,5 @@
+interface:
+  display_name: /superpowers:brainstorming
+  short_description: Claude 兼容入口：You MUST use this before any creative work - creatin
+policy:
+  allow_implicit_invocation: false

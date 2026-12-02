@@ -1,0 +1,5 @@
+interface:
+  display_name: /figma:figma-generate-design
+  short_description: Claude 兼容入口：Use this skill alongside figma-use when the task inv
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:setup-pm
+  short_description: Claude 兼容入口：Configure your preferred package manager (npm/pnpm/y
+policy:
+  allow_implicit_invocation: false

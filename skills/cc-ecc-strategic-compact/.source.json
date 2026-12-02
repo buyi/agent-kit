@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/strategic-compact/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/strategic-compact/SKILL.md",
+  "relative": "strategic-compact",
+  "source_name": "strategic-compact",
+  "original": "/everything-claude-code:strategic-compact",
+  "description": "Suggests manual context compaction at logical intervals to preserve context through task phases rather than arbitrary auto-compaction.",
+  "sha256": "1258d7208d76af5379be4ca02d2378064a8dea689396c7599bbcdccbfb7edf03",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/strategic-compact",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-strategic-compact",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-strategic-compact/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-strategic-compact/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

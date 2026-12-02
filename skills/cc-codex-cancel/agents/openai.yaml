@@ -1,0 +1,5 @@
+interface:
+  display_name: /codex:cancel
+  short_description: Claude 兼容入口：Cancel an active background Codex job in this reposi
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:continuous-learning
+  short_description: 'Claude 兼容入口：Automatically extract reusable patterns from Claude '
+policy:
+  allow_implicit_invocation: false

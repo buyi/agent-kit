@@ -1,0 +1,5 @@
+interface:
+  display_name: /superpowers-lab:finding-duplicate-functions
+  short_description: Claude 兼容入口：Use when auditing a codebase for semantic duplicatio
+policy:
+  allow_implicit_invocation: false

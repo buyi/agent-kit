@@ -1,0 +1,24 @@
+{
+  "source": "codex@openai-codex/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/commands/adversarial-review.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/commands/adversarial-review.md",
+  "relative": "adversarial-review",
+  "source_name": "adversarial-review",
+  "original": "/codex:adversarial-review",
+  "description": "Run a Codex review that challenges the implementation approach and design choices",
+  "sha256": "6c6ec17b0dcc39c45541321f663aa1e856e7ad3a4f7343281bd98886ef40c2c6",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6",
+  "source_base": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/commands",
+  "status": "adapter_dependency",
+  "reason": "codex_adapter",
+  "target_name": "cc-codex-adversarial-review",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-codex-adversarial-review/SKILL.md",
+  "dependencies": [
+    "original codex-companion CLI scripts; Claude-only gate flags do not port"
+  ],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-codex-adversarial-review/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

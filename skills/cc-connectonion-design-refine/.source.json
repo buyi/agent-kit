@@ -1,0 +1,22 @@
+{
+  "source": "connectonion@connectonion-marketplace/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/connectonion-marketplace/connectonion/1.0.1/commands/design-refine.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/connectonion-marketplace/connectonion/1.0.1/commands/design-refine.md",
+  "relative": "design-refine",
+  "source_name": "design-refine",
+  "original": "/connectonion:design-refine",
+  "description": "Analyze and iteratively refine website design until it meets professional standards",
+  "sha256": "b6993aa084fe9f2bc45708ff2c9a0d1c2ea4d4b5e5e7ce98b674b20333dedb4c",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/connectonion-marketplace/connectonion/1.0.1",
+  "source_base": "/Users/buyi/.claude/plugins/cache/connectonion-marketplace/connectonion/1.0.1/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-connectonion-design-refine",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-connectonion-design-refine/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-connectonion-design-refine/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

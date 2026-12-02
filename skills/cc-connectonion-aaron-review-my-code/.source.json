@@ -1,0 +1,22 @@
+{
+  "source": "connectonion@connectonion-marketplace/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/connectonion-marketplace/connectonion/1.0.1/commands/aaron-review-my-code.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/connectonion-marketplace/connectonion/1.0.1/commands/aaron-review-my-code.md",
+  "relative": "aaron-review-my-code",
+  "source_name": "aaron-review-my-code",
+  "original": "/connectonion:aaron-review-my-code",
+  "description": "Get reviewed by Aaron (ConnectOnion creator) - Principled, elegant code review",
+  "sha256": "9cc77b9652883a262e86bec82dd762481694cf6d9c9a875492de437e28643d4a",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/connectonion-marketplace/connectonion/1.0.1",
+  "source_base": "/Users/buyi/.claude/plugins/cache/connectonion-marketplace/connectonion/1.0.1/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-connectonion-aaron-review-my-code",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-connectonion-aaron-review-my-code/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-connectonion-aaron-review-my-code/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

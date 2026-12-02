@@ -1,0 +1,5 @@
+interface:
+  display_name: /pr-review-toolkit:review-pr
+  short_description: Claude 兼容入口：Comprehensive PR review using specialized agents
+policy:
+  allow_implicit_invocation: false

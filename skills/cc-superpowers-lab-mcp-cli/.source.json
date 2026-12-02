@@ -1,0 +1,22 @@
+{
+  "source": "superpowers-lab@superpowers-marketplace/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-lab/0.5.0/skills/mcp-cli/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-lab/0.5.0/skills/mcp-cli/SKILL.md",
+  "relative": "mcp-cli",
+  "source_name": "mcp-cli",
+  "original": "/superpowers-lab:mcp-cli",
+  "description": "Use MCP servers on-demand via the mcp CLI tool - discover tools, resources, and prompts without polluting context with pre-loaded MCP integrations",
+  "sha256": "f9cd31599575a0b4ada2481ffa817e8a8025759c32da49bacf2d8e2a6ed90efe",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-lab/0.5.0",
+  "source_base": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-lab/0.5.0/skills/mcp-cli",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-superpowers-lab-mcp-cli",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-lab-mcp-cli/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-lab-mcp-cli/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

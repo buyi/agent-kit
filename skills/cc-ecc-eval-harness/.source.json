@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/eval-harness/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/eval-harness/SKILL.md",
+  "relative": "eval-harness",
+  "source_name": "eval-harness",
+  "original": "/everything-claude-code:eval-harness",
+  "description": "Eval Harness Skill",
+  "sha256": "24330376cea79bb02cede9cef9b0132ac4af69f4db231e975c07ff4688e5edf9",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/eval-harness",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-eval-harness",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-eval-harness/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-eval-harness/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

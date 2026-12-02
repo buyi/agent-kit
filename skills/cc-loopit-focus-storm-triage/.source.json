@@ -1,0 +1,22 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/loopit-focus-storm-triage/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/loopit-focus-storm-triage/SKILL.md",
+  "relative": "loopit-focus-storm-triage",
+  "source_name": "loopit-focus-storm-triage",
+  "original": "/loopit-focus-storm-triage",
+  "description": "通用「起火/灭火」native 日志抓取-分析闭环，双端各用自己工具抓（android=adb logcat / ios-sim=simctl log stream / ios-device=idevicesyslog），灭火后针对当前对话上下文里的问题分析日志。触发：起火（开始后台抓日志）/ 灭火（停止并分析）/ 点击没反应 / 点不开大图 / 白屏黑屏 / 莫名刷新 / 周期性 pause resume / onHostPause onHostResume 反复 / appState 反复 active background / freeze thaw 风暴 / 谁抢焦点 focus storm / GrantPermissionsActivity / getUserMedia 权限循环 / 抓 iOS 真机日志 / 抓 logcat / loopit-focus-storm-triage。",
+  "sha256": "1ee64eaae86885d616ff83794dc822565739e075f263a2363c60c28bd2c3712b",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/loopit-focus-storm-triage",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-loopit-focus-storm-triage",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-focus-storm-triage/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-focus-storm-triage/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

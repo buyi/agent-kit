@@ -1,0 +1,24 @@
+{
+  "source": "loopit-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/yongyue/leap_loopit_rn/.claude/skills/ui-ux-reviewer/SKILL.md",
+  "realpath": "/Users/buyi/yongyue/leap_loopit_rn/.claude/skills/ui-ux-reviewer/SKILL.md",
+  "relative": "ui-ux-reviewer",
+  "source_name": "ui-ux-reviewer",
+  "original": "/ui-ux-reviewer",
+  "description": "UI 视觉 + UX 交互整套验收。默认两域全跑，按关键词可只跑其一。覆盖：视觉（配色/字体/图标/按钮样式/排版/插画/品牌视觉/控件外观/留白/色彩层级/质感/皮肤主题）、UX（页面跳转/手势/点击反馈/流程动线/弹窗逻辑/加载状态/报错提示/导航/滑动/功能步骤）、整套（UI 审查 / UI 验收 / 还原度 / 像 Figma 吗 / 做得对不对）。中英文模糊措辞都命中：visual check / visual diff / pixel diff / interaction test / behavior verification / ux audit / design fidelity。判断不准就触发。",
+  "sha256": "ae6861419ea6103f08e499b6bae08296d17aeef819272764b7c4b496a45bf7ae",
+  "repository": "/Users/buyi/yongyue/leap_loopit_rn",
+  "plugin_root": null,
+  "source_base": "/Users/buyi/yongyue/leap_loopit_rn/.claude/skills/ui-ux-reviewer",
+  "status": "adapter_dependency",
+  "reason": "codex_adapter",
+  "target_name": "cc-loopit-ui-ux-reviewer",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-ui-ux-reviewer/SKILL.md",
+  "dependencies": [
+    "Figma MCP/plugin connection"
+  ],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-ui-ux-reviewer/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

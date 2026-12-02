@@ -1,0 +1,5 @@
+interface:
+  display_name: /superpowers-lab:using-tmux-for-interactive-commands
+  short_description: Claude 兼容入口：Use when you need to run interactive CLI tools (vim,
+policy:
+  allow_implicit_invocation: false

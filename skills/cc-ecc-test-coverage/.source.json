@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/test-coverage.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/test-coverage.md",
+  "relative": "test-coverage",
+  "source_name": "test-coverage",
+  "original": "/everything-claude-code:test-coverage",
+  "description": "Test Coverage",
+  "sha256": "7057b0ae2423a805a6b4095c2a9569b841f0080356bd9bf0d49c6ce422a9c80a",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-test-coverage",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-test-coverage/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-test-coverage/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

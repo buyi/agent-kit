@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/backend-patterns/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/backend-patterns/SKILL.md",
+  "relative": "backend-patterns",
+  "source_name": "backend-patterns",
+  "original": "/everything-claude-code:backend-patterns",
+  "description": "Backend architecture patterns, API design, database optimization, and server-side best practices for Node.js, Express, and Next.js API routes.",
+  "sha256": "229144897bded5b0ac5d39e9f3d34394234cbe6d92473a69df1a54bf211cdd5b",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/backend-patterns",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-backend-patterns",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-backend-patterns/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-backend-patterns/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:figma-icon-strict
+  short_description: Claude 兼容入口：Strict variant of figma-mcp-restore. Same cross-plat
+policy:
+  allow_implicit_invocation: false

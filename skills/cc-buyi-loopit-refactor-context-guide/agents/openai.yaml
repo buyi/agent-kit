@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:loopit-refactor-context
+  short_description: Claude 兼容入口：Use when doing any Loopit technical refactoring, mig
+policy:
+  allow_implicit_invocation: false

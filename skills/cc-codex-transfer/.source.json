@@ -1,0 +1,24 @@
+{
+  "source": "codex@openai-codex/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/commands/transfer.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/commands/transfer.md",
+  "relative": "transfer",
+  "source_name": "transfer",
+  "original": "/codex:transfer",
+  "description": "Transfer the current Claude Code session into a resumable Codex thread",
+  "sha256": "ce2047c1d766bb371e96d24a8ff0eebdbc5be2e208b26cb0a7653c92b78db596",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6",
+  "source_base": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/commands",
+  "status": "adapter_dependency",
+  "reason": "codex_adapter",
+  "target_name": "cc-codex-transfer",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-codex-transfer/SKILL.md",
+  "dependencies": [
+    "original codex-companion CLI scripts; Claude-only gate flags do not port"
+  ],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-codex-transfer/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,5 @@
+interface:
+  display_name: /connectonion:aaron-build-my-agent
+  short_description: Claude 兼容入口：Let Aaron build your agent - From simple to complex,
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: /loopit-focus-storm-triage
+  short_description: Claude 兼容入口：通用「起火/灭火」native 日志抓取-分析闭环，双端各用自己工具抓（android=adb logc
+policy:
+  allow_implicit_invocation: false

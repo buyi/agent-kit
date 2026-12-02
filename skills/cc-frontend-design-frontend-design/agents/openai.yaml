@@ -1,0 +1,5 @@
+interface:
+  display_name: /frontend-design:frontend-design
+  short_description: 'Claude 兼容入口：Guidance for distinctive, intentional visual design '
+policy:
+  allow_implicit_invocation: false

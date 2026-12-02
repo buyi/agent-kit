@@ -1,0 +1,22 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/buyi/loopit-refactor-context/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/buyi/loopit-refactor-context/SKILL.md",
+  "relative": "buyi/loopit-refactor-context",
+  "source_name": "loopit-refactor-context",
+  "original": "/buyi:loopit-refactor-context",
+  "description": "Use when doing any Loopit technical refactoring, migration, architecture work, or KMP development. Must load project docs before making decisions. Triggers on keywords like loopit, KMP, refactor, migrate, native rewrite, bridge, flavor, overseas, inland.",
+  "sha256": "4dc5ba64729b67f6fe62836200403d592827dd644eb27abcda504b30fc133dd9",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/buyi/loopit-refactor-context",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-buyi-loopit-refactor-context-guide",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-loopit-refactor-context-guide/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-loopit-refactor-context-guide/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

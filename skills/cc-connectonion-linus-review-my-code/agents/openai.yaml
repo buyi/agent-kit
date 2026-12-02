@@ -1,0 +1,5 @@
+interface:
+  display_name: /connectonion:linus-review-my-code
+  short_description: Claude 兼容入口：Get roasted! Direct, brutally honest code review tha
+policy:
+  allow_implicit_invocation: false

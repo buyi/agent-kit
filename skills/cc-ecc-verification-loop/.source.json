@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/verification-loop/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/verification-loop/SKILL.md",
+  "relative": "verification-loop",
+  "source_name": "verification-loop",
+  "original": "/everything-claude-code:verification-loop",
+  "description": "Verification Loop Skill",
+  "sha256": "850ae034c334a3c88428921043d6a2b3441284ee85b4d749fa19c62194190eaa",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/verification-loop",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-verification-loop",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-verification-loop/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-verification-loop/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

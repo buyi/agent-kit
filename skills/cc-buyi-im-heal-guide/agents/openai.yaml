@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:im-heal
+  short_description: Claude 兼容入口：native-im 自愈 loop（交互档 A）。跑 E2E case → 发现问题 → 定根因 → 改
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:build-pack
+  short_description: Claude 兼容入口：Use when building, packaging, or preparing for deplo
+policy:
+  allow_implicit_invocation: false

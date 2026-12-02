@@ -1,0 +1,8 @@
+interface:
+  display_name: "Seedleap Sentry"
+  short_description: "排查 Loopit Sentry 用户故障，关联 API、设备与认证证据"
+  brand_color: "#6E47FF"
+  default_prompt: "使用 $seedleap-sentry 排查指定 UID 或设备的故障，关联错误、API 上报和代码，给出可复核的时间线与证据边界。"
+
+policy:
+  allow_implicit_invocation: true

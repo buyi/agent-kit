@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:feature
+  short_description: Claude 兼容入口：一键 feature 工作流：需求背景 → 方案简要（等确认）→ 实施 → 验证 → 写 feature
+policy:
+  allow_implicit_invocation: false

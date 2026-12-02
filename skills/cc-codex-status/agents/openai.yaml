@@ -1,0 +1,5 @@
+interface:
+  display_name: /codex:status
+  short_description: Claude 兼容入口：Show active and recent Codex jobs for this repositor
+policy:
+  allow_implicit_invocation: false

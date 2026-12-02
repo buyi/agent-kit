@@ -1,0 +1,22 @@
+{
+  "source": "pr-review-toolkit@claude-code-plugins/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/pr-review-toolkit/1.0.0/commands/review-pr.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/pr-review-toolkit/1.0.0/commands/review-pr.md",
+  "relative": "review-pr",
+  "source_name": "review-pr",
+  "original": "/pr-review-toolkit:review-pr",
+  "description": "Comprehensive PR review using specialized agents",
+  "sha256": "5e70c17293a044e1bf9d092c80b5da8b4fd5802ebb07dc53993dec4ba7ce2fc4",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/pr-review-toolkit/1.0.0",
+  "source_base": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/pr-review-toolkit/1.0.0/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-pr-review-toolkit-review-pr",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-pr-review-toolkit-review-pr/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-pr-review-toolkit-review-pr/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

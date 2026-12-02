@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:maestro-watch
+  short_description: Claude 兼容入口：启动 Maestro 持续监控模式，自动检测并修复测试失败
+policy:
+  allow_implicit_invocation: false

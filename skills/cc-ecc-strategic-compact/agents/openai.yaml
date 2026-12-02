@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:strategic-compact
+  short_description: Claude 兼容入口：Suggests manual context compaction at logical interv
+policy:
+  allow_implicit_invocation: false

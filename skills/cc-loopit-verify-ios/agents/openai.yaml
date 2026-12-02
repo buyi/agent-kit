@@ -1,0 +1,5 @@
+interface:
+  display_name: /loopit-verify-ios
+  short_description: Claude 兼容入口：用 iOS 模拟器/真机验证 Loopit 图片与头像渲染（SmartCachedImage 的 [im
+policy:
+  allow_implicit_invocation: false

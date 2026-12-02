@@ -1,0 +1,22 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/buyi/parallel-worktree-dev/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/buyi/parallel-worktree-dev/SKILL.md",
+  "relative": "buyi/parallel-worktree-dev",
+  "source_name": "parallel-worktree-dev",
+  "original": "/buyi:parallel-worktree-dev",
+  "description": "Use when starting parallel development tasks — simultaneously fixing bugs on one branch and developing features on another, using git worktrees to keep workspaces isolated. Triggers on keywords like \"parallel\", \"同时开发\", \"修 bug 同时做功能\", \"两个任务并行\", \"worktree\".",
+  "sha256": "22aa561fc5040cd3419e5f3d136e3e33c7a3cd15a95d6d64ccffe0327622c750",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/buyi/parallel-worktree-dev",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-buyi-parallel-worktree-dev-guide",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-parallel-worktree-dev-guide/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-parallel-worktree-dev-guide/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

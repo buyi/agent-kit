@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/coding-standards/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/coding-standards/SKILL.md",
+  "relative": "coding-standards",
+  "source_name": "coding-standards",
+  "original": "/everything-claude-code:coding-standards",
+  "description": "Universal coding standards, best practices, and patterns for TypeScript, JavaScript, React, and Node.js development.",
+  "sha256": "1827f282caa07d38ec64ce7bf2bbc4fc1a703080c9346e17aea731a08aafac24",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/coding-standards",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-coding-standards",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-coding-standards/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-coding-standards/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

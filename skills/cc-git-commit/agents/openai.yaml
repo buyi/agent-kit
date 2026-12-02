@@ -1,0 +1,5 @@
+interface:
+  display_name: /commit-commands:commit
+  short_description: Claude 兼容入口：Create a git commit
+policy:
+  allow_implicit_invocation: false

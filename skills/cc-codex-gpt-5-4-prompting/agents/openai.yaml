@@ -1,0 +1,5 @@
+interface:
+  display_name: /codex:gpt-5-4-prompting
+  short_description: Claude 兼容入口：Internal guidance for composing Codex and GPT-5.4 pr
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:tdd-workflow
+  short_description: Claude 兼容入口：Use this skill when writing new features, fixing bug
+policy:
+  allow_implicit_invocation: false

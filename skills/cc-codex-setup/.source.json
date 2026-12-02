@@ -1,0 +1,24 @@
+{
+  "source": "codex@openai-codex/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/commands/setup.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/commands/setup.md",
+  "relative": "setup",
+  "source_name": "setup",
+  "original": "/codex:setup",
+  "description": "Check whether the local Codex CLI is ready and optionally toggle the stop-time review gate",
+  "sha256": "e2d2c2671d7ea86691687030d6f8f6f3f054445cec06207d874732a2c6e0d2fa",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6",
+  "source_base": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/commands",
+  "status": "adapter_dependency",
+  "reason": "codex_adapter",
+  "target_name": "cc-codex-setup",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-codex-setup/SKILL.md",
+  "dependencies": [
+    "original codex-companion CLI scripts; Claude-only gate flags do not port"
+  ],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-codex-setup/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

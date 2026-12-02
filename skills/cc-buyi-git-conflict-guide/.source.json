@@ -1,0 +1,22 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/buyi/git-conflict/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/buyi/git-conflict/SKILL.md",
+  "relative": "buyi/git-conflict",
+  "source_name": "git-conflict",
+  "original": "/buyi:git-conflict",
+  "description": "Use when resolving git merge conflicts, PR has conflicts, or need to sync feature branch with main/dev",
+  "sha256": "8f4c6978d3d26b2d73af6e599a7bf2a6e13233451b2251977f3a31af792d6844",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/buyi/git-conflict",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-buyi-git-conflict-guide",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-git-conflict-guide/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-git-conflict-guide/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

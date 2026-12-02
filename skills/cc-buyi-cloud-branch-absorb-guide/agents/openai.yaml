@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:cloud-branch-absorb
+  short_description: Claude 兼容入口：Use when pulling a Claude Code cloud-generated branc
+policy:
+  allow_implicit_invocation: false

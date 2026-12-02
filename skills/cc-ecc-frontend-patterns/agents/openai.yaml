@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:frontend-patterns
+  short_description: Claude 兼容入口：Frontend development patterns for React, Next.js, st
+policy:
+  allow_implicit_invocation: false

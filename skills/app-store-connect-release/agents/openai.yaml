@@ -1,0 +1,7 @@
+interface:
+  display_name: "App Store Connect Release"
+  short_description: "Prepare iOS releases and localized notes"
+  default_prompt: "Use $app-store-connect-release to prepare an iOS release with localized App Store Connect notes."
+
+policy:
+  allow_implicit_invocation: true

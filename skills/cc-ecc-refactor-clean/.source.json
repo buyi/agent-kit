@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/refactor-clean.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/refactor-clean.md",
+  "relative": "refactor-clean",
+  "source_name": "refactor-clean",
+  "original": "/everything-claude-code:refactor-clean",
+  "description": "Refactor Clean",
+  "sha256": "52b0fdafc9172d79fd2655e56926f82d1ea2b64356e7edf725be7564d73f3a16",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-refactor-clean",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-refactor-clean/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-refactor-clean/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

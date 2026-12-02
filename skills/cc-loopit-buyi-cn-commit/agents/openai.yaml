@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:cn-commit
+  short_description: Claude 兼容入口：中国版提交命令
+policy:
+  allow_implicit_invocation: false

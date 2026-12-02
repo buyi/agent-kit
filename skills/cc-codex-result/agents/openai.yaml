@@ -1,0 +1,5 @@
+interface:
+  display_name: /codex:result
+  short_description: Claude 兼容入口：Show the stored final output for a finished Codex jo
+policy:
+  allow_implicit_invocation: false

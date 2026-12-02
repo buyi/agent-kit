@@ -1,0 +1,5 @@
+interface:
+  display_name: /loopit-global-motion-rules
+  short_description: Claude 兼容入口：用于 Loopit RN 项目中任何动效、全局动效规则、动画曲线、动画时长、页面侧拉/返回、push/p
+policy:
+  allow_implicit_invocation: false

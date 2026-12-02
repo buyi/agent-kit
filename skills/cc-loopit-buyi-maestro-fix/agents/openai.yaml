@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:maestro-fix
+  short_description: Claude 兼容入口：分析测试失败报告并自动修复代码问题
+policy:
+  allow_implicit_invocation: false

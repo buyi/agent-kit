@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mac 磁盘盘点与清理"
+  short_description: "存储整理：盘点 Mac 磁盘占用，定位回涨原因，按授权清理并核验实际释放空间"
+  default_prompt: "使用 $mac-storage-cleanup 盘点本机存储、对比上次结果，并清理已授权且确认可回收的内容。"

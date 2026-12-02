@@ -1,0 +1,22 @@
+{
+  "source": "commit-commands@claude-code-plugins/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/commit-commands/1.0.0/commands/commit-push-pr.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/commit-commands/1.0.0/commands/commit-push-pr.md",
+  "relative": "commit-push-pr",
+  "source_name": "commit-push-pr",
+  "original": "/commit-commands:commit-push-pr",
+  "description": "Commit, push, and open a PR",
+  "sha256": "3bc3d171939149cbbef141cbced553dce6ba6f97dac4a764f4ef1e055c35064d",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/commit-commands/1.0.0",
+  "source_base": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/commit-commands/1.0.0/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-git-commit-push-pr",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-git-commit-push-pr/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-git-commit-push-pr/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

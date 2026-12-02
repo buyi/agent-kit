@@ -1,0 +1,22 @@
+{
+  "source": "elements-of-style@superpowers-marketplace/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/elements-of-style/1.0.0/skills/writing-clearly-and-concisely/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/elements-of-style/1.0.0/skills/writing-clearly-and-concisely/SKILL.md",
+  "relative": "writing-clearly-and-concisely",
+  "source_name": "writing-clearly-and-concisely",
+  "original": "/elements-of-style:writing-clearly-and-concisely",
+  "description": "Apply Strunk's timeless writing rules to ANY prose humans will read—documentation, commit messages, error messages, explanations, reports, or UI text. Makes your writing clearer, stronger, and more professional.",
+  "sha256": "1448ea19147b339ce37ae70551b233bb329d6bdfa46f0bf627b43b6133372233",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/elements-of-style/1.0.0",
+  "source_base": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/elements-of-style/1.0.0/skills/writing-clearly-and-concisely",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-elements-of-style-writing-clearly-and-concisely",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-elements-of-style-writing-clearly-and-concisely/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-elements-of-style-writing-clearly-and-concisely/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

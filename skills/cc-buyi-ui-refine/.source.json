@@ -1,0 +1,24 @@
+{
+  "source": "personal-commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/commands/buyi/ui-refine.md",
+  "realpath": "/Users/buyi/.claude/commands/buyi/ui-refine.md",
+  "relative": "buyi/ui-refine",
+  "source_name": "ui-refine",
+  "original": "/buyi:ui-refine",
+  "description": "启动一轮 UI 细节打磨会话。按 4 阶段流程：收集上下文 → 现状分析 + 根因 → 给方案等审批 → 实施 + 视觉验证。规范见 ~/.claude/skills/buyi/ui-refine/SKILL.md",
+  "sha256": "667d524b9f7d35938fac18311af135291d42282e0e99569244c71961515c1abe",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/commands/buyi",
+  "status": "adapter_dependency",
+  "reason": "codex_adapter",
+  "target_name": "cc-buyi-ui-refine",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-ui-refine/SKILL.md",
+  "dependencies": [
+    "Figma MCP/plugin connection"
+  ],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-ui-refine/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,22 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/buyi/cloud-branch-absorb/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/buyi/cloud-branch-absorb/SKILL.md",
+  "relative": "buyi/cloud-branch-absorb",
+  "source_name": "cloud-branch-absorb",
+  "original": "/buyi:cloud-branch-absorb",
+  "description": "Use when pulling a Claude Code cloud-generated branch to locally review, critically evaluate, and selectively redevelop. Triggers on keywords like \"cloud branch\", \"absorb\", \"redevelop\", \"review cloud implementation\", \"辩证吸收\", \"云端分支\".",
+  "sha256": "b01170d2ba8ce652309135c20940a375116bd3838e120f13c9ffa0e27ad200b8",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/buyi/cloud-branch-absorb",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-buyi-cloud-branch-absorb-guide",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-cloud-branch-absorb-guide/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-cloud-branch-absorb-guide/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,5 @@
+interface:
+  display_name: /pitfall
+  short_description: Claude 兼容入口：将当前对话中的踩坑经验沉淀到 /Users/buyi/yongyue/memory/pitfalls，按
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:code-lint
+  short_description: Claude 兼容入口：Use when checking code quality, linting, or formatti
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: /synced:21f7bd10-1532-4939-a093-14d4e9383901_4c929cc9-e1e7-448c-b44f-709327cfefd0:import-memory
+  short_description: Claude 兼容入口：Import a memory export from another AI assistant int
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:refactor-clean
+  short_description: Claude 兼容入口：Refactor Clean
+policy:
+  allow_implicit_invocation: false

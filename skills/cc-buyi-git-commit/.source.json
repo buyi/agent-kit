@@ -1,0 +1,22 @@
+{
+  "source": "personal-commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/commands/buyi/git-commit.md",
+  "realpath": "/Users/buyi/.claude/commands/buyi/git-commit.md",
+  "relative": "buyi/git-commit",
+  "source_name": "git-commit",
+  "original": "/buyi:git-commit",
+  "description": "交互式 add + commit 流程：先查状态、总结改动、提议 message，等用户确认后再写。中文沟通，永不 push、永不 amend、永不 --no-verify。",
+  "sha256": "6930d76a2eeac6e4002f846a3aebaefe77d908ce86752c8269cb4906d7673731",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/commands/buyi",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-buyi-git-commit",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-git-commit/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-git-commit/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

@@ -1,0 +1,5 @@
+interface:
+  display_name: /figma:figma-code-connect
+  short_description: Claude 兼容入口：Creates and maintains Figma Code Connect template fi
+policy:
+  allow_implicit_invocation: false

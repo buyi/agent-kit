@@ -1,0 +1,22 @@
+{
+  "source": "superpowers-lab@superpowers-marketplace/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-lab/0.5.0/skills/using-tmux-for-interactive-commands/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-lab/0.5.0/skills/using-tmux-for-interactive-commands/SKILL.md",
+  "relative": "using-tmux-for-interactive-commands",
+  "source_name": "using-tmux-for-interactive-commands",
+  "original": "/superpowers-lab:using-tmux-for-interactive-commands",
+  "description": "Use when you need to run interactive CLI tools (vim, git rebase -i, Python REPL, etc.) that require real-time input/output - provides tmux-based approach for controlling interactive sessions through detached sessions and send-keys",
+  "sha256": "51a3f28d4d16b8847bdc5a8d42c2d9987f83bbdf68550db20b8b59b7b32c6a84",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-lab/0.5.0",
+  "source_base": "/Users/buyi/.claude/plugins/cache/superpowers-marketplace/superpowers-lab/0.5.0/skills/using-tmux-for-interactive-commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-superpowers-lab-using-tmux-for-interactive-commands",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-lab-using-tmux-for-interactive-commands/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-superpowers-lab-using-tmux-for-interactive-commands/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

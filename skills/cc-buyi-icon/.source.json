@@ -1,0 +1,22 @@
+{
+  "source": "personal-commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/commands/buyi/icon.md",
+  "realpath": "/Users/buyi/.claude/commands/buyi/icon.md",
+  "relative": "buyi/icon",
+  "source_name": "icon",
+  "original": "/buyi:icon",
+  "description": "Figma 图标严格模式 — 在 figma-mcp-restore 的全套布局/MCP/命名规则之上，强制 §10.5：所有 icon 必须从 Figma 导出为静态 SVG 落盘到 assets/icons/，禁止 lucide / heroicons / material-symbols / fontawesome / feather / tabler / phosphor / bootstrap-icons / icon font / emoji 代替 / 手写近似 SVG / 残留 figma-alpha-api.s3.* 临时 URL。",
+  "sha256": "272a177640002ff1913330eda40b072ebb137539e98999f515f62478b5f5d608",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/commands/buyi",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-buyi-icon",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-icon/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-buyi-icon/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

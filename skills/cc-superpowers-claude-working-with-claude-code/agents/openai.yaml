@@ -1,0 +1,5 @@
+interface:
+  display_name: /superpowers-developing-for-claude-code:working-with-claude-code
+  short_description: Claude 兼容入口：Use when working with Claude Code CLI, plugins, hook
+policy:
+  allow_implicit_invocation: false

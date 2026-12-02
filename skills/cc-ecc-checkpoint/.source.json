@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/checkpoint.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands/checkpoint.md",
+  "relative": "checkpoint",
+  "source_name": "checkpoint",
+  "original": "/everything-claude-code:checkpoint",
+  "description": "Checkpoint Command",
+  "sha256": "688a05474a64fb9543841d8e428a3a27dfb999bb88c0e648df09961b2247ddad",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-checkpoint",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-checkpoint/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-checkpoint/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

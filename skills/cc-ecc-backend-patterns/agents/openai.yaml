@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:backend-patterns
+  short_description: 'Claude 兼容入口：Backend architecture patterns, API design, database '
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: /figma:figma-shaders
+  short_description: 'Claude 兼容入口：**MANDATORY prerequisite** — load this skill before '
+policy:
+  allow_implicit_invocation: false

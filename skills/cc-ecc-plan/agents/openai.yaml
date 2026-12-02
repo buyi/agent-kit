@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:plan
+  short_description: Claude 兼容入口：Restate requirements, assess risks, and create step-
+policy:
+  allow_implicit_invocation: false

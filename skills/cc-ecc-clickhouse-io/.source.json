@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/clickhouse-io/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/clickhouse-io/SKILL.md",
+  "relative": "clickhouse-io",
+  "source_name": "clickhouse-io",
+  "original": "/everything-claude-code:clickhouse-io",
+  "description": "ClickHouse database patterns, query optimization, analytics, and data engineering best practices for high-performance analytical workloads.",
+  "sha256": "8e0d4fd171e1ec995d642b84aeaf5843c8d6976c8d12e0a572fb807d9f351166",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/clickhouse-io",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-clickhouse-io",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-clickhouse-io/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-clickhouse-io/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

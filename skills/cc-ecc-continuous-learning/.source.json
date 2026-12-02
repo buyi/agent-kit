@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/continuous-learning/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/continuous-learning/SKILL.md",
+  "relative": "continuous-learning",
+  "source_name": "continuous-learning",
+  "original": "/everything-claude-code:continuous-learning",
+  "description": "Automatically extract reusable patterns from Claude Code sessions and save them as learned skills for future use.",
+  "sha256": "bcf0fe95b3b7b67c1bd59ec75cfd7fa40a9d698d0030ac14f3a45a5a98f1483d",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/continuous-learning",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-continuous-learning",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-continuous-learning/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-continuous-learning/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

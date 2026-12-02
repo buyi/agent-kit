@@ -1,0 +1,5 @@
+interface:
+  display_name: /everything-claude-code:update-codemaps
+  short_description: Claude 兼容入口：Update Codemaps
+policy:
+  allow_implicit_invocation: false

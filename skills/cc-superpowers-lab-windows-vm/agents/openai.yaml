@@ -1,0 +1,5 @@
+interface:
+  display_name: /superpowers-lab:windows-vm
+  short_description: 'Claude 兼容入口：Create, manage, or connect to a headless Windows 11 '
+policy:
+  allow_implicit_invocation: false

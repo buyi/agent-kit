@@ -1,0 +1,22 @@
+{
+  "source": "personal-commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/commands/pitfall.md",
+  "realpath": "/Users/buyi/.claude/commands/pitfall.md",
+  "relative": "pitfall",
+  "source_name": "pitfall",
+  "original": "/pitfall",
+  "description": "将当前对话中的踩坑经验沉淀到 /Users/buyi/yongyue/memory/pitfalls，按 card/playbook/index 结构写入。适用于 Codex、Claude Code、本机环境、IDE、shell、移动构建、agent 协作流程等可复用经验。",
+  "sha256": "196979b70a310432c6a7dbd9727501c9792990622f44623bad416451b52d190a",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-pitfall",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-pitfall/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-pitfall/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

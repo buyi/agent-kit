@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:git-conflict
+  short_description: Claude 兼容入口：Use when resolving git merge conflicts, PR has confl
+policy:
+  allow_implicit_invocation: false

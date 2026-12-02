@@ -1,0 +1,5 @@
+interface:
+  display_name: /ui-design-handoff
+  short_description: Claude 兼容入口：视觉验收 + 双平台截图 + 录像 + 飞书推送给设计师。手动触发命中视觉验收/设计验收/发设计师/给设
+policy:
+  allow_implicit_invocation: false

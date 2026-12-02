@@ -1,0 +1,22 @@
+{
+  "source": "everything-claude-code@everything-claude-code/skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/project-guidelines-example/SKILL.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/project-guidelines-example/SKILL.md",
+  "relative": "project-guidelines-example",
+  "source_name": "project-guidelines-example",
+  "original": "/everything-claude-code:project-guidelines-example",
+  "description": "Project Guidelines Skill (Example)",
+  "sha256": "d8156f2df70d407dcfa433d279c9160430ef00c1bfb015ae2cf495f7c1392d8a",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3",
+  "source_base": "/Users/buyi/.claude/plugins/cache/everything-claude-code/everything-claude-code/660e0d3badd3/skills/project-guidelines-example",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-ecc-project-guidelines-example",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-project-guidelines-example/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-ecc-project-guidelines-example/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

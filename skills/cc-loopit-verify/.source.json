@@ -1,0 +1,22 @@
+{
+  "source": "personal-skills",
+  "kind": "skill",
+  "path": "/Users/buyi/.claude/skills/loopit-verify/SKILL.md",
+  "realpath": "/Users/buyi/.claude/skills/loopit-verify/SKILL.md",
+  "relative": "loopit-verify",
+  "source_name": "loopit-verify",
+  "original": "/loopit-verify",
+  "description": "用真机/模拟器验证 Loopit 图片与头像渲染（基于 SmartCachedImage 的 [imgchk] dev 日志 + scripts/verify-images.mjs 工具 + adb 遍历各场景路由）。触发：图片验收 / 真机验证图片 / 验证 SmartCachedImage / 头像加载 / over-fetch / 缓存命中 / Cookie-CF 403 风险排查 / loopit-verify / 遍历所有场景抓图片日志。",
+  "sha256": "ceb3f31770aba81c7c163c9250b939c898ac731ab8ca4bb95987bb57803b6ea9",
+  "repository": null,
+  "plugin_root": null,
+  "source_base": "/Users/buyi/.claude/skills/loopit-verify",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-loopit-verify",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-verify/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-verify/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

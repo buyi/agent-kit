@@ -1,0 +1,5 @@
+interface:
+  display_name: /superpowers:executing-plans
+  short_description: Claude 兼容入口：Use when you have a written implementation plan to e
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,22 @@
+{
+  "source": "loopit-commands",
+  "kind": "command",
+  "path": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi/verify.md",
+  "realpath": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi/verify.md",
+  "relative": "buyi/verify",
+  "source_name": "verify",
+  "original": "/buyi:verify",
+  "description": "代码验证命令",
+  "sha256": "f64c77279f84ca2edb039a7c7ade7ba41b3f6ea97a8f7feac444653fc28ebec4",
+  "repository": "/Users/buyi/yongyue/leap_loopit_rn",
+  "plugin_root": null,
+  "source_base": "/Users/buyi/yongyue/leap_loopit_rn/.claude/commands/buyi",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-loopit-buyi-verify",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-buyi-verify/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-loopit-buyi-verify/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

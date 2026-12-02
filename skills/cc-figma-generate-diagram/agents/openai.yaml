@@ -1,0 +1,5 @@
+interface:
+  display_name: /figma:figma-generate-diagram
+  short_description: Claude 兼容入口：MANDATORY prerequisite — load this skill BEFORE ever
+policy:
+  allow_implicit_invocation: false

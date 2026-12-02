@@ -1,0 +1,5 @@
+interface:
+  display_name: /buyi:git-commit
+  short_description: Claude 兼容入口：交互式 add + commit 流程：先查状态、总结改动、提议 message，等用户确认后再写。中文
+policy:
+  allow_implicit_invocation: false

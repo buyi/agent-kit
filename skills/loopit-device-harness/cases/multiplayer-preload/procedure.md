@@ -1,0 +1,5 @@
+# Multiplayer preload case
+
+Run the shared verifier with `case.json`. For Android, run `extract_native.py` on each bounded evidence log before adding the numeric observation to the trace. Set the observation's `value` from `visualReadyMs` and its `derivedArtifactPath` to the extractor output. The verifier checks the extracted value and source log hash. The extractor selects exactly one final, visible `tag:0` PageLoadTrace T8 for the target project and requires its WebView to come from a `preload:` Pool owner in the `on` condition. An ambiguous or missing result fails extraction instead of silently choosing a convenient timing line.
+
+The baseline is `off` and the candidate is `on`. Both use the same installed APK; JS variants come from Metro with `EXPO_PUBLIC_MULTIPLAYER_PRELOAD=0` or `1`. Force-stop the app before each run. Navigate to Home > Multiplayer, then perform `open-first-playing-now` by tapping Playing Now item 1. Record the action receipt and bind the subsequent screenshot and bounded logs to that action ID in one trace. Start the log window before the tap and collect it afterward.

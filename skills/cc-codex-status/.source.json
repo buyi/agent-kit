@@ -1,0 +1,24 @@
+{
+  "source": "codex@openai-codex/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/commands/status.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/commands/status.md",
+  "relative": "status",
+  "source_name": "status",
+  "original": "/codex:status",
+  "description": "Show active and recent Codex jobs for this repository, including review-gate status",
+  "sha256": "1af1dadf984bc65349935b288d8c078caedfd6272a6514a9ee93992f17bda489",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6",
+  "source_base": "/Users/buyi/.claude/plugins/cache/openai-codex/codex/1.0.6/commands",
+  "status": "adapter_dependency",
+  "reason": "codex_adapter",
+  "target_name": "cc-codex-status",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-codex-status/SKILL.md",
+  "dependencies": [
+    "original codex-companion CLI scripts; Claude-only gate flags do not port"
+  ],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-codex-status/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}

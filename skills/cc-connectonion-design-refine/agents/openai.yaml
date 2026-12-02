@@ -1,0 +1,5 @@
+interface:
+  display_name: /connectonion:design-refine
+  short_description: 'Claude 兼容入口：Analyze and iteratively refine website design until '
+policy:
+  allow_implicit_invocation: false

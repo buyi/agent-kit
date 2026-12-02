@@ -1,0 +1,22 @@
+{
+  "source": "commit-commands@claude-code-plugins/commands",
+  "kind": "command",
+  "path": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/commit-commands/1.0.0/commands/clean_gone.md",
+  "realpath": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/commit-commands/1.0.0/commands/clean_gone.md",
+  "relative": "clean_gone",
+  "source_name": "clean_gone",
+  "original": "/commit-commands:clean_gone",
+  "description": "Cleans up all git branches marked as [gone] (branches that have been deleted on the remote but still exist locally), including removing associated worktrees.",
+  "sha256": "4f07fa2ccf4f81a69c6455bdc563b53a3d3b20aea6e4e82337c52b172ee02344",
+  "repository": null,
+  "plugin_root": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/commit-commands/1.0.0",
+  "source_base": "/Users/buyi/.claude/plugins/cache/claude-code-plugins/commit-commands/1.0.0/commands",
+  "status": "adapter",
+  "reason": "codex_adapter",
+  "target_name": "cc-git-clean-gone",
+  "target_path": "/Users/buyi/yongyue/skill/shared-skills/cc-git-clean-gone/SKILL.md",
+  "dependencies": [],
+  "blockers": [],
+  "snapshot": "/Users/buyi/yongyue/skill/shared-skills/cc-git-clean-gone/references/claude-source.md",
+  "format": "claude-command-adapter/1"
+}
