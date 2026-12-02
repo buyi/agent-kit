@@ -93,7 +93,7 @@
 - [抓 native-feed 日志必须带全 4 个 tag（-Audio/-Pool/-PoolModule 漏一个就丢整条音频/池化线索）+ 持续落盘不靠 logcat -d](playbooks/native-feed-logcat-tags.md)
 - [用 CDP 验尸 Android WebView（含第三方 SDK 自己创建的）：adb forward + localabstract 原理、六个子命令、Google 广告 adView 本质是 WebView 的证据链](playbooks/2026-08-android-webview-cdp.md)
 - [新增「可观测值 / 不变量」前的自检四问（生产可达性 / 值域 / 不变量落点 / 事实来源）](playbooks/new-observable-value-selfcheck.md)
-- [技术需求设计阶段四表闸门与反假绿 SOP（跨层接缝与乱序表 / 单一事实源与原子清理表 / 五出口矩阵 / 反假绿 DoD 与 PR 安全半径）](playbooks/design-four-tables-anti-false-green.md)
+- [技术需求设计阶段「七律 + 四表闸门」与反假绿 SOP（乱序对称原子 / 单一真源 / 五出口+防假死 / Key 幂等锁票 / 物理闭环先缩后扩 / 反假绿 DoD）](playbooks/design-four-tables-anti-false-green.md)
 
 ## Tools
 
