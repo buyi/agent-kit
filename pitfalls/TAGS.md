@@ -38,3 +38,6 @@
 - `mcp`
 - `qiangge`
 - `state-machine`
+- `fabric`
+- `reanimated`
+- `expo-router`

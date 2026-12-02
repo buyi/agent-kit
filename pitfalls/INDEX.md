@@ -79,6 +79,7 @@
 - [Android Credential Manager 起窗 338~1264ms 无 loading：AppState/ActivityLifecycle 测到的都是透明 HiddenActivity，账号选择器在 GMS 进程（正解=遮罩覆盖整个 collecting，附真机量法与 instrumentation 假阴性教训）](cards/2026-08-android-credential-manager-window-timing.md)
 - [Android 双引擎控制面真机黑屏（bindCommandId 幽灵 HostStack 宿主 + 早到 prop 丢失 / onAttachedToWindow 未清 detached / 空 FrameLayout 缺 UI 壳 / 预加载同步回放抢跑）与“假绿”验收三连坑（未登录冷启日志 / 绕开真 View 壳 / 不截屏只看前 5 秒日志）](cards/2026-11-28-android-dual-engine-black-screen-and-false-green-verification.md)
 - [设计阶段只画理想内核 + Happy Path → 纯状态机 100% 全绿仍爆 20 个跨层影子状态与五出口真问题（先删表/摘监听吞副作用、五出口漏收口、334 文件大 PR 超审查上限；沉淀四表闸门与 design-hardening-gate Skill）](cards/2026-12-design-happy-path-glue-shadow-state-five-exits.md)
+- [Android Fabric 动态无障碍属性缺 `collapsable={false}` 触发运行期 Unflatten + Reanimated 同帧提交 → `RetryableMountingLayerException: Unable to find viewState` 拆毁 `ReactInstance` 露出 `#FF4180` 纯粉屏僵死（`CommerceHost.tsx:68`）](cards/2026-12-android-fabric-unflatten-reanimated-pink-screen-freeze.md)
 
 ## Playbooks
 
@@ -94,6 +95,7 @@
 - [用 CDP 验尸 Android WebView（含第三方 SDK 自己创建的）：adb forward + localabstract 原理、六个子命令、Google 广告 adView 本质是 WebView 的证据链](playbooks/2026-08-android-webview-cdp.md)
 - [新增「可观测值 / 不变量」前的自检四问（生产可达性 / 值域 / 不变量落点 / 事实来源）](playbooks/new-observable-value-selfcheck.md)
 - [技术需求设计阶段「七律 + 四表闸门」与反假绿 SOP（乱序对称原子 / 单一真源 / 五出口+防假死 / Key 幂等锁票 / 物理闭环先缩后扩 / 反假绿 DoD）](playbooks/design-four-tables-anti-false-green.md)
+- [Native ↔ Expo/RN 四条耦合通道（AppRegistry / Bundle / TurboModule+Fabric / 配置）与 Fabric 渲染管线第一性原理速查](playbooks/rn-expo-native-four-couplings-and-fabric.md)
 
 ## Tools
 
