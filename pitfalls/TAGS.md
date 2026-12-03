@@ -41,3 +41,8 @@
 - `fabric`
 - `reanimated`
 - `expo-router`
+- `thinkdata`
+- `ab-testing`
+- `analytics-queue`
+- `worktree`
+- `metro`

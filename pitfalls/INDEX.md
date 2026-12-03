@@ -1,5 +1,18 @@
 # Pitfall Index
 
+## Timeline（按日期倒序）
+
+### 2026-12-03
+- [ThinkData 指标归因先核原始时间线：`p_slide` 触发 `analyticsEventQueue` 满批 `await flush()` 阻塞 `p_exp` 3~4s 造假慢尾与 A/B 误判](cards/2026-12-03-analytics-flush-stalls-p-exp-and-ab-attribution-trap.md)
+- [Git Worktree 打 Android `stagingRelease` 包两连坑（`node_modules` 软链炸 Metro / release 无视 `setprop`）+ NativeFeed 切页与超时边界红线](cards/2026-12-03-worktree-android-release-build-and-native-feed-boundaries.md)
+
+### 2026-12（近期）
+- [Android Fabric 动态无障碍属性缺 `collapsable={false}` 触发运行期 Unflatten + Reanimated 同帧提交 → 纯粉屏僵死](cards/2026-12-android-fabric-unflatten-reanimated-pink-screen-freeze.md)
+- [设计阶段只画理想内核 + Happy Path → 纯状态机 100% 全绿仍爆 20 个跨层影子状态与五出口真问题](cards/2026-12-design-happy-path-glue-shadow-state-five-exits.md)
+
+### 2026-11-28
+- [Android 双引擎控制面真机黑屏与“假绿”验收三连坑](cards/2026-11-28-android-dual-engine-black-screen-and-false-green-verification.md)
+
 ## Local Machine
 
 - [Android Studio Gradle cannot start node](cards/2026-05-android-studio-gradle-node.md)
@@ -80,6 +93,8 @@
 - [Android 双引擎控制面真机黑屏（bindCommandId 幽灵 HostStack 宿主 + 早到 prop 丢失 / onAttachedToWindow 未清 detached / 空 FrameLayout 缺 UI 壳 / 预加载同步回放抢跑）与“假绿”验收三连坑（未登录冷启日志 / 绕开真 View 壳 / 不截屏只看前 5 秒日志）](cards/2026-11-28-android-dual-engine-black-screen-and-false-green-verification.md)
 - [设计阶段只画理想内核 + Happy Path → 纯状态机 100% 全绿仍爆 20 个跨层影子状态与五出口真问题（先删表/摘监听吞副作用、五出口漏收口、334 文件大 PR 超审查上限；沉淀四表闸门与 design-hardening-gate Skill）](cards/2026-12-design-happy-path-glue-shadow-state-five-exits.md)
 - [Android Fabric 动态无障碍属性缺 `collapsable={false}` 触发运行期 Unflatten + Reanimated 同帧提交 → `RetryableMountingLayerException: Unable to find viewState` 拆毁 `ReactInstance` 露出 `#FF4180` 纯粉屏僵死（`CommerceHost.tsx:68`）](cards/2026-12-android-fabric-unflatten-reanimated-pink-screen-freeze.md)
+- [2026-12-03] [ThinkData 指标归因先核原始时间线：`p_slide` 触发 `analyticsEventQueue` 满批 `await flush()` 阻塞 `p_exp` 3~4s 造假慢尾与 A/B 误判（先比 `#event_time - td_track_t` 与前置间隔，禁凭汇总表编机制）](cards/2026-12-03-analytics-flush-stalls-p-exp-and-ab-attribution-trap.md)
+- [2026-12-03] [Git Worktree 打 Android `stagingRelease` 包两连坑（`node_modules` 整目录软链导致 `../modules/*` 越界炸 Metro / release 无视 `setprop` 走 Compass）+ MIUI 冷启 17.5s 与 NativeFeed 静音拖拽/后台超时边界](cards/2026-12-03-worktree-android-release-build-and-native-feed-boundaries.md)
 
 ## Playbooks
 
