@@ -8,12 +8,14 @@ import os
 import re
 import subprocess
 import sys
+import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from itertools import pairwise
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -50,6 +52,49 @@ def ratio(n, d, scale=100):
     return round(scale * n / d, 6) if d else None
 
 
+def _async_td(sql, token):
+    def request(endpoint, params, body=None):
+        req = Request(
+            "https://tea-open.loopit.me/open/" + endpoint + "?" + urlencode({"token": token, **params}),
+            data=urlencode(body).encode() if body is not None else None,
+        )
+        try:
+            with urlopen(req, timeout=45) as response:
+                return response.read().decode()
+        except OSError as err:
+            raise RuntimeError(
+                f"ThinkData {endpoint} failed ({type(err).__name__}, HTTP {getattr(err, 'code', 'unknown')})"
+            ) from None
+
+    def result(endpoint, params, body=None):
+        meta = json.loads(request(endpoint, params, body))
+        if meta.get("return_code") != 0:
+            raise RuntimeError(f"ThinkData {endpoint} returned code {meta.get('return_code')}")
+        return meta["data"]
+
+    job = result("submit-sql", {}, {"sql": sql, "format": "json", "pageSize": 5000})
+    params = {"taskId": job["taskId"]}
+    deadline = time.monotonic() + 600
+    while time.monotonic() < deadline:
+        status = result("sql-task-info", params)
+        if status["status"] == "FINISHED":
+            stat = status["resultStat"]
+            rows = []
+            for page in range(stat["pageCount"]):
+                payload = request("sql-result-page", {**params, "pageId": page})
+                for line in payload.splitlines():
+                    if line.strip():
+                        row = json.loads(line)
+                        rows.append(row if isinstance(row, dict) else dict(zip(stat["headers"], row, strict=True)))
+            if len(rows) != stat["rowCount"]:
+                raise RuntimeError("Incomplete ThinkData asynchronous result")
+            return rows
+        if status["status"] in {"FAILED", "CANCELLED", "CANCELED"}:
+            raise RuntimeError("ThinkData asynchronous query " + status["status"])
+        time.sleep(3)
+    raise RuntimeError("ThinkData asynchronous query did not finish within 10 minutes")
+
+
 def query_td(sql):
     token = os.environ.get("TEA_OPEN_TOKEN")
     if not token:
@@ -62,6 +107,10 @@ def query_td(sql):
         with urlopen(req, timeout=105) as response:
             lines = response.read().decode().splitlines()
     except OSError as err:
+        if (isinstance(err, HTTPError) and err.code in (502, 503, 504)
+                or isinstance(err, TimeoutError)
+                or isinstance(err, URLError) and isinstance(err.reason, TimeoutError)):
+            return _async_td(sql, token)
         raise RuntimeError(
             f"ThinkData request failed ({type(err).__name__}, HTTP {getattr(err, 'code', 'unknown')})"
         ) from None
@@ -314,7 +363,7 @@ def summarize(snapshot, windows, exp_windows, versions):
     return results
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", required=True)
     parser.add_argument("--compare")
@@ -327,7 +376,7 @@ def main():
     parser.add_argument(
         "--out", type=Path, default=Path.home() / ".local/share/loopit-release-polls"
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     versions = [v for v in (args.target, args.compare) if v]
     if len(set(versions)) != len(versions) or any(
         not re.fullmatch(r"\d+\.\d+\.\d+", v) for v in versions
@@ -342,19 +391,19 @@ def main():
     with (folder / ".poll.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         complete_path = folder / (stamp + ".json")
-        if complete_path.exists():
-            saved = json.loads(complete_path.read_text())
-            if (
-                args.since
-                and saved["windows"].get("since", [None])[0] != args.since.isoformat()
-            ):
-                parser.error(
-                    "A completed snapshot already exists with a different --since; use a distinct --out for a separate comparison"
-                )
-            print(complete_path)
-            return 0
-        candidates = [f for f in folder.glob("????????-????.json") if f.stem < stamp]
-        previous = json.loads(max(candidates).read_text()) if candidates else {}
+        partial_path = folder / (stamp + ".partial.json")
+        def matches_pair(snap):
+            return snap.get("target") == args.target and snap.get("compare") == args.compare
+
+        previous = {}
+        for candidate in sorted(folder.glob("????????-????.json"), reverse=True):
+            if candidate.stem >= stamp:
+                continue
+            data = json.loads(candidate.read_text())
+            if (matches_pair(data) and not data.get("errors")
+                    and local(data["cutoff"]).strftime("%Y%m%d-%H%M") == candidate.stem):
+                previous = data
+                break
         since = args.since or (local(previous["cutoff"]) if previous else None)
         day = cutoff.replace(hour=0, minute=0)
         windows = {"day": (day, cutoff)}
@@ -374,23 +423,38 @@ def main():
             },
             "sources": {},
             "errors": {},
+            "source_checked_at": {},
         }
+        saved_path = complete_path if complete_path.exists() else partial_path
+        if saved_path.exists():
+            saved = json.loads(saved_path.read_text())
+            if (not matches_pair(saved) or saved.get("cutoff") != snapshot["cutoff"]
+                    or saved.get("windows") != snapshot["windows"]):
+                parser.error("Snapshot exists for a different version pair or window; use a distinct --out")
+            needed = {"exposure", "login", "sentry"}
+            if saved_path == complete_path:
+                if saved.get("errors") or not needed.issubset(saved.get("sources", {})):
+                    parser.error("Completed snapshot is incomplete; use a distinct --out to re-query")
+                print(complete_path)
+                return 0
+            for name in needed:
+                if name in saved.get("sources", {}) and name not in saved.get("errors", {}):
+                    snapshot["sources"][name] = saved["sources"][name]
+                    snapshot["source_checked_at"][name] = (
+                        saved.get("source_checked_at", {}).get(name) or saved.get("queried_at")
+                    )
         with ThreadPoolExecutor(max_workers=3) as pool:
-            jobs = {
-                "exposure": pool.submit(
-                    business, "exposure", exp_windows, versions, cutoff
-                ),
-                "login": pool.submit(business, "login", windows, versions, cutoff),
-                "sentry": pool.submit(
-                    stability,
-                    windows,
-                    versions,
-                    previous.get("sources", {}).get("sentry", {}).get("builds", {}),
-                ),
-            }
+            jobs = {}
+            for name, selected in (("exposure", exp_windows), ("login", windows)):
+                if name not in snapshot["sources"]:
+                    jobs[name] = pool.submit(business, name, selected, versions, cutoff)
+            if "sentry" not in snapshot["sources"]:
+                builds = previous.get("sources", {}).get("sentry", {}).get("builds", {})
+                jobs["sentry"] = pool.submit(stability, windows, versions, builds)
             for source, job in jobs.items():
                 try:
                     snapshot["sources"][source] = job.result()
+                    snapshot["source_checked_at"][source] = datetime.now(BJT).isoformat()
                 except (
                     ValueError,
                     KeyError,
