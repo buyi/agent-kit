@@ -62,24 +62,26 @@ th{background:#ecf2f4}td:first-child,th:first-child{text-align:left}
     base_sw = {(r["version"], r["os"]): r for r in swipes
                if (r["arm"], r["mode"], r["device_scope"]) == ("all", "all", "all")}
     base = {(r["version"], r["os"]): r for r in sections.get("versions", [])}
-    rows = []
-    for v in (target, data["compare"]):
-        if not v:
-            continue
-        for os_name in ("Android", "iOS"):
+    headers = ["指标"]
+    columns = [["曝光用户数（UV）", "曝光设备数", "OK/EXP", "首互动后3秒划走/EXP", "曝光后3秒首划/EXP",
+                "崩溃会话/会话", "前台ANR/万会话", "后台ANR", "未知ANR", "新装当日登录"]]
+    for os_name in ("Android", "iOS"):
+        for v in filter(None, (target, data["compare"])):
             key = (v, os_name)
             b = base.get(key, {})
             exp, login, crash, anr = (b.get(k, {}) for k in ("exposure", "login", "crash", "anr"))
             e, s = base_exp.get(key, {}), base_sw.get(key, {})
             if not exp:
                 exp = e
-            rows.append([os_name, v, rate(exp.get("ok"), exp.get("exp")), rate(e.get("legacy_3s"), e.get("exp")),
-                         rate(s.get("swipe_3s"), s.get("exp")), rate(crash.get("crashed"), crash.get("sessions"), digits=4),
-                         rate(anr.get("foreground"), crash.get("sessions"), 10000), fmt(anr.get("background")),
-                         fmt(anr.get("unknown")), rate(login.get("ok"), login.get("installs"))])
-    out.append(table("版本核心指标", ["平台", "版本", "OK/EXP", "首互动后3秒划走/EXP", "曝光后3秒首划/EXP",
-                                  "崩溃会话/会话", "前台ANR/万会话", "后台ANR", "未知ANR", "新装当日登录"], rows,
-                     "TD 使用版本、真机及环境口径，未按商店渠道区分。Sentry 使用 production 环境。"))
+            headers.append(f"{os_name} {v}")
+            columns.append([fmt(exp.get("users")), fmt(exp.get("devices", e.get("devices"))), rate(exp.get("ok"), exp.get("exp")),
+                            rate(e.get("legacy_3s"), e.get("exp")), rate(s.get("swipe_3s"), s.get("exp")),
+                            rate(crash.get("crashed"), crash.get("sessions"), digits=4),
+                            rate(anr.get("foreground"), crash.get("sessions"), 10000), fmt(anr.get("background")),
+                            fmt(anr.get("unknown")), rate(login.get("ok"), login.get("installs"))])
+    out.append(table("版本核心指标", headers, zip(*columns, strict=True),
+                     "曝光用户数按各平台、各版本有 p_exp 的 TD #user_id 去重，含匿名用户。"
+                     "同一用户可出现在多列。曝光取真机全页面，覆盖多个分发渠道。Sentry 取 production 环境。"))
     arm_names = {"all": "全部", "v1": "v1 · legacy", "v2": "v2 · unified", "unknown": "未归组"}
     modes = {"all": "全部", "load": "直接加载", "preload": "预加载", "reuse": "复用", "unknown": "未标明"}
     def armname(r):

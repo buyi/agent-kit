@@ -311,6 +311,9 @@ def summarize(snapshot, windows, exp_windows, versions):
                     )
                     ok, exp = data.get("ok", 0), data.get("exp", 0)
                     row["exposure"] = {"ok": ok, "exp": exp, "pct": ratio(ok, exp)}
+                    for field in ("users", "devices"):
+                        if field in data or not exp:
+                            row["exposure"][field] = data.get(field, 0)
                 if name in windows and "login" in receipts:
                     data = next(
                         (
