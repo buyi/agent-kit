@@ -90,6 +90,22 @@ everything, with at least one question per subskill and one integrative problem.
 the user passes, show the final map and a summary of their weakest areas. If not,
 back to the loop.
 
+### Mandatory memory persistence (on completion or substantive wrap-up)
+
+Whenever a tutoring session passes final assessment — or the user explicitly ends a
+substantive session with progress worth keeping — **always persist one structured
+learning note into Agent Memory** (Obsidian Vault `~/project/agent-memory`):
+
+1. Write `~/project/agent-memory/notes/YYYY-MM-DD-<topic-slug>-socratic-learning-notes.md`
+   with YAML frontmatter (`title`, `date`, `source: socratic-tutor`, `status`, `score`, `tags`)
+   and concise sections covering:
+   - Initial → Final Skill Map (ASCII bars + levels)
+   - Core Takeaways / Mental Models / Key Q&A distilled from the session
+   - Misconceptions Corrected & Weak Spots to Guard Against (anti-regression checklist)
+   - Optional `save state` / next-level (5/5) practice pointers
+2. Append a row for the new note to `~/project/agent-memory/notes/INDEX.md` (newest first).
+3. Never include tokens, credentials, secrets, or sensitive unredacted logs.
+
 ## Commands the user can use anytime
 
 - "show progress" — render the skill map
