@@ -3,7 +3,12 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SKILLS_SRC="${REPO_ROOT}/skills"
-PITFALLS_SRC="${REPO_ROOT}/pitfalls"
+AGENT_MEMORY_DIR="${AGENT_MEMORY_DIR:-${HOME}/project/agent-memory}"
+MEMORY_HOOK="${REPO_ROOT}/scripts/memory-hook.mjs"
+NODE_BIN="$(command -v node || true)"
+if [[ -x "/opt/homebrew/bin/node" ]]; then
+  NODE_BIN="/opt/homebrew/bin/node"
+fi
 
 # 1. Link shared skills into standard Agent host directories
 HOST_DIRS=(
@@ -42,16 +47,51 @@ for core_skill in design-hardening-gate dual-native-fsd-app-blueprint self-loop-
   fi
 done
 
-# 3. Preserve legacy compatibility paths used by existing scripts/cards
+# 3. Preserve legacy compatibility paths pointing to ~/project/agent-memory
 mkdir -p "${HOME}/yongyue/skill" "${HOME}/yongyue/memory"
-if [[ ! -e "${HOME}/yongyue/skill/shared-skills" ]]; then
-  ln -s "${SKILLS_SRC}" "${HOME}/yongyue/skill/shared-skills"
-fi
-if [[ ! -e "${HOME}/yongyue/memory/pitfalls" ]]; then
-  ln -s "${PITFALLS_SRC}" "${HOME}/yongyue/memory/pitfalls"
+if [[ ! -e "${HOME}/yongyue/skill/shared-skills" || -L "${HOME}/yongyue/skill/shared-skills" ]]; then
+  ln -sfn "${SKILLS_SRC}" "${HOME}/yongyue/skill/shared-skills"
 fi
 
-# 4. Install git pre-commit secret guard hook
+if [[ -d "${AGENT_MEMORY_DIR}" ]]; then
+  for sub in pitfalls notes inbox; do
+    if [[ -d "${AGENT_MEMORY_DIR}/${sub}" ]]; then
+      legacy="${HOME}/yongyue/memory/${sub}"
+      if [[ ! -e "${legacy}" || -L "${legacy}" ]]; then
+        ln -sfn "${AGENT_MEMORY_DIR}/${sub}" "${legacy}"
+      fi
+    fi
+  done
+else
+  echo "[install] notice: ${AGENT_MEMORY_DIR} not found yet."
+  echo "[install] clone it with: git clone git@github.com:buyi/agent-memory.git ${AGENT_MEMORY_DIR}"
+fi
+
+# 4. Wire Antigravity global memory-pitfalls hook (non-destructive merge)
+if [[ -n "${NODE_BIN}" && -f "${MEMORY_HOOK}" ]]; then
+  "${NODE_BIN}" -e '
+const fs = require("fs");
+const path = require("path");
+const os = require("os");
+const nodeBin = process.argv[1];
+const hookScript = process.argv[2];
+const agyHooksPath = path.join(os.homedir(), ".gemini", "config", "hooks.json");
+fs.mkdirSync(path.dirname(agyHooksPath), { recursive: true });
+let cfg = {};
+if (fs.existsSync(agyHooksPath)) {
+  try { cfg = JSON.parse(fs.readFileSync(agyHooksPath, "utf8")); } catch { cfg = {}; }
+}
+const cmd = `${nodeBin} ${hookScript} --host agy`;
+cfg["memory-pitfalls"] = {
+  PreInvocation: [{ type: "command", command: cmd, timeout: 5 }],
+  PostToolUse: [{ matcher: "run_command", hooks: [{ type: "command", command: cmd, timeout: 5 }] }],
+  Stop: [{ type: "command", command: cmd, timeout: 5 }],
+};
+fs.writeFileSync(agyHooksPath, JSON.stringify(cfg, null, 2) + "\n", "utf8");
+' "${NODE_BIN}" "${MEMORY_HOOK}"
+fi
+
+# 5. Install git pre-commit secret guard hook
 if [[ -d "${REPO_ROOT}/.git/hooks" ]]; then
   cat > "${REPO_ROOT}/.git/hooks/pre-commit" <<'HOOK'
 #!/usr/bin/env bash
@@ -64,4 +104,4 @@ fi
 
 echo "[install] done: linked=${linked}, skipped_non_symlink=${skipped}"
 echo "[install] skills=${SKILLS_SRC}"
-echo "[install] pitfalls=${PITFALLS_SRC}"
+echo "[install] memory=${AGENT_MEMORY_DIR}"

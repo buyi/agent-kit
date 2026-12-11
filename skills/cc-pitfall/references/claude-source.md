@@ -1,5 +1,5 @@
 ---
-description: 将当前对话中的踩坑经验沉淀到 /Users/buyi/yongyue/memory/pitfalls，按 card/playbook/index 结构写入。适用于 Codex、Claude Code、本机环境、IDE、shell、移动构建、agent 协作流程等可复用经验。
+description: 将当前对话中的踩坑经验沉淀到 ~/project/agent-memory/pitfalls，按 card/playbook/index 结构写入。适用于 Codex、Claude Code、本机环境、IDE、shell、移动构建、agent 协作流程等可复用经验。
 ---
 
 # Pitfall Capture
@@ -7,7 +7,7 @@ description: 将当前对话中的踩坑经验沉淀到 /Users/buyi/yongyue/memo
 把当前对话或用户提供的现象沉淀到踩坑知识库：
 
 ```text
-/Users/buyi/yongyue/memory/pitfalls
+~/project/agent-memory/pitfalls
 ```
 
 ## 触发方式
@@ -34,7 +34,7 @@ description: 将当前对话中的踩坑经验沉淀到 /Users/buyi/yongyue/memo
 路径格式：
 
 ```text
-/Users/buyi/yongyue/memory/pitfalls/cards/YYYY-MM-short-slug.md
+~/project/agent-memory/pitfalls/cards/YYYY-MM-short-slug.md
 ```
 
 模板：
@@ -69,7 +69,7 @@ description: 将当前对话中的踩坑经验沉淀到 /Users/buyi/yongyue/memo
 如果有固定可复用 SOP，写入：
 
 ```text
-/Users/buyi/yongyue/memory/pitfalls/playbooks/<short-slug>.md
+~/project/agent-memory/pitfalls/playbooks/<short-slug>.md
 ```
 
 模板：
@@ -91,14 +91,14 @@ description: 将当前对话中的踩坑经验沉淀到 /Users/buyi/yongyue/memo
 每次新增 card 或 playbook 后，必须更新：
 
 ```text
-/Users/buyi/yongyue/memory/pitfalls/INDEX.md
+~/project/agent-memory/pitfalls/INDEX.md
 ```
 
 必要时更新：
 
 ```text
-/Users/buyi/yongyue/memory/pitfalls/TAGS.md
-/Users/buyi/yongyue/memory/pitfalls/projects/<project-or-machine>.md
+~/project/agent-memory/pitfalls/TAGS.md
+~/project/agent-memory/pitfalls/projects/<project-or-machine>.md
 ```
 
 ### 5. 安全规则

@@ -1,6 +1,6 @@
 ---
 name: cc-pitfall
-description: Claude 命令 /pitfall 的 Codex 兼容入口。将当前对话中的踩坑经验沉淀到 /Users/buyi/yongyue/memory/pitfalls，按 card/playbook/index 结构写入。适用于 Codex、Claude Code、本机环境、IDE、shell、移动构建、agent 协作流程等可复用经验。
+description: Claude 命令 /pitfall 的 Codex 兼容入口。将当前对话中的踩坑经验沉淀到 ~/project/agent-memory/pitfalls（兼容软链 /Users/buyi/yongyue/memory/pitfalls），按 card/playbook/index 结构写入。适用于 Codex、Claude Code、本机环境、IDE、shell、移动构建、agent 协作流程等可复用经验。
 ---
 
 # /pitfall → cc-pitfall
