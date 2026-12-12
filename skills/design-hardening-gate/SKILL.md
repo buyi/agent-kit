@@ -62,6 +62,7 @@ description: 技术需求设计阶段「技术设计七律 + 四表闸门」与�
 | 状态 / 锁 / 跃迁项 | 唯一权威 Owner（与语义边界） | 读取 / 幂等 / 物理落盘方式 | 清理顺序与容量约束 |
 | --- | --- | --- | --- |
 | `<state_1>`（区分内部保护态 vs 对外业务态） | `<owner_module>` | 胶水/闭包实时派生读取，禁另存副本；对外语义不复用内部 `RESERVED`/`LOADING` | **先派发副作用 + 完成物理销毁，最后删映射/注销监听** |
+| 宿主导航 / 呈现模式（`:app` 瘦身） | `:biz` 纯状态机（如 `HomeNavStage` + `PresentationMode`） | 路由模型强制携带呈现方式与转移方向；`:app` 宿主只做哑渲染，**根页面常驻 Layer 0 + 二级页 Overlay 覆盖** | 禁在 `:app` 另存影子栈、禁手写 `if (initial is X && target is Y)` 猜动效 |
 | `<lock_or_ticket>` | `<ticket_map>` | `Map<key, {ownerId, seq}>` 按 key 幂等覆盖（禁 `count++/--`），保留首次 `acquiredSeq` | 宿主销毁按 `ownerId` 一键清票 |
 | `<logic_transition -> physical_effect>` | `<model -> executor/runtime>` | 成对声明物理落盘动作（禁 `-> Unit` 吞副作用）；池配额变更严格**先缩后扩 + 单调收敛断反馈边** | 历史/重放 Map 写明容量上限 |
 
@@ -88,8 +89,8 @@ description: 技术需求设计阶段「技术设计七律 + 四表闸门」与�
 
 | 验收维度 | 本需求必交落地项 | 明确禁止的“假绿”口径 |
 | --- | --- | --- |
-| 非 Mock 真实接缝联调 | 列出至少 1 组 `真实宿主壳 + 真实胶水 + 真实内核` 的乱序/中断负向集成测试 | 禁拿“纯 Model 100% 覆盖率”或“绕开外壳的隔离单测”冒充端到端通过 |
-| 静态接线防漏门禁 | 新增 `Effect` / 公开方法 / 回调清单，约定自动扫描或契约测试（禁 `-> Unit` 吞副作用、禁 0 生产调用方死方法） | 禁只靠注释或口头提醒“记得接线” |
+| 非 Mock 真实接缝联调 | 列出至少 1 组 `真实宿主壳 + 真实胶水 + 真实内核` 的乱序/中断/交互往返集成测试（如 Push→Pop 0 重载、手势拖到 80% 松手偏移不归零） | 禁拿“纯 Model 100% 覆盖率”或“仅静态单帧快照”冒充动态交互通过 |
+| 静态接线防漏门禁 | 新增 `Effect` / 公开方法 / 回调 / 宿主反拼接清单，接入统一 `check` 入口自动扫描（禁 `-> Unit`、禁 0 生产调用方死方法、禁 `:app` 宿主猜动效/维护影子栈） | 禁只靠注释或口头提醒“记得接线” |
 | 埋点与可观测同行 | 列出受影响核心指标/埋点/边界日志，确认主链路与观测同步接线 | 禁功能跑通但核心埋点/timing 为 0 才后知后觉 |
 | 端到端真机三件套 | 涉及 UI / 原生渲染 / 冷启必须列出：① 已登录真实业务页（含二级页）② 截屏/录屏肉眼确认 ③ 系统态/关键日志核对 | 禁拿“未登录冷启日志含 tag + 0 crash”当绿灯 |
 | PR 拆分安全半径 | 提前按 Wave 拆分计划，单 PR 目标 **≤ 150 文件**（硬红线 **< 300**，不超 GitHub diff 上限）；提审前合最新目标分支并跑同口径 CI lint/test | 禁攒成 300+ 文件巨型 PR 一把合 |
@@ -107,6 +108,8 @@ description: 技术需求设计阶段「技术设计七律 + 四表闸门」与�
 5. 逻辑状态变更没有对应物理落盘（出现 `-> Unit` 占位），或容量系统存在后台被驱逐后反向补槽的反馈边 / 未先缩后扩。
 6. 资源/异步设计只画正常结束路径，没写五出口收尾、防晚到倒灌，或没考虑下游不崩只假死（Hang）时的 Watchdog。
 7. 设计 DoD 只写纯状态机覆盖率或模拟器冷启无 crash，没有真实外壳联调、核心埋点核对与真机三件套，或单 PR 预计 > 300 文件未拆分。
+8. **宿主胶水层混入导航/转场逻辑或互斥卸载根页**：在 `:app` 宿主里用互斥 `AnimatedContent` 替换首页导致返回卸载重建闪烁，或在 `*Host.kt` 里手写 `initial is X && target is Y` 猜动画方向、另存影子导航栈，而未把 MECE 导航状态与 `PresentationMode` 收口进 `:biz`。
+9. **手势交接归零闪烁（Continuous Handoff 违规）**：拖拽关闭（如 `onDragStopped`）触发 `onDismiss()` 前把 `offsetY` 重置为 `0f`，导致松手瞬间闪回顶部再播退场动画；未收敛到 `:infra` 统一可复用手势容器。
 
 ---
 
@@ -116,4 +119,5 @@ description: 技术需求设计阶段「技术设计七律 + 四表闸门」与�
 - 溯源踩坑卡片：
   - `/Users/buyi/yongyue/memory/pitfalls/cards/2026-11-28-android-dual-engine-black-screen-and-false-green-verification.md`
   - `/Users/buyi/yongyue/memory/pitfalls/cards/2026-12-design-happy-path-glue-shadow-state-five-exits.md`
+  - `/Users/buyi/project/agent-memory/pitfalls/cards/2026-12-12-compose-overlay-return-flicker-drag-snapback-and-app-glue-drift.md`
 - 配套自检互补：新增枚举值 / 白名单字段时配合 `/Users/buyi/yongyue/memory/pitfalls/playbooks/new-observable-value-selfcheck.md`；进入实施与多轮自审时可衔接 `self-loop-dev` 与仓库 `docs/skills/code_review_guide.md`。
