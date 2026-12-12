@@ -16,29 +16,37 @@ Choose the mode from the user's explicit instruction:
 ## Closed-Loop State Machine
 
 ```text
-Phase 0: Contracts & Baseline
-   │
+Phase 0: Contracts, Pitfall Memory & Baseline
+   │  (PreInvocation hook / scan ~/project/agent-memory/pitfalls/INDEX.md)
 Phase 1: Evidence & Blast-Radius Audit
    │
-Phase 2: Scoped Design & Permanent Regression Contract
-   │
-Phase 3: Implementation & Layered Tests
+Phase 2: Scoped Design Gate (design-hardening-gate 4 Tables for cross-layer work)
+   │  • Single Source of Truth in biz/domain; thin dumb host glue; MECE states
+Phase 3: Implementation & Layered Tests (Unit + Live Interactive Seam Tests)
    │
 Phase 4: Multi-Round Adversarial Self-Review Loop ◄──┐
    │  (Pass A: Behavior/Security/Hot-Path)           │ Fix & Re-Attack
    │  (Pass B: Import Closure/Mocks/Source-Eval)     │ (max 3 rounds)
    │  (Pass C: Legacy Premise/Spec/Fresh Reviewer)   │
    ├── [Critical/High/Actionable Medium > 0] ────────┘
-   │  (Document residual Low boundaries inline)
    ▼
-Phase 5: Honest Layered Verification (Verified vs Unverified)
-   │
+Phase 4.5: Visual & Live-Device Empirical Loop ◄─────┐
+   │  • Run project fast loop (e.g. ./bin/giddy loop)│ Fix Visual/Gesture/
+   │  • Inspect headless PNGs / USB device screenshot│ Flicker & Re-Verify
+   ├── [Visual, Gesture, or Logcat Defect > 0] ──────┘ (max 3 rounds)
+   ▼
+Phase 5: Honest Layered Verification + Post-Fix Structural Hardening
+   │  • Lift every defect caught in Phases 4/4.5 into:
+   │    L1 (type/component ceiling) -> L2 (static check gate + live seam test)
+   ▼
 Phase 6: Commit, Push & PR Delivery (if authorized / autonomous)
    │
 Phase 7: CI Self-Healing Loop ◄──────────────────────┐
    │  (Inspect -> Triage Diff-Induced vs Baseline)   │ Minimal Fix +
    ├── [Diff-Induced CI Failures > 0] ───────────────┘ Mini Phase 4 + Push
    ▼                                                   (max 3 rounds)
+Phase 7.5: Knowledge Flywheel (Pitfall Card -> agent-memory + Red Flag -> design-hardening-gate)
+   ▼
 Done / Escalate cleanly on external blocker
 ```
 
@@ -60,10 +68,11 @@ Before proposing a design, collect concrete evidence from the codebase:
 
 ## Phase 2: Scoped Design & Permanent Regression Contract
 
-1. **Single source of truth + narrow public API**: centralize policy/rules in a dedicated, layer-compliant module/slice with minimal exported surface; wire thin adapters at each entry boundary.
-2. **Protect global hot paths**: if touching root layouts, global middleware, or native entry hooks, design a tight fast-path guard so normal traffic incurs zero extra work or side effects.
-3. **Pair with a permanent regression contract test**: encode the core invariant (e.g., every registered route/adapter/policy entry stays covered) as an automated architecture/contract test so future additions cannot silently regress.
-4. **Surface real forks early**: only pause to ask the user if there is genuine product ambiguity, cross-team tradeoff, or broad blast-radius risk.
+1. **Invoke `design-hardening-gate` before coding (cross-layer / state / UI-navigation work)**: complete the Seven Laws & 4 Tables (Seams & Reordering, Single Source of Truth / Dumb Host Glue, Five-Exit + Hang Matrix, Anti-False-Green DoD). Never keep shadow navigation/lifecycle state or transition-guessing branches in `:app` / top-level Host glue.
+2. **Single source of truth + narrow public API**: centralize policy/rules and MECE state machines in a dedicated, layer-compliant module/slice with minimal exported surface; wire thin dumb adapters at each entry boundary.
+3. **Protect global hot paths**: if touching root layouts, global middleware, or native entry hooks, design a tight fast-path guard so normal traffic incurs zero extra work or side effects.
+4. **Pair with a permanent regression contract test**: encode the core invariant (e.g., every registered route/adapter/policy entry stays covered; presentation mode bound to route type) as an automated architecture/contract test so future additions cannot silently regress.
+5. **Surface real forks early**: only pause to ask the user if there is genuine product ambiguity, cross-team tradeoff, or broad blast-radius risk.
 
 ## Phase 3: Implementation & Layered Tests
 
@@ -124,13 +133,27 @@ Break author confirmation bias before exiting Phase 4:
 - **Residual `Low` rule**: For every accepted `Low` boundary (defense-in-depth assumptions, deliberate non-goals, parser quirks), add a concise 1–2 line inline code comment right at the relevant line so future maintainers see the boundary immediately.
 - **Inner circuit breaker**: Max **3 rounds**. If new `Critical`/`High` issues still appear on Round 3, stop and rethink the architecture before proceeding.
 
-## Phase 5: Honest Layered Verification
+## Phase 4.5: Visual & Live-Device Empirical Loop (UI / Mobile Mandatory)
 
-1. Run every executable local gate: touched-file ESLint, typecheck (`tsc`), architecture/domain contract lints, related unit/contract tests, and `git diff --check`.
-2. **Negative process invariants & anti-happy-path runtime checks**: when running device or E2E verification, do NOT check only terminal positive metrics (`no crash`, success rate). Encode automated **negative process invariants** for events that must NEVER occur (e.g., unexpected visual rollback `CONTENT→LOADING == 0`, fallback-timeout release rate, telemetry payload match/non-null rates) and exercise **negative user paths from clean state** (e.g., revoked permission → Back/outside dismiss → cold restart).
-3. When an environment constraint blocks full test execution (e.g., private registry auth 401, no mobile simulator, missing AOSP/OEM hardware):
+Whenever the change touches UI layout, animations, navigation overlays, gestures, or native runtime wiring, do **NOT** stop at unit tests:
+
+1. **Run the repository's fast empirical loop** (for dual-native mobile repos such as Giddy, prefer `./bin/giddy loop` which executes unified static gates + unit/seam/headless PNG render tests + incremental Debug build + streamed USB install + live screenshot when a device is attached).
+2. **Visually inspect rendered pixels directly**: open generated headless PNGs and/or live device screenshots via `read_file` to catch blank/transparent backgrounds, overlapping text, clipped insets, or wrong icons before showing the user.
+3. **Verify dynamic interactive round-trips, not only static frames**: check `Push → Pop` root-page retention (zero unmount/reload flicker) and continuous gesture handoffs (dragging a modal down to dismiss never snaps `offset` back to `0` on release).
+4. **Inner loop (max 3 rounds)**: fix every visual, gesture, or `logcat`/console defect and re-run until clean.
+
+## Phase 5: Honest Layered Verification & Post-Fix Structural Hardening
+
+1. Run every executable local gate: unified project check CLI (e.g. `./bin/giddy check --json` covering architecture, concurrency, sandbox, host anti-glue, and codegen zero-drift), touched-file lint/typecheck, unit/seam tests, Release 0B audit (when touching release/native boundaries), and `git diff --check`.
+2. **Negative process invariants & anti-happy-path runtime checks**: when running device or E2E verification, do NOT check only terminal positive metrics (`no crash`, success rate). Encode automated **negative process invariants** for events that must NEVER occur (e.g., unexpected visual rollback `CONTENT→LOADING == 0`, duplicate feed reload on Back, release offset snap-back to `0`, fallback-timeout release rate) and exercise **negative user paths from clean state**.
+3. **Post-Fix Structural Hardening (Mandatory whenever ANY rework or device-caught bug occurred)**:
+   Do not stop after patching the symptom — lift the lesson in strict priority order:
+   - **L1 (Type / Reusable Component Ceiling)**: narrow the type/interface or extract a shared infra primitive (e.g., MECE `HomeNavStage` + `PresentationMode`, reusable `VerticalDismissContainer`) so the broken pattern cannot even compile or be hand-rolled again.
+   - **L2-A (Static Mechanical Gate)**: add a deterministic rule to the repo's unified `check` script (so every future agent & CI run blocks the pattern in <1s).
+   - **L2-B (Live Interactive Seam Test)**: add a non-mock round-trip regression test proving the bug stays dead.
+4. When an environment constraint blocks full test execution (e.g., private registry auth 401, no mobile simulator, missing AOSP/OEM hardware):
    - Do **NOT** bypass credentials, mock away real auth walls, or claim unrun checks passed.
-   - Run valid pure-runtime checks where helpful (e.g., `node --experimental-strip-types` harness, JSON/config validation, static import closure scripts).
+   - Run valid pure-runtime checks where helpful (e.g., headless Skia/Robolectric render, JSON/config validation, static import closure scripts).
    - Report **Verified** vs **Unverified** items explicitly and factually.
 
 ## Phase 6: Commit, Push & PR Delivery
@@ -161,11 +184,12 @@ After pushing or opening a PR (when GitHub CLI `gh` is connected):
    - **Max repair rounds**: **3** autonomous push-and-recheck cycles.
    - **Immediate stop & escalate**: credential/token walls, CI infrastructure outages, flaky non-deterministic runners with no diff link, or fixes requiring a product/architecture decision.
 
-## Post-Bug Lesson Encoding
+## Phase 7.5: Knowledge & Skill Flywheel (Post-Bug Lesson Encoding)
 
-Whenever a real bug escapes unit tests, adversarial review, or device verification, encode the prevention **in structure first** rather than relying on prose reminders:
-1. Add an automated check (lint rule, invariant verifier script check, or cross-layer regression test) that fails deterministically on that bug class.
-2. Update the relevant workflow or domain Skill (or run `/learn`) to remove any wrong premise and keep future sessions aligned.
+Whenever a real bug escapes unit tests, adversarial review, or device verification, close the cross-session learning loop **in structure first**:
+1. **L1 / L2 in repo** (already done in Phase 5): type ceiling + static gate rule + live seam regression test.
+2. **L3 Pitfall Memory (`~/project/agent-memory/pitfalls/`)**: when the lesson is reusable across tasks or repos (and user authorizes or asks to persist), add a structured pitfall card + update `INDEX.md` & `TAGS.md` so future sessions' `PreInvocation` hook surfaces it automatically on turn 1.
+3. **L3 Skill Back-Propagation (`buyi/agent-kit/skills/`)**: if a recurring design blind spot was exposed (e.g. host glue drift or gesture handoff), tighten `design-hardening-gate` or the relevant domain Skill so every future session starts sharper than the last.
 
 ## Non-Negotiable Guardrails
 
