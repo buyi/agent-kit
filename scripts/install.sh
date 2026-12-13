@@ -38,7 +38,7 @@ done
 # 2. Ensure core personal skills are also linked for Antigravity (.gemini/config/skills)
 GEMINI_DIR="${HOME}/.gemini/config/skills"
 mkdir -p "${GEMINI_DIR}"
-for core_skill in design-hardening-gate dual-native-fsd-app-blueprint self-loop-dev loopit-auto-loop loopit-iap-order-query loopit-release-metrics-poll loopit-webview-device-ops loopit-webview-perf-loop android-apk-debug-mitm-repack android-8083-panel-observability; do
+for core_skill in design-hardening-gate dual-native-fsd-app-blueprint self-loop-dev loopit-auto-loop loopit-iap-order-query loopit-release-metrics-poll loopit-webview-device-ops loopit-webview-perf-loop android-apk-debug-mitm-repack android-8083-panel-observability re-workbench socratic-tutor; do
   if [[ -d "${SKILLS_SRC}/${core_skill}" ]]; then
     target="${GEMINI_DIR}/${core_skill}"
     if [[ ! -e "${target}" || -L "${target}" ]]; then
