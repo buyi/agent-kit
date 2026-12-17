@@ -37,6 +37,8 @@ description: 技术需求设计阶段「技术设计七律 + 四表闸门」与�
 1. **先填表，后写码**：在输出 `design.md`、技术方案或开始实现前，必须把下面 **4 张表** 按当前需求逐项填实。
 2. **禁止敷衍占位**：任何一格写“待实现时处理 / 视情况决定 / 正常不会发生”视为**未通过闸门**，必须补齐后再动工。
 3. **不新增多余文档**：若已有 OpenSpec `design.md` / RFC / 方案回复，直接作为其中独立章节写入；无需强行多建平行文档。
+4. **多维状态机禁抄轻模板，必须拆纯内核**：新功能只要涉及 ≥ 2 个正交状态维度（可见性 / 暂停票 / 音频焦点 / 多页请求代次 / 看门狗 / 跨进程租约），必须建立零平台依赖的纯 `model/` 状态内核与声明式 `resolve/evaluate` 真值表，胶水壳只负责输入采样与物理动作落盘。
+5. **增量加形态 / 跨端对齐旧底座必须重过四表与反扫旧前提**：需求中途追加新形态（如补纯图、补 `LOSS_TRANSIENT` 焦点保留、补静默 `preload`）或将既有底座对齐新跨端契约（如“登出撤权 ≠ 物理退场”）时，必须把新增资源与维度补回表 2 / 表 3，并全量反扫旧状态写点与旧退出假设，禁止在旧命令式壳上叠局部补丁。
 
 ---
 
@@ -93,6 +95,7 @@ description: 技术需求设计阶段「技术设计七律 + 四表闸门」与�
 | 静态接线防漏门禁 | 新增 `Effect` / 公开方法 / 回调 / 宿主反拼接清单，接入统一 `check` 入口自动扫描（禁 `-> Unit`、禁 0 生产调用方死方法、禁 `:app` 宿主猜动效/维护影子栈） | 禁只靠注释或口头提醒“记得接线” |
 | 埋点与可观测同行 | 列出受影响核心指标/埋点/边界日志，确认主链路与观测同步接线 | 禁功能跑通但核心埋点/timing 为 0 才后知后觉 |
 | 端到端真机三件套 | 涉及 UI / 原生渲染 / 冷启必须列出：① 已登录真实业务页（含二级页）② 截屏/录屏肉眼确认 ③ 系统态/关键日志核对 | 禁拿“未登录冷启日志含 tag + 0 crash”当绿灯 |
+| 零上下文对抗审查 | 涉及多维状态机、跨进程会话或高风险时序的改动，交付前跑一轮零上下文独立对抗审查，专门攻击视图复用错绑、在途异步晚成倒灌、跨代际/跨账号污染 | 禁仅由单一写作者顺着自己思路跑完“自造单测全绿”就收工 |
 | PR 拆分安全半径 | 提前按 Wave 拆分计划，单 PR 目标 **≤ 150 文件**（硬红线 **< 300**，不超 GitHub diff 上限）；提审前合最新目标分支并跑同口径 CI lint/test | 禁攒成 300+ 文件巨型 PR 一把合 |
 
 ---
@@ -110,6 +113,8 @@ description: 技术需求设计阶段「技术设计七律 + 四表闸门」与�
 7. 设计 DoD 只写纯状态机覆盖率或模拟器冷启无 crash，没有真实外壳联调、核心埋点核对与真机三件套，或单 PR 预计 > 300 文件未拆分。
 8. **宿主胶水层混入导航/转场逻辑或互斥卸载根页**：在 `:app` 宿主里用互斥 `AnimatedContent` 替换首页导致返回卸载重建闪烁，或在 `*Host.kt` 里手写 `initial is X && target is Y` 猜动画方向、另存影子导航栈，而未把 MECE 导航状态与 `PresentationMode` 收口进 `:biz`。
 9. **手势交接归零闪烁（Continuous Handoff 违规）**：拖拽关闭（如 `onDragStopped`）触发 `onDismiss()` 前把 `offsetY` 重置为 `0f`，导致松手瞬间闪回顶部再播退场动画；未收敛到 `:infra` 统一可复用手势容器。
+10. **多维状态机照抄无同类复杂度的平铺 Coordinator 壳**：涉及 ≥ 2 个正交状态维度（可见性 / 暂停票 / 音频焦点 / 多页代次 / 看门狗 / 跨进程 PID 归属）的新模块，直接照搬无播放器/无看门狗/无双形态的轻模板（如平铺广告壳）写成命令式大类（多页共用 `bindGeneration`、命令式 `pauseAndReleaseFocus()`、散落 `if` 补丁），而未拆出零平台依赖的纯 `model/` 内核与声明式真值表。
+11. **增量扩形态或跨端对齐旧底座未重过表 2/表 3 与旧前提反扫**：需求中途新增资源/形态（如纯图请求、`LOSS_TRANSIENT` 焦点保留、静默 `preload` 在途认证）未补进表 2/表 3，或将旧实现对齐新跨端契约（如“登出撤权 ≠ 物理退场”）时仅在旧退出点补字段，未反扫旧前提假设、所有同类状态写点与在途异步晚成倒灌。
 
 ---
 
@@ -120,4 +125,5 @@ description: 技术需求设计阶段「技术设计七律 + 四表闸门」与�
   - `/Users/buyi/yongyue/memory/pitfalls/cards/2026-11-28-android-dual-engine-black-screen-and-false-green-verification.md`
   - `/Users/buyi/yongyue/memory/pitfalls/cards/2026-12-design-happy-path-glue-shadow-state-five-exits.md`
   - `/Users/buyi/project/agent-memory/pitfalls/cards/2026-12-12-compose-overlay-return-flicker-drag-snapback-and-app-glue-drift.md`
+  - `/Users/buyi/project/agent-memory/pitfalls/cards/2026-12-16-android-minigame-imperative-coordinator-and-legacy-premise-drift.md`
 - 配套自检互补：新增枚举值 / 白名单字段时配合 `/Users/buyi/yongyue/memory/pitfalls/playbooks/new-observable-value-selfcheck.md`；进入实施与多轮自审时可衔接 `self-loop-dev` 与仓库 `docs/skills/code_review_guide.md`。
