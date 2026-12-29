@@ -5,6 +5,8 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SKILLS_SRC="${REPO_ROOT}/skills"
 AGENT_MEMORY_DIR="${AGENT_MEMORY_DIR:-${HOME}/project/agent-memory}"
 MEMORY_HOOK="${REPO_ROOT}/scripts/memory-hook.mjs"
+INVARIANT_HOOK="${REPO_ROOT}/scripts/invariant-guard-hook.mjs"
+INVARIANT_RULE_FILE="${REPO_ROOT}/rules/engineering-invariants.md"
 NODE_BIN="$(command -v node || true)"
 if [[ -x "/opt/homebrew/bin/node" ]]; then
   NODE_BIN="/opt/homebrew/bin/node"
@@ -67,28 +69,87 @@ else
   echo "[install] clone it with: git clone git@github.com:buyi/agent-memory.git ${AGENT_MEMORY_DIR}"
 fi
 
-# 4. Wire Antigravity global memory-pitfalls hook (non-destructive merge)
-if [[ -n "${NODE_BIN}" && -f "${MEMORY_HOOK}" ]]; then
+# 4. Wire Antigravity & Codex hooks + sync Engineering Invariants constitution (non-destructive, idempotent)
+if [[ -n "${NODE_BIN}" ]]; then
   "${NODE_BIN}" -e '
 const fs = require("fs");
 const path = require("path");
 const os = require("os");
-const nodeBin = process.argv[1];
-const hookScript = process.argv[2];
-const agyHooksPath = path.join(os.homedir(), ".gemini", "config", "hooks.json");
-fs.mkdirSync(path.dirname(agyHooksPath), { recursive: true });
-let cfg = {};
-if (fs.existsSync(agyHooksPath)) {
-  try { cfg = JSON.parse(fs.readFileSync(agyHooksPath, "utf8")); } catch { cfg = {}; }
+
+const [nodeBin, memoryHook, invariantHook, ruleFile] = process.argv.slice(1);
+const home = os.homedir();
+
+// 4a. Antigravity global hooks.json
+if (fs.existsSync(memoryHook) || fs.existsSync(invariantHook)) {
+  const agyHooksPath = path.join(home, ".gemini", "config", "hooks.json");
+  fs.mkdirSync(path.dirname(agyHooksPath), { recursive: true });
+  let cfg = {};
+  if (fs.existsSync(agyHooksPath)) {
+    try { cfg = JSON.parse(fs.readFileSync(agyHooksPath, "utf8")); } catch { cfg = {}; }
+  }
+  if (fs.existsSync(memoryHook)) {
+    const cmd = `${nodeBin} ${memoryHook} --host agy`;
+    cfg["memory-pitfalls"] = {
+      PreInvocation: [{ type: "command", command: cmd, timeout: 5 }],
+      PostToolUse: [{ matcher: "run_command", hooks: [{ type: "command", command: cmd, timeout: 5 }] }],
+      Stop: [{ type: "command", command: cmd, timeout: 5 }],
+    };
+  }
+  if (fs.existsSync(invariantHook)) {
+    const invCmd = `${nodeBin} ${invariantHook} --host agy`;
+    cfg["invariant-guard"] = {
+      PreInvocation: [{ type: "command", command: invCmd, timeout: 5 }],
+      PreToolUse: [{ matcher: "edit_file|write_file", hooks: [{ type: "command", command: invCmd, timeout: 5 }] }],
+      Stop: [{ type: "command", command: invCmd, timeout: 5 }],
+    };
+  }
+  fs.writeFileSync(agyHooksPath, JSON.stringify(cfg, null, 2) + "\n", "utf8");
 }
-const cmd = `${nodeBin} ${hookScript} --host agy`;
-cfg["memory-pitfalls"] = {
-  PreInvocation: [{ type: "command", command: cmd, timeout: 5 }],
-  PostToolUse: [{ matcher: "run_command", hooks: [{ type: "command", command: cmd, timeout: 5 }] }],
-  Stop: [{ type: "command", command: cmd, timeout: 5 }],
-};
-fs.writeFileSync(agyHooksPath, JSON.stringify(cfg, null, 2) + "\n", "utf8");
-' "${NODE_BIN}" "${MEMORY_HOOK}"
+
+// 4b. Codex global hooks.json (idempotent append preserving existing entries)
+const codexHooksPath = path.join(home, ".codex", "hooks.json");
+if (fs.existsSync(invariantHook) && fs.existsSync(codexHooksPath)) {
+  try {
+    const codexCfg = JSON.parse(fs.readFileSync(codexHooksPath, "utf8"));
+    codexCfg.hooks = codexCfg.hooks || {};
+    const codexCmd = `${nodeBin} ${invariantHook} --host codex`;
+    for (const eventName of ["UserPromptSubmit", "Stop"]) {
+      const list = Array.isArray(codexCfg.hooks[eventName]) ? codexCfg.hooks[eventName] : [];
+      const alreadyPresent = list.some((entry) =>
+        Array.isArray(entry?.hooks) && entry.hooks.some((h) => h?.command === codexCmd),
+      );
+      if (!alreadyPresent) {
+        list.push({ hooks: [{ type: "command", command: codexCmd, timeout: 5 }] });
+      }
+      codexCfg.hooks[eventName] = list;
+    }
+    fs.writeFileSync(codexHooksPath, JSON.stringify(codexCfg, null, 2) + "\n", "utf8");
+  } catch (err) {
+    console.error("[install] warning: failed updating ~/.codex/hooks.json:", err.message);
+  }
+}
+
+// 4c. Sync compact Engineering Invariants Constitution into AGY / Codex / Claude global rules
+if (fs.existsSync(ruleFile)) {
+  const block = fs.readFileSync(ruleFile, "utf8").trim();
+  const blockRe = /<!-- ENGINEERING_INVARIANTS_START -->[\s\S]*?<!-- ENGINEERING_INVARIANTS_END -->/m;
+  const targets = [
+    path.join(home, ".gemini", "GEMINI.md"),
+    path.join(home, ".codex", "AGENTS.md"),
+    path.join(home, ".claude", "CLAUDE.md"),
+  ];
+  for (const target of targets) {
+    if (!fs.existsSync(target)) continue;
+    const prev = fs.readFileSync(target, "utf8");
+    const next = blockRe.test(prev)
+      ? prev.replace(blockRe, block)
+      : `${prev.trimEnd()}\n\n${block}\n`;
+    if (next !== prev) {
+      fs.writeFileSync(target, next, "utf8");
+    }
+  }
+}
+' "${NODE_BIN}" "${MEMORY_HOOK}" "${INVARIANT_HOOK}" "${INVARIANT_RULE_FILE}"
 fi
 
 # 5. Install git pre-commit secret guard hook

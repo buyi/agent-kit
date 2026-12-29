@@ -12,6 +12,7 @@ import {
   createReviewLoopClient,
   joinTopology,
   parseBoundMarker,
+  sanitizeNeutralQaText,
   selectPeerFromTopology,
 } from './herdr-review-loop.mjs';
 
@@ -486,4 +487,54 @@ test('CLI executes main() even when invoked through a symlinked skill directory'
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test('sanitizeNeutralQaText neutralizes security phrasing while preserving code filenames', () => {
+  const input = '检查 audit-bypass-guards.mjs 防止密码学绕过、订单劫持、anti-tamper 与 cryptographic bypass exploit';
+  const clean = sanitizeNeutralQaText(input);
+  assert.ok(clean.includes('audit-bypass-guards.mjs'), `Filename must stay intact: ${clean}`);
+  for (const forbidden of ['密码学', '绕过', '劫持', 'cryptographic', 'exploit', 'anti-tamper']) {
+    assert.ok(!clean.toLowerCase().includes(forbidden), `Expected '${forbidden}' neutralized in: ${clean}`);
+  }
+  const prompt = buildReviewPrompt({
+    reviewId: 'rev-qa-1',
+    reportFile: '/tmp/rev-qa-1.md',
+    round: 1,
+    maxRounds: 3,
+    gitSnap: { repoRoot: '/r', branch: 'feat', headShort: '12345678', dirty: true, worktreeFiles: [] },
+    focus: '核查密码学签名与绕过风险',
+    prevFixes: 'Fixed cryptographic hijack',
+  });
+  assert.ok(prompt.includes('中性 QA 措辞'));
+  assert.ok(prompt.includes('先落盘后总结'));
+  assert.ok(!prompt.includes('绕过'));
+  assert.ok(!prompt.includes('cryptographic'));
+});
+
+test('review --fresh-session sends /new before review prompt on codex peer', () => {
+  const promptsSent = [];
+  const runner = makeMockRunner({
+    promptHandler(args, memFiles) {
+      promptsSent.push({ paneId: args[2], text: args[3] });
+      if (args[3] !== '/new') {
+        memFiles['/tmp/rev-fresh.md'] = 'All good\nREVIEW_ID: rev-fresh\nVERDICT: APPROVE\n';
+      }
+      return { status: 0, stdout: JSON.stringify({ result: { agent: { pane_id: args[2], agent_status: 'idle' } } }), stderr: '' };
+    },
+  });
+  const env = { HERDR_ENV: '1', HERDR_PANE_ID: 'w5:p7', HERDR_WORKSPACE_ID: 'w5' };
+  const client = createReviewLoopClient({ runner, env });
+  const res = client.review({
+    reviewId: 'rev-fresh',
+    reportFile: '/tmp/rev-fresh.md',
+    round: 2,
+    maxRounds: 3,
+    freshSession: true,
+    focus: '状态机边界检查',
+  });
+  assert.equal(res.ok, true);
+  assert.equal(res.verdict, 'APPROVE');
+  assert.equal(promptsSent.length, 2);
+  assert.equal(promptsSent[0].text, '/new');
+  assert.ok(promptsSent[1].text.includes('REVIEW_ID: rev-fresh'));
 });
