@@ -538,3 +538,92 @@ test('review --fresh-session sends /new before review prompt on codex peer', () 
   assert.equal(promptsSent[0].text, '/new');
   assert.ok(promptsSent[1].text.includes('REVIEW_ID: rev-fresh'));
 });
+
+test('An explicit TUI name, workspace or pane never overrides the caller workspace', () => {
+  const agents = SAMPLE_AGENTS.map((a) => ({ ...a, agent_name: a.workspace_id === 'w1' ? 'external' : undefined }));
+  const env = { HERDR_ENV: '1', HERDR_WORKSPACE_ID: 'w5', HERDR_PANE_ID: 'w5:p7' };
+  const runner = makeMockRunner({ agents });
+  const client = createReviewLoopClient({ runner, env });
+  for (const selector of [
+    { pane: 'w1:p0' },
+    { workspace: 'w1' },
+    { agentName: 'external' },
+    { pane: 'w5:p6', tab: 'unknown' },
+  ]) {
+    assert.equal(client.review(selector).ok, false);
+  }
+  assert.equal(
+    runner.herdrCalls.some(([kind, action]) => kind === 'agent' && action === 'prompt'),
+    false,
+  );
+});
+
+test('TUI preflight after /new catches an agent that became busy', () => {
+  const prompts = [];
+  const runner = makeMockRunner({
+    getStatusByPane: { 'w5:p6': () => (prompts.length ? 'working' : 'idle') },
+    promptHandler(args) {
+      prompts.push(args[3]);
+      return {
+        status: 0,
+        stdout: JSON.stringify({ result: { agent: { pane_id: args[2], agent_status: 'idle' } } }),
+        stderr: '',
+      };
+    },
+  });
+  const env = { HERDR_ENV: '1', HERDR_PANE_ID: 'w5:p7', HERDR_WORKSPACE_ID: 'w5' };
+  const res = createReviewLoopClient({ runner, env }).review({ freshSession: true });
+  assert.equal(res.reason, 'PEER_WORKING');
+  assert.deepEqual(prompts, ['/new']);
+});
+
+test('A TUI pane in the same workspace cannot receive a review for a different directory', () => {
+  const agents = SAMPLE_AGENTS.map((a) => (a.pane_id === 'w5:p6' ? { ...a, foreground_cwd: '/repo/unrelated' } : a));
+  const runner = makeMockRunner({ agents });
+  const env = { HERDR_ENV: '1', HERDR_PANE_ID: 'w5:p7', HERDR_WORKSPACE_ID: 'w5' };
+  const client = createReviewLoopClient({ runner, env });
+  assert.equal(client.review({ pane: 'w5:p6' }).ok, false);
+  assert.equal(
+    runner.herdrCalls.some(([, action]) => action === 'prompt'),
+    false,
+  );
+});
+
+test('TUI checks the target process, tab and reported directory again before sending', () => {
+  const agents = SAMPLE_AGENTS.map((a) => ({ ...a, terminal_id: 'term-' + a.pane_id }));
+  const env = { HERDR_ENV: '1', HERDR_PANE_ID: 'w5:p7', HERDR_WORKSPACE_ID: 'w5' };
+  for (const change of [
+    { terminal_id: 'new' },
+    { tab_id: 'another' },
+    { foreground_cwd: '/unrelated' },
+    { pane_id: 'other' },
+  ]) {
+    const runner = makeMockRunner({ agents });
+    const original = runner.herdr;
+    runner.herdr = (args, opts) => {
+      if (args[1] !== 'get') return original(args, opts);
+      const base = agents.find((a) => a.pane_id === args[2]);
+      const agent = args[2] === 'w5:p6' ? { ...base, ...change } : base;
+      return { status: 0, stdout: JSON.stringify({ result: { agent } }), stderr: '' };
+    };
+    assert.equal(createReviewLoopClient({ runner, env }).review({ pane: 'w5:p6' }).ok, false);
+    assert.equal(
+      runner.herdrCalls.some(([, action]) => action === 'prompt'),
+      false,
+    );
+  }
+});
+
+test('A script launched in a different Git project cannot dispatch through inherited TUI identity', () => {
+  const runner = makeMockRunner();
+  const git = runner.git;
+  runner.git = (args, opts) =>
+    args.includes('--show-toplevel') ? { status: 0, stdout: '/repo/unrelated', stderr: '' } : git(args, opts);
+  const env = { HERDR_ENV: '1', HERDR_PANE_ID: 'w5:p7', HERDR_WORKSPACE_ID: 'w5' };
+  const client = createReviewLoopClient({ runner, env, cwd: '/repo/unrelated' });
+  assert.equal(client.review({ pane: 'w5:p6' }).reason, 'HERDR_CWD_MISMATCH');
+  assert.equal(
+    runner.herdrCalls.some(([, action]) => action === 'prompt'),
+    false,
+  );
+});

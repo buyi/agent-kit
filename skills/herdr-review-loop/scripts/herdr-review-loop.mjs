@@ -3,23 +3,27 @@
  * Herdr Symmetric Peer Review Loop CLI (`herdr-review-loop.mjs`)
  *
  * Zero-dependency Node.js ESM helper enabling symmetric AGY <-> Codex local
- * development & read-only verification loops over the local Herdr socket API.
+ * development & read-only verification loops in Herdr TUI or Herdr Core.
  *
  * Guarantees:
- *  - Fail-closed workspace + tab + agent 3-way JSON join (never guesses peers)
- *  - Never targets caller's own HERDR_PANE_ID
- *  - Uses `herdr agent prompt --wait` (eliminates bare prompt+wait race)
+ *  - Selects a unique local peer in the caller's backend and workspace
+ *  - Couples submission and waiting in a single CLI operation
  *  - Enforces REVIEW_ID / HANDOFF_ID + /tmp report file dual-channel verification
  *  - Handles Antigravity background-idle lag before concluding UNKNOWN
  *  - Detects unauthorized repo mutation during read-only review
  *  - Never executes `git push`
  */
 import cp from 'node:child_process';
+import { parseArgs } from 'node:util';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createCoreBackend, joinTopology, normalizePath, selectPeerFromTopology } from './peer-selection.mjs';
+import { withPeerLock } from './peer-lock.mjs';
+
+export { joinTopology, normalizePath, oppositeAgentKind, selectPeerFromTopology } from './peer-selection.mjs';
 
 export const DEFAULT_REPORT_DIR = process.platform === 'win32'
   ? path.join(os.tmpdir(), 'herdr-review')
@@ -61,49 +65,52 @@ export function makeTokenId(prefix, round = 1, now = new Date()) {
     pad(now.getMinutes()),
     pad(now.getSeconds()),
   ].join('');
-  const rand = crypto.randomBytes(2).toString('hex');
+  const rand = crypto.randomBytes(8).toString('hex');
   return `${prefix}-${stamp}-r${round}-${rand}`;
+}
+
+function runCli(command, args, { cwd, timeoutMs = 30_000 } = {}) {
+  const res = cp.spawnSync(command, args, {
+    cwd,
+    encoding: 'utf8',
+    timeout: timeoutMs,
+    killSignal: 'SIGKILL',
+    maxBuffer: 16 * 1024 * 1024,
+  });
+  return {
+    status: res.status ?? 1,
+    stdout: res.stdout || '',
+    stderr: res.stderr || '',
+    error: res.error?.message ?? null,
+    timedOut: res.error?.code === 'ETIMEDOUT',
+  };
 }
 
 export function defaultRunner() {
   return {
-    herdr(args, { timeoutMs = 30_000 } = {}) {
-      const res = cp.spawnSync('herdr', args, {
-        encoding: 'utf8',
-        timeout: timeoutMs,
-        maxBuffer: 16 * 1024 * 1024,
-      });
-      return {
-        status: res.status ?? (res.error ? 1 : 0),
-        stdout: res.stdout || '',
-        stderr: res.stderr || '',
-        error: res.error ? res.error.message : null,
-      };
-    },
-    git(args, { cwd = process.cwd(), timeoutMs = 15_000 } = {}) {
-      const res = cp.spawnSync('git', args, {
-        cwd,
-        encoding: 'utf8',
-        timeout: timeoutMs,
-        maxBuffer: 16 * 1024 * 1024,
-      });
-      return {
-        status: res.status ?? (res.error ? 1 : 0),
-        stdout: res.stdout || '',
-        stderr: res.stderr || '',
-        error: res.error ? res.error.message : null,
-      };
-    },
+    herdr: (args, opts) => runCli('herdr', args, opts),
+    hc: (args, opts) => runCli('hc', args, opts),
+    git: (args, opts) => runCli('git', args, { timeoutMs: 15_000, ...opts }),
+    exists: file => fs.lstatSync(file, { throwIfNoEntry: false }) !== undefined,
+    prepareReport: file => fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 }),
     readFile(filePath) {
       if (!filePath || !fs.existsSync(filePath)) return null;
-      return fs.readFileSync(filePath, 'utf8');
+      const fd = fs.openSync(filePath, fs.constants.O_RDONLY | fs.constants.O_NONBLOCK);
+      try {
+        if (!fs.fstatSync(fd).isFile()) throw new ReportError('Expected a regular file at ' + filePath);
+        return fs.readFileSync(fd, 'utf8');
+      } finally {
+        fs.closeSync(fd);
+      }
     },
     writeFile(filePath, content) {
-      fs.mkdirSync(path.dirname(filePath), { recursive: true });
-      fs.writeFileSync(filePath, content, 'utf8');
+      fs.mkdirSync(path.dirname(filePath), { recursive: true, mode: 0o700 });
+      const temp = filePath + '.' + crypto.randomUUID();
+      fs.writeFileSync(temp, content, { flag: 'wx', mode: 0o600 });
+      fs.renameSync(temp, filePath);
     },
     sleep: sleepSync,
-    now: () => Date.now(),
+    now: () => Math.floor(performance.timeOrigin + performance.now()),
     randomBit: () => crypto.randomInt(0, 2),
   };
 }
@@ -119,191 +126,11 @@ function parseHerdrJson(res, label) {
     }
   }
   if (res.status !== 0) {
-    const errCode = parsed?.error?.code || parsed?.code || null;
+    const errCode = res.timedOut ? 'timeout' : parsed?.error?.code || parsed?.code || null;
     const errMsg = parsed?.error?.message || parsed?.message || res.stderr?.trim() || res.error || `${label} failed (exit ${res.status})`;
     return { ok: false, status: res.status, errorCode: errCode, error: errMsg, raw: parsed };
   }
   return { ok: true, status: 0, data: parsed, text: res.stdout || '' };
-}
-
-export function normalizePath(p) {
-  if (!p) return '';
-  const trimmed = String(p).trim();
-  if (!trimmed) return '';
-  return path.resolve(trimmed).replace(/\/+$/, '');
-}
-
-export function joinTopology({ workspaces = [], tabs = [], agents = [] }) {
-  const wsById = new Map();
-  for (const w of workspaces) {
-    if (w?.workspace_id) wsById.set(w.workspace_id, w);
-  }
-  const tabById = new Map();
-  for (const t of tabs) {
-    if (t?.tab_id) tabById.set(t.tab_id, t);
-  }
-  return agents.map((a) => {
-    const ws = wsById.get(a.workspace_id) || null;
-    const tab = tabById.get(a.tab_id) || null;
-    return {
-      paneId: a.pane_id || '',
-      tabId: a.tab_id || '',
-      workspaceId: a.workspace_id || '',
-      workspaceLabel: ws?.label || '',
-      tabLabel: tab?.label || '',
-      tabNumber: tab?.number ?? null,
-      agent: a.agent || '',
-      agentName: a.agent_name || a.name || '',
-      status: a.agent_status || 'unknown',
-      focused: Boolean(a.focused),
-      cwd: a.cwd || a.foreground_cwd || '',
-      foregroundCwd: a.foreground_cwd || a.cwd || '',
-      terminalTitle: a.terminal_title_stripped || a.terminal_title || '',
-    };
-  });
-}
-
-export function oppositeAgentKind(kind) {
-  const k = String(kind || '').trim().toLowerCase();
-  if (k === 'agy') return 'codex';
-  if (k === 'codex') return 'agy';
-  return '';
-}
-
-function summarizeCandidate(c) {
-  return {
-    paneId: c.paneId,
-    workspaceId: c.workspaceId,
-    workspaceLabel: c.workspaceLabel,
-    tabId: c.tabId,
-    tabLabel: c.tabLabel,
-    agent: c.agent,
-    agentName: c.agentName || null,
-    status: c.status,
-    cwd: c.cwd,
-  };
-}
-
-export function selectPeerFromTopology(enrichedAgents, {
-  env = process.env,
-  cwd = process.cwd(),
-  pane = null,
-  agentName = null,
-  tab = null,
-  workspace = null,
-  peerKind = 'auto',
-} = {}) {
-  const selfPaneId = String(env.HERDR_PANE_ID || '').trim();
-  const selfWorkspaceId = String(env.HERDR_WORKSPACE_ID || '').trim();
-  const selfRecord = enrichedAgents.find((a) => selfPaneId && a.paneId === selfPaneId) || null;
-  const nonSelf = enrichedAgents.filter((a) => !selfPaneId || a.paneId !== selfPaneId);
-
-  if (pane) {
-    const targetPane = String(pane).trim();
-    if (selfPaneId && targetPane === selfPaneId) {
-      return {
-        ok: false,
-        reason: 'TARGET_IS_SELF_PANE',
-        error: `Refusing to target caller's own pane '${selfPaneId}'`,
-        self: selfRecord ? summarizeCandidate(selfRecord) : { paneId: selfPaneId || null },
-        candidates: nonSelf.map(summarizeCandidate),
-      };
-    }
-    const found = nonSelf.find((a) => a.paneId === targetPane);
-    if (!found) {
-      return {
-        ok: false,
-        reason: 'PEER_PANE_NOT_FOUND',
-        error: `Pane '${targetPane}' not found among live non-self Herdr agents`,
-        self: selfRecord ? summarizeCandidate(selfRecord) : null,
-        candidates: nonSelf.map(summarizeCandidate),
-      };
-    }
-    return { ok: true, self: selfRecord ? summarizeCandidate(selfRecord) : null, peer: summarizeCandidate(found) };
-  }
-
-  if (agentName) {
-    const targetName = String(agentName).trim();
-    const matches = nonSelf.filter((a) => a.agentName && a.agentName === targetName);
-    if (matches.length === 1) {
-      return { ok: true, self: selfRecord ? summarizeCandidate(selfRecord) : null, peer: summarizeCandidate(matches[0]) };
-    }
-    return {
-      ok: false,
-      reason: matches.length === 0 ? 'PEER_AGENT_NAME_NOT_FOUND' : 'AMBIGUOUS_PEER',
-      error: matches.length === 0
-        ? `Unique agent name '${targetName}' not found`
-        : `Multiple agents matched name '${targetName}'`,
-      self: selfRecord ? summarizeCandidate(selfRecord) : null,
-      candidates: (matches.length > 0 ? matches : nonSelf).map(summarizeCandidate),
-    };
-  }
-
-  let pool = nonSelf;
-
-  // Scope to workspace (explicit --workspace, else current HERDR_WORKSPACE_ID, else matching cwd)
-  if (workspace) {
-    const wsNeedle = String(workspace).trim();
-    pool = pool.filter((a) => a.workspaceId === wsNeedle || a.workspaceLabel === wsNeedle);
-  } else if (selfWorkspaceId) {
-    pool = pool.filter((a) => a.workspaceId === selfWorkspaceId);
-  } else {
-    const normCwd = normalizePath(cwd);
-    if (normCwd) {
-      pool = pool.filter((a) => normalizePath(a.cwd) === normCwd || normalizePath(a.foregroundCwd) === normCwd);
-    }
-  }
-
-  if (tab) {
-    const tabNeedle = String(tab).trim();
-    const exact = pool.filter((a) => a.tabLabel === tabNeedle);
-    if (exact.length > 0) {
-      pool = exact;
-    } else {
-      const lower = tabNeedle.toLowerCase();
-      pool = pool.filter((a) => a.tabLabel.toLowerCase().includes(lower));
-    }
-  }
-
-  const normalizedKind = String(peerKind || 'auto').trim().toLowerCase();
-  if (normalizedKind && normalizedKind !== 'any') {
-    if (normalizedKind === 'auto') {
-      const opp = oppositeAgentKind(selfRecord?.agent);
-      if (opp) {
-        const oppMatches = pool.filter((a) => a.agent.toLowerCase() === opp);
-        if (oppMatches.length > 0) pool = oppMatches;
-      }
-    } else {
-      pool = pool.filter((a) => a.agent.toLowerCase() === normalizedKind);
-    }
-  }
-
-  if (pool.length === 0) {
-    return {
-      ok: false,
-      reason: 'NO_MATCHING_PEER',
-      error: 'No matching peer agent found in target workspace/tab',
-      self: selfRecord ? summarizeCandidate(selfRecord) : null,
-      candidates: nonSelf.map(summarizeCandidate),
-      nextAction: 'Pass --pane <paneId> or --tab <label> from candidates, or open a peer agent in this workspace.',
-    };
-  }
-  if (pool.length > 1) {
-    return {
-      ok: false,
-      reason: 'AMBIGUOUS_PEER',
-      error: `Matched ${pool.length} peer agents; refusing to guess`,
-      self: selfRecord ? summarizeCandidate(selfRecord) : null,
-      candidates: pool.map(summarizeCandidate),
-      nextAction: 'Disambiguate with --pane <paneId> or --tab <label>.',
-    };
-  }
-
-  return {
-    ok: true,
-    self: selfRecord ? summarizeCandidate(selfRecord) : null,
-    peer: summarizeCandidate(pool[0]),
-  };
 }
 
 export function fetchTopology(runner) {
@@ -333,6 +160,9 @@ export function captureGitSnapshot(runner, { cwd = process.cwd(), baseRef = null
   const shortHeadRes = runner.git(['rev-parse', '--short', 'HEAD'], { cwd: repoRoot });
   const statusRes = runner.git(['status', '--porcelain'], { cwd: repoRoot });
 
+  const failure = [branchRes, headRes, shortHeadRes, statusRes].find(res => res.status !== 0);
+  if (failure) return { ok: false, reason: 'GIT_SNAPSHOT_FAILED', error: failure.stderr || failure.error || 'Cannot read Git status or HEAD.' };
+
   const statusPorcelain = statusRes.stdout.replace(/\r\n/g, '\n');
   const statusLines = statusPorcelain.split('\n').filter(Boolean);
   const trackedModified = [];
@@ -344,21 +174,14 @@ export function captureGitSnapshot(runner, { cwd = process.cwd(), baseRef = null
     else trackedModified.push(file);
   }
 
-  let commitChangedFiles = [];
-  let resolvedBase = baseRef || null;
-  if (baseRef) {
-    const diffNames = runner.git(['diff', '--name-only', `${baseRef}...HEAD`], { cwd: repoRoot });
-    if (diffNames.status === 0) {
-      commitChangedFiles = diffNames.stdout.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-    }
-  } else {
-    const headFiles = runner.git(['diff-tree', '--no-commit-id', '--name-only', '-r', 'HEAD'], { cwd: repoRoot });
-    if (headFiles.status === 0) {
-      commitChangedFiles = headFiles.stdout.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-    }
-  }
-
+  const names = baseRef
+    ? runner.git(['diff', '--name-only', baseRef + '...HEAD'], { cwd: repoRoot })
+    : runner.git(['diff-tree', '--no-commit-id', '--name-only', '-r', 'HEAD'], { cwd: repoRoot });
   const diffWorktree = runner.git(['diff', 'HEAD'], { cwd: repoRoot });
+  for (const diff of [names, diffWorktree]) {
+    if (diff.status !== 0) return { ok: false, reason: 'GIT_SNAPSHOT_FAILED', error: diff.stderr || diff.error || 'Cannot read Git diff.' };
+  }
+  const commitChangedFiles = names.stdout.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
   const hash = crypto.createHash('sha256')
     .update(headRes.stdout.trim())
     .update('\n---STATUS---\n')
@@ -374,7 +197,7 @@ export function captureGitSnapshot(runner, { cwd = process.cwd(), baseRef = null
     branch: branchRes.stdout.trim(),
     headSha: headRes.stdout.trim(),
     headShort: shortHeadRes.stdout.trim(),
-    baseRef: resolvedBase,
+    baseRef,
     dirty: statusLines.length > 0,
     statusPorcelain,
     trackedModified,
@@ -386,14 +209,18 @@ export function captureGitSnapshot(runner, { cwd = process.cwd(), baseRef = null
 
 export function detectWorkspaceMutation(beforeSnap, afterSnap) {
   if (!beforeSnap?.ok || !afterSnap?.ok) return { mutated: false, reason: 'SNAPSHOT_UNAVAILABLE' };
+  const branchChanged = beforeSnap.branch !== afterSnap.branch;
   const headChanged = beforeSnap.headSha !== afterSnap.headSha;
   const statusChanged = beforeSnap.statusPorcelain !== afterSnap.statusPorcelain;
   const diffChanged = beforeSnap.diffHash !== afterSnap.diffHash;
-  if (!headChanged && !statusChanged && !diffChanged) {
+  if (!branchChanged && !headChanged && !statusChanged && !diffChanged) {
     return { mutated: false };
   }
   return {
     mutated: true,
+    branchChanged,
+    beforeBranch: beforeSnap.branch,
+    afterBranch: afterSnap.branch,
     headChanged,
     statusChanged,
     diffChanged,
@@ -518,51 +345,34 @@ export function buildDelegatePrompt({
   return lines.join('\n');
 }
 
-function escapeRegExp(s) {
-  return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-/**
- * Strictly parses a bound structured marker AFTER the last occurrence of `<idKey>: <expectedId>`.
- * Never matches prompt template lines like `VERDICT: <APPROVE 或 REJECT>`.
- */
 export function parseBoundMarker(rawText, { idKey, expectedId, verdictKey, allowedValues }) {
-  const clean = stripAnsi(rawText || '').replace(/\r\n/g, '\n');
-  if (!clean.trim()) {
-    return { matchedId: false, value: null, sectionText: '' };
-  }
-  const idLineRe = new RegExp(
-    `^\\s*(?:[-*]\\s*)?(?:\\*\\*)?${escapeRegExp(idKey)}(?:\\*\\*)?\\s*:\\s*(?:\\*\\*)?${escapeRegExp(expectedId)}(?:\\*\\*)?\\s*$`,
-    'gmi',
-  );
-  let lastMatch = null;
-  let m;
-  while ((m = idLineRe.exec(clean)) !== null) {
-    lastMatch = m;
-  }
-  if (!lastMatch) {
-    return { matchedId: false, value: null, sectionText: '' };
-  }
-  const tail = clean.slice(lastMatch.index);
-  const valUnion = allowedValues.map(escapeRegExp).join('|');
-  const verdictRe = new RegExp(
-    `^\\s*(?:[-*]\\s*)?(?:\\*\\*)?${escapeRegExp(verdictKey)}(?:\\*\\*)?\\s*:\\s*(?:\\*\\*)?(${valUnion})(?:\\*\\*)?\\s*$`,
-    'gmi',
-  );
-  let lastVerdict = null;
-  let vm;
-  while ((vm = verdictRe.exec(tail)) !== null) {
-    lastVerdict = vm[1].toUpperCase();
-  }
-  return {
-    matchedId: true,
-    value: lastVerdict,
-    sectionText: clean,
+  const clean = stripAnsi(rawText).replace(/\r\n/g, '\n');
+  const lines = clean.split('\n').map(line => line.trim()).filter(Boolean);
+  const field = line => {
+    const match = /^(?:[-*•●]\s+)?(?:\*\*)?([A-Z_]+)(?:\*\*)?\s*:\s*(?:\*\*)?([^*\s]+)(?:\*\*)?$/iu.exec(line);
+    return match && { key: match[1].toUpperCase(), value: match[2] };
   };
+  const values = new Set();
+  let matchedId = false;
+  let value = null;
+  for (let i = 0; i < lines.length; i += 1) {
+    const id = field(lines[i]);
+    if (id?.key !== idKey || id.value !== expectedId) continue;
+    matchedId = true;
+    value = null;
+    for (let j = i + 1; j < lines.length; j += 1) {
+      const next = field(lines[j]);
+      if (next?.key !== verdictKey || !allowedValues.includes(next.value.toUpperCase())) break;
+      value = next.value.toUpperCase();
+      values.add(value);
+    }
+  }
+  return { matchedId, value: values.size === 1 ? value : null, sectionText: matchedId ? clean : '' };
 }
 
 export function resolveOutcomeFromChannels({
   runner,
+  read = (id, lines) => tuiRead(runner, id, lines),
   idKey,
   expectedId,
   verdictKey,
@@ -587,49 +397,33 @@ export function resolveOutcomeFromChannels({
     // File exists without strict final lines: check terminal tail too before declaring UNKNOWN
   }
 
-  // Channel 2: Terminal recent-unwrapped fallback
   let termText = '';
   if (paneId) {
-    const readRes = runner.herdr([
-      'agent', 'read', paneId,
-      '--source', 'recent-unwrapped',
-      '--lines', String(readLines),
-    ]);
-    if (readRes.status === 0) {
-      termText = readRes.stdout || '';
-      // `herdr agent read` may return JSON or plain text depending on version; unwrap if JSON
-      const trimmed = termText.trim();
-      if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
-        try {
-          const obj = JSON.parse(trimmed);
-          termText = obj?.result?.content || obj?.result?.text || obj?.content || termText;
-        } catch {
-          // treat as plain text
-        }
-      }
-      const parsed = parseBoundMarker(termText, { idKey, expectedId, verdictKey, allowedValues });
-      if (parsed.matchedId && parsed.value) {
-        return {
-          ok: true,
-          source: fileText && fileText.trim() ? 'report_file+terminal' : 'terminal',
-          matchedId: true,
-          value: parsed.value,
-          reportText: (fileText && fileText.trim()) ? fileText : termText,
-        };
-      }
-      const cleanTerm = stripAnsi(termText);
-      const idAnchor = cleanTerm.lastIndexOf(expectedId);
-      const postIdTail = idAnchor >= 0 ? cleanTerm.slice(idAnchor) : cleanTerm.slice(-1200);
-      if (/This content can[’']t be shown|cybersecurity requests|Apply for Daybreak/i.test(postIdTail)) {
-        return {
-          ok: false,
-          filtered: true,
-          source: 'terminal_filtered',
-          matchedId: false,
-          value: 'FILTERED',
-          reportText: termText,
-        };
-      }
+    const readRes = read(paneId, readLines);
+    if (!readRes.ok) return { ...readRes, source: 'read_error', reportText: fileText || '' };
+    termText = readRes.text;
+    const parsed = parseBoundMarker(termText, { idKey, expectedId, verdictKey, allowedValues });
+    if (parsed.matchedId && parsed.value) {
+      return {
+        ok: true,
+        source: fileText && fileText.trim() ? 'report_file+terminal' : 'terminal',
+        matchedId: true,
+        value: parsed.value,
+        reportText: (fileText && fileText.trim()) ? fileText : termText,
+      };
+    }
+    const cleanTerm = stripAnsi(termText);
+    const idAnchor = cleanTerm.lastIndexOf(expectedId);
+    const postIdTail = idAnchor >= 0 ? cleanTerm.slice(idAnchor) : cleanTerm.slice(-1200);
+    if (/This content can[’']t be shown|cybersecurity requests|Apply for Daybreak/i.test(postIdTail)) {
+      return {
+        ok: false,
+        filtered: true,
+        source: 'terminal_filtered',
+        matchedId: false,
+        value: 'FILTERED',
+        reportText: termText,
+      };
     }
   }
 
@@ -643,165 +437,201 @@ export function resolveOutcomeFromChannels({
   };
 }
 
-function getLiveAgentStatus(runner, paneId) {
-  const res = parseHerdrJson(runner.herdr(['agent', 'get', paneId]), `herdr agent get ${paneId}`);
-  if (!res.ok) return { ok: false, status: 'unknown', error: res.error, errorCode: res.errorCode };
-  const ag = res.data?.result?.agent || res.data?.result || {};
+function tuiRead(runner, paneId, lines) {
+  const res = runner.herdr(['agent', 'read', paneId, '--source', 'recent-unwrapped', '--lines', String(lines)]);
+  if (res.status !== 0) return { ok: false, status: 'ERROR', reason: 'HERDR_READ_FAILED', error: res.error || res.stderr };
+  let text = res.stdout || '';
+  try {
+    const obj = JSON.parse(text);
+    text = obj?.result?.content ?? obj?.result?.text ?? obj?.content ?? text;
+  } catch {
+    // herdr 0.9.5 returns plain text here.
+  }
+  return { ok: true, text };
+}
+
+function createTuiBackend(runner, env) {
+  function resolve(opts) {
+    const topology = fetchTopology(runner);
+    if (!topology.ok) return { ...topology, status: 'ERROR' };
+    return selectPeerFromTopology(topology.agents, { ...opts, env });
+  }
+
+  function request(id, action, args = [], timeoutMs = 30_000) {
+    const result = parseHerdrJson(
+      runner.herdr(['agent', action, id, ...args], { timeoutMs }), 'herdr agent ' + action,
+    );
+    if (!result.ok) {
+      const reason = String(result.errorCode || 'HERDR_REQUEST_FAILED').toUpperCase();
+      const status = { AGENT_BLOCKED: 'BLOCKED', AGENT_PROMPT_STALLED: 'STALLED', TIMEOUT: 'TIMEOUT' }[reason] ?? 'ERROR';
+      return { ok: false, reason, status, error: result.error };
+    }
+    const raw = result.data?.result;
+    const agent = typeof raw?.agent === 'object' ? raw.agent : raw;
+    if (agent?.pane_id && agent.pane_id !== id) {
+      return { ok: false, reason: 'HERDR_ID_MISMATCH', status: 'ERROR', error: 'Herdr returned a different pane.' };
+    }
+    if (!agent?.agent_status && action !== 'get') return request(id, 'get');
+    return { ok: true, status: agent?.agent_status ?? 'unknown', agent };
+  }
+
+  function checkIdentity(expected) {
+    const live = request(expected.paneId, 'get');
+    if (!live.ok) return live;
+    const item = live.agent;
+    const folder = item?.foreground_cwd || item?.cwd;
+    if (item?.pane_id !== expected.paneId || item.agent !== expected.agent ||
+        (expected.terminalId && item.terminal_id !== expected.terminalId) ||
+        (item.workspace_id && item.workspace_id !== expected.workspaceId) ||
+        (item.tab_id && item.tab_id !== expected.tabId) ||
+        (expected.agentName && (item.agent_name || item.name) !== expected.agentName) ||
+        (folder && normalizePath(folder) !== normalizePath(expected.cwd))) {
+      return { ok: false, status: 'BLOCKED', reason: 'HERDR_PEER_CHANGED',
+        error: 'Herdr terminal, agent, tab, workspace or directory changed.' };
+    }
+    return live;
+  }
+
+  function inspect(peer, self) {
+    if (self) {
+      const caller = checkIdentity(self);
+      if (!caller.ok) return caller;
+    }
+    return checkIdentity(peer);
+  }
+
   return {
-    ok: true,
-    status: ag.agent_status || 'unknown',
-    agent: ag.agent || '',
-    paneId: ag.pane_id || paneId,
+    name: 'tui', resolve, inspect,
+    canSend: status => status === 'idle' || status === 'done',
+    read: (id, lines) => tuiRead(runner, id, lines),
+    readAnswer: (peer, lines) => tuiRead(runner, peer.paneId, lines),
+    send: (id, text, ms) => request(id, 'prompt', [text, '--wait', '--timeout', String(ms)], ms),
+    wait: (id, ms) => request(id, 'wait', ['--timeout', String(ms)], ms),
+    inspectCommand: id => 'herdr agent read ' + id + ' --source recent-unwrapped --lines 80',
+    waitCommand: id => 'herdr agent wait ' + id,
   };
 }
 
-function waitAndResolveOutcome({
-  runner,
-  peer,
-  promptText,
-  idKey,
-  expectedId,
-  verdictKey,
-  allowedValues,
-  reportFile,
-  timeoutMs,
-  freshSession = false,
-  readLines = DEFAULT_READ_LINES,
-  agyGraceMs = AGY_IDLE_SETTLE_GRACE_MS,
-  agyPollMs = AGY_IDLE_POLL_INTERVAL_MS,
+function selectBackend(runner, env, cwd) {
+  const tui = String(env.HERDR_ENV) === '1';
+  const core = Boolean(env.HC_TERMINAL_ID);
+  if (core && (tui || env.HERDR_PANE_ID)) {
+    return { reason: 'AMBIGUOUS_HERDR_BACKEND', error: 'Both TUI and Core identities are present. Open a non-nested terminal.' };
+  }
+  if (core) return createCoreBackend(runner, env, cwd);
+  if (tui && env.HERDR_PANE_ID) return createTuiBackend(runner, env);
+  return { reason: 'NOT_IN_HERDR', error: 'Run inside a Herdr TUI agent pane or a Core terminal with HC_TERMINAL_ID.' };
+}
+
+class DeadlineExceeded extends Error {}
+class ReportError extends Error {}
+
+const protocols = {
+  review: {
+    idField: 'reviewId', prefix: 'rev', idKey: 'REVIEW_ID', verdictKey: 'VERDICT',
+    allowedValues: ['APPROVE', 'REJECT'], parseCommand: 'parse-verdict', flag: '--review-id',
+  },
+  delegate: {
+    idField: 'handoffId', prefix: 'hnd', idKey: 'HANDOFF_ID', verdictKey: 'STATUS',
+    allowedValues: ['READY_FOR_REVIEW', 'BLOCKED'], parseCommand: 'parse-handoff', flag: '--handoff-id',
+  },
+};
+
+function limitedRunner(runner, deadline) {
+  function invoke(command, args, opts = {}) {
+    const remaining = deadline - runner.now();
+    if (remaining <= 0) throw new DeadlineExceeded();
+    const limit = opts.timeoutMs ?? (command === 'git' ? 15_000 : 30_000);
+    const result = runner[command](args, { ...opts, timeoutMs: Math.min(remaining, limit) });
+    if (result.timedOut || runner.now() >= deadline) throw new DeadlineExceeded();
+    return result;
+  }
+  return {
+    ...runner,
+    git: (args, opts) => invoke('git', args, opts),
+    hc: (args, opts) => invoke('hc', args, opts),
+    herdr: (args, opts) => invoke('herdr', args, opts),
+  };
+}
+
+function dispatchAndWait({
+  runner, backend, self, peer, promptText, idKey, expectedId, verdictKey, allowedValues,
+  reportFile, deadline, progress, freshSession = false, readLines = DEFAULT_READ_LINES,
+  agyGraceMs = AGY_IDLE_SETTLE_GRACE_MS, agyPollMs = AGY_IDLE_POLL_INTERVAL_MS,
 }) {
-  const preStatus = getLiveAgentStatus(runner, peer.paneId);
-  if (preStatus.ok && (preStatus.status === 'working' || preStatus.status === 'blocked')) {
-    return {
-      ok: false,
-      stage: 'preflight',
-      status: preStatus.status === 'blocked' ? 'BLOCKED' : 'BUSY',
-      reason: preStatus.status === 'blocked' ? 'PEER_BLOCKED' : 'PEER_WORKING',
-      error: `Peer pane '${peer.paneId}' (${peer.agent}) is currently '${preStatus.status}'; refusing concurrent submission`,
-      nextAction: preStatus.status === 'blocked'
-        ? `Inspect peer pane '${peer.paneId}' approval/question UI with 'herdr agent read ${peer.paneId}' before proceeding.`
-        : `Wait for active turn on '${peer.paneId}' with 'herdr agent wait ${peer.paneId}' before sending a new prompt.`,
-    };
-  }
-
-  if (freshSession && ['codex', 'claude'].includes(String(peer.agent || '').toLowerCase())) {
-    const resetRes = parseHerdrJson(
-      runner.herdr(['agent', 'prompt', peer.paneId, '/new', '--wait', '--timeout', '30000'], { timeoutMs: 35_000 }),
-      `herdr agent prompt /new ${peer.paneId}`,
-    );
-    if (!resetRes.ok) {
-      return {
-        ok: false,
-        stage: 'fresh_session',
-        status: 'ERROR',
-        reason: 'FRESH_SESSION_RESET_FAILED',
-        error: resetRes.error,
-        nextAction: `Inspect peer pane '${peer.paneId}' before retrying --fresh-session.`,
-      };
-    }
-  }
-
-  const startedAt = runner.now();
-  const promptRes = parseHerdrJson(
-    runner.herdr(
-      ['agent', 'prompt', peer.paneId, promptText, '--wait', '--timeout', String(timeoutMs)],
-      { timeoutMs: timeoutMs + 15_000 },
-    ),
-    `herdr agent prompt ${peer.paneId}`,
-  );
-
-  if (!promptRes.ok) {
-    const code = String(promptRes.errorCode || '').toLowerCase();
-    const mappedStatus = code === 'agent_blocked'
-      ? 'BLOCKED'
-      : (code === 'agent_prompt_stalled' ? 'STALLED' : (code === 'timeout' ? 'TIMEOUT' : 'ERROR'));
-    const diag = getLiveAgentStatus(runner, peer.paneId);
-    const tailRead = runner.herdr(['agent', 'read', peer.paneId, '--source', 'recent-unwrapped', '--lines', '80']);
-    return {
-      ok: false,
-      stage: 'prompt_wait',
-      status: mappedStatus,
-      reason: (promptRes.errorCode || mappedStatus).toUpperCase(),
-      error: promptRes.error,
-      peerStatusAfter: diag.status,
-      terminalTail: trimString(stripAnsi(tailRead.stdout || ''), 2000),
-      nextAction: `Do NOT blindly resend prompt! Inspect pane '${peer.paneId}' (status=${diag.status}); if still working, wait via 'herdr agent wait ${peer.paneId}' and then run parse-verdict/parse-handoff.`,
-    };
-  }
-
-  // Check if settled result is blocked
-  const settledAgent = promptRes.data?.result?.agent || promptRes.data?.result || {};
-  const settledStatus = settledAgent.agent_status || getLiveAgentStatus(runner, peer.paneId).status;
-  if (settledStatus === 'blocked') {
-    const tailRead = runner.herdr(['agent', 'read', peer.paneId, '--source', 'recent-unwrapped', '--lines', '80']);
-    return {
-      ok: false,
-      stage: 'settled',
-      status: 'BLOCKED',
-      reason: 'PEER_BLOCKED_DURING_RUN',
-      error: `Peer pane '${peer.paneId}' stopped in 'blocked' state (awaiting approval or user input)`,
-      peerStatusAfter: 'blocked',
-      terminalTail: trimString(stripAnsi(tailRead.stdout || ''), 2000),
-      nextAction: `Inspect '${peer.paneId}' and resolve its approval/question prompt, then resume with 'herdr agent wait ${peer.paneId}' + parse-verdict/parse-handoff.`,
-    };
-  }
-
-  let outcome = resolveOutcomeFromChannels({
-    runner,
-    idKey,
-    expectedId,
-    verdictKey,
-    allowedValues,
-    reportFile,
-    paneId: peer.paneId,
-    readLines,
+  const id = peer.paneId;
+  const unavailable = state => ({
+    ok: false, status: state === 'working' ? 'BUSY' : 'BLOCKED',
+    reason: ({ working: 'PEER_WORKING', blocked: 'PEER_BLOCKED', done: 'PEER_NOT_IDLE' })[state] ?? 'PEER_NOT_READY',
+    error: 'Peer ' + id + ' is ' + state + '. It must report a sendable state.',
+    peerStatusAfter: state,
   });
 
-  // False-idle continuation guard: if any peer (agy/grok/codex) flickers idle between tool steps
-  // and resumes `working`, continue waiting up to the overall timeout deadline.
-  const overallDeadline = startedAt + timeoutMs;
-  const isAsyncIdleAgent = ['agy', 'grok'].includes(String(peer.agent || '').toLowerCase());
-  let idleGraceDeadline = Math.min(overallDeadline, runner.now() + (isAsyncIdleAgent ? agyGraceMs : 5_000));
-  while (!outcome.ok && !outcome.filtered && runner.now() < overallDeadline) {
-    const live = getLiveAgentStatus(runner, peer.paneId);
-    if (live.status === 'blocked') {
-      return {
-        ok: false,
-        stage: 'settle_grace',
-        status: 'BLOCKED',
-        reason: 'PEER_BLOCKED_DURING_RUN',
-        error: `Peer pane '${peer.paneId}' entered 'blocked' state while awaiting ${expectedId}`,
-        peerStatusAfter: 'blocked',
-        nextAction: `Inspect '${peer.paneId}' before continuing; do NOT resend prompt.`,
-      };
-    }
-    if (live.status === 'working') {
-      const rem = Math.max(1_000, overallDeadline - runner.now());
-      runner.herdr(['agent', 'wait', peer.paneId, '--timeout', String(rem)], { timeoutMs: rem + 5_000 });
-      idleGraceDeadline = Math.min(overallDeadline, runner.now() + (isAsyncIdleAgent ? agyGraceMs : 5_000));
-    } else {
-      if (runner.now() >= idleGraceDeadline) break;
-      runner.sleep(Math.min(agyPollMs, Math.max(100, idleGraceDeadline - runner.now())));
-    }
-    outcome = resolveOutcomeFromChannels({
-      runner,
-      idKey,
-      expectedId,
-      verdictKey,
-      allowedValues,
-      reportFile,
-      paneId: peer.paneId,
-      readLines,
-    });
+  function remaining() {
+    const ms = deadline - runner.now();
+    if (ms <= 0) throw new DeadlineExceeded();
+    return ms;
   }
 
-  return {
-    ok: true,
-    stage: 'parsed',
-    peerStatusAfter: settledStatus,
-    elapsedMs: runner.now() - startedAt,
-    outcome,
-  };
+  function submit(text, stage, maxMs) {
+    progress.stage = 'preflight';
+    const live = backend.inspect(peer, self);
+    if (!live.ok) return live;
+    if (!backend.canSend(live.status)) return unavailable(live.status);
+    const budget = Math.min(maxMs, remaining());
+    progress.stage = stage;
+    if (stage === 'prompt_wait') progress.promptState = 'unconfirmed';
+    const result = backend.send(id, text, budget, live.turn);
+    if (result.reason === 'STATUS_MISMATCH') progress.promptState = 'not_sent';
+    if (!result.ok) return result;
+    if (stage === 'prompt_wait') progress.promptState = 'sent';
+    if (!['idle', 'done'].includes(result.status)) return unavailable(result.status);
+    return result;
+  }
+
+  progress.stage = 'report';
+  const exists = runner.exists ? runner.exists(reportFile) : runner.readFile(reportFile) !== null;
+  if (exists) {
+    return { ok: false, status: 'BLOCKED', reason: 'REPORT_ALREADY_EXISTS',
+      error: 'Refusing to reuse an existing report. Read the original result with parse-verdict or parse-handoff.' };
+  }
+  runner.prepareReport?.(reportFile);
+  if (freshSession && ['codex', 'claude'].includes(peer.agent)) {
+    const reset = submit('/new', 'fresh_session', 30_000);
+    if (!reset.ok) return reset;
+  }
+  const sent = submit(promptText, 'prompt_wait', Infinity);
+  if (!sent.ok) return sent;
+
+  const grace = ['agy', 'grok'].includes(peer.agent) ? Number(agyGraceMs) : 5_000;
+  let idleDeadline = Math.min(deadline, runner.now() + grace);
+  for (;;) {
+    progress.stage = 'read';
+    remaining();
+    const outcome = resolveOutcomeFromChannels({
+      runner, read: (_, lines) => backend.readAnswer(peer, lines),
+      idKey, expectedId, verdictKey, allowedValues, reportFile, paneId: id, readLines,
+    });
+    remaining();
+    if (outcome.source === 'read_error') return outcome;
+    if (outcome.ok || outcome.filtered || runner.now() >= idleDeadline) return { ok: true, outcome };
+
+    progress.stage = 'settle_grace';
+    const live = backend.inspect(peer);
+    if (!live.ok) return live;
+    if (live.status === 'working') {
+      progress.stage = 'wait';
+      const waited = backend.wait(id, remaining());
+      if (!waited.ok) return waited;
+      if (!['idle', 'done'].includes(waited.status)) return unavailable(waited.status);
+      idleDeadline = Math.min(deadline, runner.now() + grace);
+    } else if (['idle', 'done'].includes(live.status)) {
+      const ms = Math.min(Math.max(10, Number(agyPollMs)), idleDeadline - runner.now());
+      if (ms > 0) runner.sleep(ms);
+    } else {
+      return unavailable(live.status);
+    }
+  }
 }
 
 export function capOutputEnvelope(payload, maxBytes = MAX_OUTPUT_BYTES) {
@@ -834,46 +664,49 @@ export function createReviewLoopClient({
   cwd = process.cwd(),
   reportDir = DEFAULT_REPORT_DIR,
 } = {}) {
-  function requireHerdrEnv() {
-    if (String(env.HERDR_ENV || '') !== '1') {
-      return {
-        ok: false,
-        status: 'ERROR',
-        reason: 'NOT_IN_HERDR',
-        error: 'HERDR_ENV is not 1; refusing to control Herdr outside a managed pane',
-        nextAction: 'Run inside a Herdr-managed terminal pane where HERDR_ENV=1.',
-      };
-    }
-    return null;
+  const identity = {
+    HC_TERMINAL_ID: env.HC_TERMINAL_ID,
+    HERDR_ENV: env.HERDR_ENV,
+    HERDR_PANE_ID: env.HERDR_PANE_ID,
+    HERDR_WORKSPACE_ID: env.HERDR_WORKSPACE_ID,
+  };
+  const makeBackend = io => selectBackend(io, identity, cwd);
+  const backend = makeBackend(runner);
+
+  function resolve(opts = {}, transport = backend) {
+    if (!transport.name) return { ok: false, status: 'ERROR', ...transport };
+    const selected = transport.resolve(opts);
+    if (!selected.ok) return { status: 'BLOCKED', ...selected };
+    return { ...selected, status: 'PASS', reason: 'PEER_RESOLVED' };
   }
 
-  function resolve(opts = {}) {
-    const envErr = requireHerdrEnv();
-    if (envErr) return envErr;
-    const topo = fetchTopology(runner);
-    if (!topo.ok) return { ok: false, status: 'ERROR', ...topo };
-    const sel = selectPeerFromTopology(topo.agents, { env, cwd, ...opts });
-    if (!sel.ok) return { ok: false, status: 'BLOCKED', ...sel };
-    return {
-      ok: true,
-      status: 'PASS',
-      reason: 'PEER_RESOLVED',
-      self: sel.self,
-      peer: sel.peer,
-    };
+  function readForRecovery(pane, lines) {
+    const selected = resolve({ pane, peerKind: 'any' });
+    if (!selected.ok) return selected;
+    return backend.read(pane, lines);
+  }
+
+  function checkProject(self, snapshot) {
+    if (backend.name !== 'tui' || !snapshot.ok) return null;
+    const folder = normalizePath(self.cwd);
+    if (folder && [normalizePath(cwd), normalizePath(snapshot.repoRoot)].includes(folder)) return null;
+    return { ok: false, status: 'BLOCKED', reason: 'HERDR_CWD_MISMATCH',
+      error: 'Run the script in the same Git project as the TUI agent.' };
   }
 
   function status(opts = {}) {
     const res = resolve(opts);
     if (!res.ok) return res;
     const gitSnap = captureGitSnapshot(runner, { cwd, baseRef: opts.baseRef || null });
+    const mismatch = checkProject(res.self, gitSnap);
+    if (mismatch) return mismatch;
     return {
       ok: true,
       status: 'PASS',
       reason: 'STATUS_READY',
       self: res.self,
       peer: res.peer,
-      peerReadyForPrompt: res.peer.status === 'idle' || res.peer.status === 'done',
+      peerReadyForPrompt: backend.canSend(res.peer.status),
       git: gitSnap.ok
         ? {
           repoRoot: gitSnap.repoRoot,
@@ -905,9 +738,13 @@ export function createReviewLoopClient({
       : (roleMode === 'peer-dev' ? false : runner.randomBit() === 0);
     const developer = selfIsDev ? res.self : res.peer;
     const verifier = selfIsDev ? res.peer : res.self;
-    const wsKey = res.self?.workspaceId || res.peer.workspaceId || 'default';
+    const pair = [res.self.workspaceId, res.self.cwd, [res.self.paneId, res.peer.paneId].sort()];
+    const wsKey = backend.name === 'core'
+      ? 'core-' + crypto.createHash('sha256').update(JSON.stringify(pair)).digest('hex').slice(0, 20)
+      : res.self.workspaceId;
     const sessionFile = path.join(reportDir, `session-${wsKey}.json`);
     const record = {
+      backend: backend.name,
       assignedAt: new Date(runner.now()).toISOString(),
       mode: roleMode,
       selfRole: selfIsDev ? 'developer' : 'verifier',
@@ -930,344 +767,215 @@ export function createReviewLoopClient({
     };
   }
 
-  function review(opts = {}) {
-    const res = resolve(opts);
-    if (!res.ok) return res;
-    const gitSnap = captureGitSnapshot(runner, { cwd, baseRef: opts.baseRef || null });
-    if (!gitSnap.ok) return { ok: false, status: 'ERROR', ...gitSnap };
+  function runTask(mode, opts) {
+    const reviewing = mode === 'review';
+    const startedAt = runner.now();
+    const deadline = startedAt + Number(opts.timeoutMs ?? DEFAULT_TIMEOUT_MS);
+    const io = limitedRunner(runner, deadline);
+    const transport = makeBackend(io);
+    const round = Number(opts.round ?? 1);
+    const maxRounds = Number(opts.maxRounds ?? DEFAULT_MAX_ROUNDS);
+    const protocol = protocols[mode];
+    const { idField, prefix } = protocol;
+    const id = opts[idField] ?? makeTokenId(prefix, round, new Date(startedAt));
+    const reportFile = opts.reportFile || path.join(reportDir, id + '.md');
+    const progress = { stage: 'resolve', promptState: 'not_sent' };
+    const info = { [idField]: id, reportFile, round, maxRounds };
 
-    const round = Math.max(1, Number(opts.round) || 1);
-    const maxRounds = Math.max(1, Number(opts.maxRounds) || DEFAULT_MAX_ROUNDS);
-    if (round > maxRounds) {
-      return {
-        ok: false,
-        status: 'BLOCKED',
-        reason: 'MAX_ROUNDS_EXCEEDED',
-        error: `Round ${round} exceeds maxRounds ${maxRounds}; escalate remaining P0/P1 findings to the user`,
-        nextAction: 'Stop looping and summarize remaining P0/P1 findings and evidence for user decision.',
-      };
-    }
-    if (opts.prevDiffHash && opts.prevDiffHash === gitSnap.diffHash) {
-      return {
-        ok: false,
-        status: 'BLOCKED',
-        reason: 'NO_NEW_CHANGES_SINCE_LAST_ROUND',
-        error: `Current diffHash '${gitSnap.diffHash}' matches previous round; refusing empty re-review`,
-        nextAction: 'Apply real fixes and re-run local gates before submitting the next review round.',
-      };
-    }
+    function dispatch() {
+      if (round > maxRounds) {
+        return { ok: false, status: 'BLOCKED', reason: 'MAX_ROUNDS_EXCEEDED',
+          error: 'Round ' + round + ' exceeds maxRounds ' + maxRounds,
+          nextAction: 'Stop and present outstanding findings and evidence to the user.' };
+      }
+      if (!reviewing && !opts.task && !opts.prevFindings) {
+        return { ok: false, status: 'ERROR', reason: 'MISSING_TASK_OR_FINDINGS',
+          error: 'delegate requires --task <text> or --prev-findings <text-or-file>' };
+      }
+      const res = resolve(opts, transport);
+      if (!res.ok) return res;
+      const { self, peer } = res;
+      info.peer = peer;
 
-    const reviewId = opts.reviewId || makeTokenId('rev', round, new Date(runner.now()));
-    const reportFile = opts.reportFile || path.join(reportDir, `${reviewId}.md`);
-    const promptText = buildReviewPrompt({
-      reviewId,
-      reportFile,
-      round,
-      maxRounds,
-      gitSnap,
-      gitMode: opts.gitMode || 'worktree',
-      focus: opts.focus || '',
-      checks: opts.checks || '',
-      prevFixes: opts.prevFixes || '',
-    });
+      progress.stage = 'git_before';
+      const gitSnap = captureGitSnapshot(io, { cwd, baseRef: opts.baseRef });
+      if (!gitSnap.ok) return { ...gitSnap, status: 'ERROR' };
+      const mismatch = checkProject(self, gitSnap);
+      if (mismatch) return mismatch;
+      info[reviewing ? 'diffHash' : 'diffHashBefore'] = gitSnap.diffHash;
+      if (reviewing && opts.prevDiffHash === gitSnap.diffHash) {
+        return { ok: false, status: 'BLOCKED', reason: 'NO_NEW_CHANGES_SINCE_LAST_ROUND',
+          error: 'No new changes since the previous review.',
+          nextAction: 'Apply the fixes and run local checks before the next review.' };
+      }
 
-    if (opts.dryRun) {
-      return capOutputEnvelope({
-        ok: true,
-        status: 'PASS',
-        reason: 'DRY_RUN_READY',
-        dryRun: true,
-        reviewId,
-        reportFile,
-        round,
-        maxRounds,
-        self: res.self,
-        peer: res.peer,
-        diffHash: gitSnap.diffHash,
-        prompt: promptText,
+      let prevFindings = opts.prevFindings || '';
+      if (!reviewing && prevFindings && fs.existsSync(prevFindings)) {
+        prevFindings = io.readFile(prevFindings) || prevFindings;
+      }
+      const promptText = reviewing
+        ? buildReviewPrompt({ ...opts, ...info, gitSnap })
+        : buildDelegatePrompt({ ...opts, ...info, gitSnap, prevFindings });
+      if (opts.dryRun) {
+        return { ok: true, status: 'PASS', reason: 'DRY_RUN_READY', dryRun: true, self, prompt: promptText };
+      }
+
+      progress.stage = 'lock';
+      return withPeerLock(peer, () => {
+        const wait = dispatchAndWait({
+          runner: io, backend: transport, self, peer, promptText, ...protocol, expectedId: id,
+          reportFile, deadline, progress, freshSession: opts.freshSession,
+          readLines: Number(opts.readLines ?? DEFAULT_READ_LINES),
+          agyGraceMs: opts.agyGraceMs, agyPollMs: opts.agyPollMs,
+        });
+        if (!wait.ok) return wait;
+        progress.stage = 'git_after';
+        const after = captureGitSnapshot(io, { cwd, baseRef: opts.baseRef });
+        if (!after.ok) return { ...after, status: 'ERROR' };
+        progress.stage = 'parsed';
+        const { outcome } = wait;
+        const report = {
+          reportSource: outcome.source,
+          reportPreview: trimString(stripAnsi(outcome.reportText || ''), MAX_REPORT_PREVIEW_CHARS),
+        };
+        if (reviewing) {
+          const mutation = detectWorkspaceMutation(gitSnap, after);
+          const result = verdictResult(outcome);
+          return {
+            ...report, ...result, workspaceMutated: mutation.mutated,
+            ...(mutation.mutated ? {
+              ok: false, status: 'ERROR', reason: 'REVIEWER_MUTATED_WORKSPACE', mutationDetails: mutation,
+              nextAction: 'The shared workspace changed during review. Inspect git diff and git status before continuing.',
+            } : {}),
+          };
+        }
+        return {
+          ...report, ...handoffResult(outcome), diffHashAfter: after.diffHash,
+          changesObserved: after.diffHash !== gitSnap.diffHash,
+        };
       });
     }
 
-    const waitRes = waitAndResolveOutcome({
-      runner,
-      peer: res.peer,
-      promptText,
-      idKey: 'REVIEW_ID',
-      expectedId: reviewId,
-      verdictKey: 'VERDICT',
-      allowedValues: ['APPROVE', 'REJECT'],
-      reportFile,
-      timeoutMs: Number(opts.timeoutMs) || DEFAULT_TIMEOUT_MS,
-      freshSession: Boolean(opts.freshSession),
-      readLines: Number(opts.readLines) || DEFAULT_READ_LINES,
-      agyGraceMs: opts.agyGraceMs ?? AGY_IDLE_SETTLE_GRACE_MS,
-      agyPollMs: opts.agyPollMs ?? AGY_IDLE_POLL_INTERVAL_MS,
-    });
-
-    if (!waitRes.ok) {
-      return capOutputEnvelope({
-        ok: false,
-        status: waitRes.status,
-        reason: waitRes.reason,
-        reviewId,
-        reportFile,
-        round,
-        maxRounds,
-        peer: res.peer,
-        diffHash: gitSnap.diffHash,
-        error: waitRes.error,
-        peerStatusAfter: waitRes.peerStatusAfter || null,
-        terminalTail: waitRes.terminalTail || null,
-        nextAction: waitRes.nextAction,
-      });
+    let result;
+    try {
+      result = dispatch();
+    } catch (error) {
+      if (error instanceof DeadlineExceeded) {
+        result = { ok: false, status: 'TIMEOUT', reason: 'TIMEOUT', error: 'Deadline expired during ' + progress.stage + '.' };
+      } else if (error.syscall || error instanceof ReportError) {
+        result = { ok: false, status: 'ERROR', reason: 'IO_FAILED', error: error.message };
+      } else {
+        throw error;
+      }
     }
-
-    const afterSnap = captureGitSnapshot(runner, { cwd, baseRef: opts.baseRef || null });
-    const mutation = detectWorkspaceMutation(gitSnap, afterSnap);
-    const filtered = Boolean(waitRes.outcome.filtered);
-    const verdict = waitRes.outcome.ok ? waitRes.outcome.value : (filtered ? 'FILTERED' : 'UNKNOWN');
-
-    const statusOut = mutation.mutated
-      ? 'ERROR'
-      : (filtered ? 'BLOCKED' : (verdict === 'APPROVE' ? 'PASS' : (verdict === 'REJECT' ? 'FAIL' : 'UNKNOWN')));
-    const reasonOut = mutation.mutated
-      ? 'REVIEWER_MUTATED_WORKSPACE'
-      : (filtered
-        ? 'PEER_OUTPUT_FILTERED'
-        : (verdict === 'APPROVE'
-          ? 'REVIEW_APPROVED'
-          : (verdict === 'REJECT' ? 'REVIEW_REJECTED_P0_P1' : 'VERDICT_UNPARSEABLE_OR_STALE')));
-
-    return capOutputEnvelope({
-      ok: statusOut === 'PASS',
-      status: statusOut,
-      reason: reasonOut,
-      verdict,
-      reviewId,
-      reportFile,
-      reportSource: waitRes.outcome.source,
-      round,
-      maxRounds,
-      elapsedMs: waitRes.elapsedMs,
-      peer: res.peer,
-      diffHash: gitSnap.diffHash,
-      workspaceMutated: mutation.mutated,
-      ...(mutation.mutated ? { mutationDetails: mutation } : {}),
-      reportPreview: trimString(stripAnsi(waitRes.outcome.reportText || ''), MAX_REPORT_PREVIEW_CHARS),
-      nextAction: mutation.mutated
-        ? 'STOP: Verifier modified the shared workspace! Inspect git diff/status immediately and escalate to user.'
-        : (filtered
-          ? `Peer output was filtered by safety classifier; switch to neutral QA phrasing, split scope, or start a fresh peer session before retrying.`
-          : (verdict === 'APPROVE'
-            ? 'Review approved (P0=0, P1=0). Summarize results for user to approve commit/push.'
-            : (verdict === 'REJECT'
-              ? `Read full report at ${reportFile}, fix verified P0/P1 issues, re-run local gates, and re-submit round ${round + 1}/${maxRounds}.`
-              : `Could not verify REVIEW_ID '${reviewId}' + VERDICT in report/terminal; inspect '${reportFile}' and peer pane '${res.peer.paneId}' manually.`))),
-    });
+    if (!result.ok && !result.nextAction && info.peer && (progress.promptState !== 'not_sent' || progress.stage === 'fresh_session')) {
+      const pane = info.peer.paneId;
+      result.nextAction = 'Do not resend. Inspect with ' + transport.inspectCommand(pane) +
+        '. If working, use ' + transport.waitCommand(pane) + '. Recover with ' +
+        protocol.parseCommand + ' ' + protocol.flag + ' ' + id + ' --pane ' + pane + '. Recheck Git before accepting.';
+    }
+    return capOutputEnvelope({ ...info, ...progress, elapsedMs: runner.now() - startedAt, ...result });
   }
 
-  function delegate(opts = {}) {
-    const res = resolve(opts);
-    if (!res.ok) return res;
-    const gitSnap = captureGitSnapshot(runner, { cwd, baseRef: opts.baseRef || null });
-    if (!gitSnap.ok) return { ok: false, status: 'ERROR', ...gitSnap };
+  const review = opts => runTask('review', opts);
+  const delegate = opts => runTask('delegate', opts);
 
-    const round = Math.max(1, Number(opts.round) || 1);
-    const maxRounds = Math.max(1, Number(opts.maxRounds) || DEFAULT_MAX_ROUNDS);
-    if (round > maxRounds) {
-      return {
-        ok: false,
-        status: 'BLOCKED',
-        reason: 'MAX_ROUNDS_EXCEEDED',
-        error: `Round ${round} exceeds maxRounds ${maxRounds}`,
-        nextAction: 'Stop delegating and present current status to user.',
-      };
+  function verdictResult(outcome) {
+    if (outcome.filtered) return { ok: false, status: 'BLOCKED', reason: 'PEER_OUTPUT_FILTERED', verdict: 'FILTERED' };
+    if (outcome.value === 'APPROVE') {
+      return { ok: true, status: 'PASS', reason: 'REVIEW_APPROVED', verdict: 'APPROVE',
+        nextAction: 'Verify the report and summarize the results. Do not commit or push automatically.' };
     }
-
-    let prevFindings = opts.prevFindings || '';
-    if (prevFindings && fs.existsSync(prevFindings)) {
-      prevFindings = runner.readFile(prevFindings) || prevFindings;
+    if (outcome.value === 'REJECT') {
+      return { ok: false, status: 'FAIL', reason: 'REVIEW_REJECTED_P0_P1', verdict: 'REJECT',
+        nextAction: 'Inspect the report. Address confirmed P0/P1 issues and rerun checks within the round limit.' };
     }
-    const task = opts.task || '';
-    if (!task && !prevFindings) {
-      return {
-        ok: false,
-        status: 'ERROR',
-        reason: 'MISSING_TASK_OR_FINDINGS',
-        error: 'delegate requires --task <text> or --prev-findings <text-or-file>',
-      };
-    }
-
-    const handoffId = opts.handoffId || makeTokenId('hnd', round, new Date(runner.now()));
-    const reportFile = opts.reportFile || path.join(reportDir, `${handoffId}.md`);
-    const promptText = buildDelegatePrompt({
-      handoffId,
-      reportFile,
-      round,
-      maxRounds,
-      gitSnap,
-      task,
-      prevFindings,
-    });
-
-    if (opts.dryRun) {
-      return capOutputEnvelope({
-        ok: true,
-        status: 'PASS',
-        reason: 'DRY_RUN_READY',
-        dryRun: true,
-        handoffId,
-        reportFile,
-        round,
-        maxRounds,
-        self: res.self,
-        peer: res.peer,
-        diffHashBefore: gitSnap.diffHash,
-        prompt: promptText,
-      });
-    }
-
-    const waitRes = waitAndResolveOutcome({
-      runner,
-      peer: res.peer,
-      promptText,
-      idKey: 'HANDOFF_ID',
-      expectedId: handoffId,
-      verdictKey: 'STATUS',
-      allowedValues: ['READY_FOR_REVIEW', 'BLOCKED'],
-      reportFile,
-      timeoutMs: Number(opts.timeoutMs) || DEFAULT_TIMEOUT_MS,
-      freshSession: Boolean(opts.freshSession),
-      readLines: Number(opts.readLines) || DEFAULT_READ_LINES,
-      agyGraceMs: opts.agyGraceMs ?? AGY_IDLE_SETTLE_GRACE_MS,
-      agyPollMs: opts.agyPollMs ?? AGY_IDLE_POLL_INTERVAL_MS,
-    });
-
-    if (!waitRes.ok) {
-      return capOutputEnvelope({
-        ok: false,
-        status: waitRes.status,
-        reason: waitRes.reason,
-        handoffId,
-        reportFile,
-        round,
-        maxRounds,
-        peer: res.peer,
-        error: waitRes.error,
-        peerStatusAfter: waitRes.peerStatusAfter || null,
-        terminalTail: waitRes.terminalTail || null,
-        nextAction: waitRes.nextAction,
-      });
-    }
-
-    const afterSnap = captureGitSnapshot(runner, { cwd, baseRef: opts.baseRef || null });
-    const handoffStatus = waitRes.outcome.ok ? waitRes.outcome.value : 'UNKNOWN';
-    const statusOut = handoffStatus === 'READY_FOR_REVIEW'
-      ? 'PASS'
-      : (handoffStatus === 'BLOCKED' ? 'BLOCKED' : 'UNKNOWN');
-
-    return capOutputEnvelope({
-      ok: statusOut === 'PASS',
-      status: statusOut,
-      reason: handoffStatus === 'READY_FOR_REVIEW'
-        ? 'DEVELOPER_READY_FOR_REVIEW'
-        : (handoffStatus === 'BLOCKED' ? 'DEVELOPER_BLOCKED' : 'HANDOFF_UNPARSEABLE_OR_STALE'),
-      handoffStatus,
-      handoffId,
-      reportFile,
-      reportSource: waitRes.outcome.source,
-      round,
-      maxRounds,
-      elapsedMs: waitRes.elapsedMs,
-      peer: res.peer,
-      diffHashBefore: gitSnap.diffHash,
-      diffHashAfter: afterSnap.ok ? afterSnap.diffHash : null,
-      changesObserved: afterSnap.ok ? afterSnap.diffHash !== gitSnap.diffHash : null,
-      reportPreview: trimString(stripAnsi(waitRes.outcome.reportText || ''), MAX_REPORT_PREVIEW_CHARS),
-      nextAction: handoffStatus === 'READY_FOR_REVIEW'
-        ? `Perform independent read-only review of the changes (see ${reportFile}); if P0/P1 exist, run delegate round ${round + 1}/${maxRounds}.`
-        : `Developer reported ${handoffStatus}; inspect ${reportFile} and peer pane '${res.peer.paneId}'.`,
-    });
+    return { ok: false, status: 'UNKNOWN', reason: 'VERDICT_UNPARSEABLE_OR_STALE', verdict: 'UNKNOWN' };
   }
 
-  function parseVerdict(opts = {}) {
-    if (!opts.reviewId) {
-      return { ok: false, status: 'ERROR', reason: 'MISSING_REVIEW_ID', error: 'Pass --review-id <id>' };
+  function handoffResult(outcome) {
+    if (outcome.filtered) return { ok: false, status: 'BLOCKED', reason: 'PEER_OUTPUT_FILTERED', handoffStatus: 'UNKNOWN' };
+    if (outcome.value === 'READY_FOR_REVIEW') {
+      return { ok: true, status: 'PASS', reason: 'DEVELOPER_READY_FOR_REVIEW', handoffStatus: 'READY_FOR_REVIEW',
+        nextAction: 'Perform an independent read-only review of the changes.' };
     }
-    const outcome = resolveOutcomeFromChannels({
-      runner,
-      idKey: 'REVIEW_ID',
-      expectedId: opts.reviewId,
-      verdictKey: 'VERDICT',
-      allowedValues: ['APPROVE', 'REJECT'],
-      reportFile: opts.reportFile || null,
-      paneId: opts.pane || null,
-      readLines: Number(opts.readLines) || DEFAULT_READ_LINES,
-    });
-    const filtered = Boolean(outcome.filtered);
-    const verdict = outcome.ok ? outcome.value : (filtered ? 'FILTERED' : 'UNKNOWN');
+    if (outcome.value === 'BLOCKED') {
+      return { ok: false, status: 'BLOCKED', reason: 'DEVELOPER_BLOCKED', handoffStatus: 'BLOCKED' };
+    }
+    return { ok: false, status: 'UNKNOWN', reason: 'HANDOFF_UNPARSEABLE_OR_STALE', handoffStatus: 'UNKNOWN' };
+  }
+
+  function recover(mode, opts) {
+    const protocol = protocols[mode];
+    const { idField, idKey, flag } = protocol;
+    const expectedId = opts[idField];
+    if (!expectedId) {
+      return { ok: false, status: 'ERROR', reason: 'MISSING_' + idKey, error: 'Pass ' + flag + ' <id>' };
+    }
+    const info = { [idField]: expectedId, reportFile: opts.reportFile || null };
+    let outcome;
+    try {
+      outcome = resolveOutcomeFromChannels({
+        runner, read: readForRecovery, ...protocol, expectedId,
+        reportFile: info.reportFile,
+        paneId: opts.pane || null,
+        readLines: Number(opts.readLines ?? DEFAULT_READ_LINES),
+      });
+    } catch (error) {
+      if (!error.syscall && !(error instanceof ReportError)) throw error;
+      return { ...info, ok: false, status: 'ERROR', reason: 'IO_FAILED', error: error.message };
+    }
+    if (outcome.source === 'read_error') {
+      const { reportText, ...failure } = outcome;
+      return capOutputEnvelope({ ...info, ...failure });
+    }
     return capOutputEnvelope({
-      ok: verdict === 'APPROVE',
-      status: filtered ? 'BLOCKED' : (verdict === 'APPROVE' ? 'PASS' : (verdict === 'REJECT' ? 'FAIL' : 'UNKNOWN')),
-      reason: filtered
-        ? 'PEER_OUTPUT_FILTERED'
-        : (verdict === 'APPROVE' ? 'REVIEW_APPROVED' : (verdict === 'REJECT' ? 'REVIEW_REJECTED_P0_P1' : 'VERDICT_UNPARSEABLE_OR_STALE')),
-      verdict,
-      reviewId: opts.reviewId,
-      reportFile: opts.reportFile || null,
+      ...info, ...(mode === 'review' ? verdictResult(outcome) : handoffResult(outcome)),
       reportSource: outcome.source,
       reportPreview: trimString(stripAnsi(outcome.reportText || ''), MAX_REPORT_PREVIEW_CHARS),
     });
   }
 
-  function parseHandoff(opts = {}) {
-    if (!opts.handoffId) {
-      return { ok: false, status: 'ERROR', reason: 'MISSING_HANDOFF_ID', error: 'Pass --handoff-id <id>' };
-    }
-    const outcome = resolveOutcomeFromChannels({
-      runner,
-      idKey: 'HANDOFF_ID',
-      expectedId: opts.handoffId,
-      verdictKey: 'STATUS',
-      allowedValues: ['READY_FOR_REVIEW', 'BLOCKED'],
-      reportFile: opts.reportFile || null,
-      paneId: opts.pane || null,
-      readLines: Number(opts.readLines) || DEFAULT_READ_LINES,
-    });
-    const handoffStatus = outcome.ok ? outcome.value : 'UNKNOWN';
-    return capOutputEnvelope({
-      ok: handoffStatus === 'READY_FOR_REVIEW',
-      status: handoffStatus === 'READY_FOR_REVIEW' ? 'PASS' : (handoffStatus === 'BLOCKED' ? 'BLOCKED' : 'UNKNOWN'),
-      reason: handoffStatus === 'READY_FOR_REVIEW'
-        ? 'DEVELOPER_READY_FOR_REVIEW'
-        : (handoffStatus === 'BLOCKED' ? 'DEVELOPER_BLOCKED' : 'HANDOFF_UNPARSEABLE_OR_STALE'),
-      handoffStatus,
-      handoffId: opts.handoffId,
-      reportFile: opts.reportFile || null,
-      reportSource: outcome.source,
-      reportPreview: trimString(stripAnsi(outcome.reportText || ''), MAX_REPORT_PREVIEW_CHARS),
-    });
-  }
+  const parseVerdict = opts => recover('review', opts);
+  const parseHandoff = opts => recover('delegate', opts);
 
-  return { resolve, status, assign, review, delegate, parseVerdict, parseHandoff };
+  const commands = { resolve, status, assign, review, delegate, parseVerdict, parseHandoff };
+  function execute(command, opts = {}) {
+    const backendName = backend.name ?? null;
+    if (opts.freshSession && backendName === 'core' && (command === review || command === delegate)) {
+      return { ok: false, backend: backendName, promptState: 'not_sent', status: 'BLOCKED', reason: 'CORE_FRESH_SESSION_UNSUPPORTED',
+        error: 'Core can wrap /new as ordinary input. Start a fresh peer, check status, and target its --pane without --fresh-session.' };
+    }
+    for (const key of ['timeoutMs', 'readLines', 'agyPollMs', 'agyGraceMs', 'round', 'maxRounds']) {
+      if (opts[key] !== undefined && (!Number.isSafeInteger(Number(opts[key])) || Number(opts[key]) < (key === 'agyGraceMs' ? 0 : 1) || Number(opts[key]) > 2_147_483_647)) {
+        return { ok: false, backend: backendName, status: 'ERROR', reason: 'INVALID_LIMIT', error: key + ' must be a positive integer.' };
+      }
+    }
+    for (const key of ['reviewId', 'handoffId']) {
+      if (opts[key] !== undefined && !/^[a-zA-Z0-9_-][a-zA-Z0-9_.-]{0,127}$/.test(opts[key])) {
+        return { ok: false, backend: backendName, status: 'ERROR', reason: 'INVALID_ARGUMENT', error: 'Invalid ' + key };
+      }
+    }
+    return { backend: backendName, ...command(opts) };
+  }
+  return Object.fromEntries(Object.entries(commands).map(([key, fn]) => [key, opts => execute(fn, opts)]));
 }
 
-function parseCliArgs(argv) {
-  const [subcmd, ...rest] = argv;
+function parseCliArgs([subcmd, ...args]) {
+  if (!subcmd || ['--help', 'help'].includes(subcmd)) return { subcmd, opts: { help: true } };
+  const options = {};
+  for (const name of [
+    'tab', 'workspace', 'pane', 'agent-name', 'peer-kind', 'base-ref', 'role', 'round',
+    'max-rounds', 'git-mode', 'checks', 'focus', 'prev-fixes', 'prev-diff-hash', 'timeout-ms',
+    'task', 'prev-findings', 'review-id', 'report-file', 'handoff-id', 'read-lines',
+    'agy-grace-ms', 'agy-poll-ms',
+  ]) options[name] = { type: 'string', multiple: true };
+  for (const name of ['dry-run', 'fresh-session', 'help']) options[name] = { type: 'boolean', multiple: true };
+  const { values } = parseArgs({ args, options, strict: true, allowPositionals: false });
   const opts = {};
-  const boolFlags = new Set(['dry-run', 'fresh-session', 'help']);
-  for (let i = 0; i < rest.length; i += 1) {
-    const tok = rest[i];
-    if (!tok.startsWith('--')) continue;
-    const rawKey = tok.slice(2);
-    const camel = rawKey.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-    if (boolFlags.has(rawKey)) {
-      opts[camel] = true;
-    } else if (i + 1 < rest.length) {
-      opts[camel] = rest[++i];
-    } else {
-      opts[camel] = true;
-    }
+  for (const [name, entries] of Object.entries(values)) {
+    if (entries.length !== 1 || !String(entries[0]).trim()) throw new Error('Supply --' + name + ' once, with a nonempty value.');
+    opts[name.replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = entries[0];
   }
   return { subcmd, opts };
 }
@@ -1277,6 +985,11 @@ function usage() {
     ok: true,
     status: 'PASS',
     cli: 'herdr-review-loop',
+    backends: {
+      core: 'HC_TERMINAL_ID. Same local directory and space. Use --pane t2, --agent-name, or --tab <id>. Only idle peers accept prompts.',
+      tui: 'HERDR_ENV=1 and HERDR_PANE_ID. Use --pane w1:p2 or --tab <exact-label> in the same workspace and directory. --fresh-session is TUI only.',
+    },
+    dispatch: 'Timeout in milliseconds covers discovery, Git, send, wait and read. On unconfirmed or sent, recover by ID and report file without resending.',
     commands: [
       'resolve [--tab <label>] [--workspace <id|label>] [--pane <id>] [--agent-name <name>] [--peer-kind auto|codex|agy|any]',
       'status [--tab <label>] [--pane <id>] [--base-ref <ref>]',
@@ -1290,7 +1003,15 @@ function usage() {
 }
 
 function main() {
-  const { subcmd, opts } = parseCliArgs(process.argv.slice(2));
+  let parsed;
+  try {
+    parsed = parseCliArgs(process.argv.slice(2));
+  } catch (error) {
+    console.log(JSON.stringify({ ok: false, status: 'ERROR', reason: 'INVALID_ARGUMENT', error: error.message }));
+    process.exitCode = 1;
+    return;
+  }
+  const { subcmd, opts } = parsed;
   if (!subcmd || subcmd === 'help' || subcmd === '--help' || opts.help) {
     console.log(JSON.stringify(usage(), null, 2));
     process.exit(0);
@@ -1323,7 +1044,7 @@ function main() {
       out = { ok: false, status: 'ERROR', reason: `UNKNOWN_SUBCOMMAND:${subcmd}`, usage: usage().commands };
   }
   console.log(JSON.stringify(out, null, 2));
-  process.exit(out.ok ? 0 : 1);
+  process.exitCode = out.ok ? 0 : 1;
 }
 
 function isDirectCliInvocation() {
