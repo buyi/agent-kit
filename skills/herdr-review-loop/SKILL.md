@@ -3,7 +3,19 @@ name: herdr-review-loop
 description: 在 Herdr Core（hc、Herdr App）或旧 Herdr TUI（herdr）里，让 AGY 与 Codex 在同一项目中分工开发和只读评审。适用于“让精简 Codex 审”“双模型循环”“随机互换开发验收”“提审、打回修复、超时找回报告”等请求。开发方和验收方可以互换，按 P0/P1 最多迭代 3 轮，默认只在本地工作。
 ---
 
-# Herdr 双 Agent 开发与评审
+# Herdr 开发与评审
+
+## Giddy 四角色双路验收
+
+已配置本地启动器的机器，在四个受管终端之外运行 `giddy-review p0p1 --platform android --device real --dry-run` 预检。只有用户明确要求开始验收才运行 `giddy-review p0p1 --platform android --device real`。它复用已绑定的 Herdr Core 终端和原会话，启动时需要干净的本地 main。命令不会切分支、批准旧任务、自动提交或发布。
+
+只验 Android 真机。双端条目只查 Android 侧，禁止修改双端共享状态。开发核实主分支 APK，UI 和 QA 依次独立实测，Codex 只读检查。P0/P1 打回开发出新包，两路复测后重新提审。UI 和 QA 报告必须含真机型号、系统版本和取证依据。由 Agent 用 ADB 确认设备，控制器校验回执，检察官独立核验证据。实际修复且通过后才派 UI 同步指定表格的 Android 状态。最多三轮，每步一小时。验收方 AGY 的只读职责靠指令和 Git 快照约束，无法阻止越权修改。
+
+用 `giddy-review status` 查看 runId 和回执。超时先核对原结果，`giddy-review resume --run-id ID` 不重发待确认的任务。出现身份或工作区冲突时，人工核对后可用 `giddy-review abandon --run-id ID` 停止跟踪，保留证据和进程。底层命令为 `node scripts/herdr-review-loop.mjs team help`，配置和验收链接只保存在用户本机。
+
+如果开发因外部依赖报 `BLOCKED`，仍有一份可验证的本地修复包，保留原裁定和未验清单。先核对本地差异归属、原始回执、真机与新包 SHA-256。确认前一轮已停止后，可用 `giddy-review run --platform android --device real --build "$APK_ID" --task "$SCOPE" --max-rounds 1 --timeout-ms 7200000 --dry-run` 预览。用实际包号和任务范围，附上独立验收所需的证据路径。去掉 `--dry-run` 只进行 UI、QA 和只读评审，不派发开发或回填。两项设备参数必须成对使用。能定位的 P0/P1 可以先打回，未验项始终阻止通过。
+
+## 双 Agent 模式
 
 每轮只有一个开发方可以改代码。另一方只读验收。先确认用户要求的是提审还是派发开发任务。用户只问用法、配置或可用性时，只运行只读命令或 `--dry-run`。
 

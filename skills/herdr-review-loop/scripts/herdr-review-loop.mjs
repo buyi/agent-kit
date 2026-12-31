@@ -69,9 +69,9 @@ export function makeTokenId(prefix, round = 1, now = new Date()) {
   return `${prefix}-${stamp}-r${round}-${rand}`;
 }
 
-function runCli(command, args, { cwd, timeoutMs = 30_000 } = {}) {
+function runCli(command, args, { cwd, input, timeoutMs = 30_000 } = {}) {
   const res = cp.spawnSync(command, args, {
-    cwd,
+    cwd, input,
     encoding: 'utf8',
     timeout: timeoutMs,
     killSignal: 'SIGKILL',
@@ -90,6 +90,7 @@ export function defaultRunner() {
   return {
     herdr: (args, opts) => runCli('herdr', args, opts),
     hc: (args, opts) => runCli('hc', args, opts),
+    app: (args, opts) => runCli('herdr-app', args, opts),
     git: (args, opts) => runCli('git', args, { timeoutMs: 15_000, ...opts }),
     exists: file => fs.lstatSync(file, { throwIfNoEntry: false }) !== undefined,
     prepareReport: file => fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 }),
@@ -991,6 +992,7 @@ function usage() {
     },
     dispatch: 'Timeout in milliseconds covers discovery, Git, send, wait and read. On unconfirmed or sent, recover by ID and report file without resending.',
     commands: [
+      'team help   Four pinned Herdr Core roles. Run from a separate operator terminal.',
       'resolve [--tab <label>] [--workspace <id|label>] [--pane <id>] [--agent-name <name>] [--peer-kind auto|codex|agy|any]',
       'status [--tab <label>] [--pane <id>] [--base-ref <ref>]',
       'assign [--role random|self-dev|peer-dev] [--tab <label>] [--pane <id>] [--dry-run]',
@@ -1057,5 +1059,12 @@ function isDirectCliInvocation() {
 }
 
 if (isDirectCliInvocation()) {
-  main();
+  if (process.argv[2] === 'team') {
+    const { teamCli } = await import('./team.mjs');
+    const result = teamCli(process.argv.slice(3), { ...defaultRunner(), progress:line => console.error(line) });
+    console.log(JSON.stringify(result, null, 2));
+    process.exitCode = result.ok ? 0 : 1;
+  } else {
+    main();
+  }
 }

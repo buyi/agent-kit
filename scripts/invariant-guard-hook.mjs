@@ -303,10 +303,10 @@ export function handleHookPayload(payload, options = {}) {
     if (event === "PreToolUse") {
       const tc = payload.toolCall || {};
       const toolName = tc.name || "";
-      if (toolName !== "edit_file" && toolName !== "write_file") return {};
+      if (toolName !== "edit_file" && toolName !== "write_file") return { decision: "allow" };
       const { filePath, codeText } = extractOutgoingCodeText(toolName, tc.args || {});
       const hit = inspectProductionEdit(filePath, codeText);
-      if (!hit) return {};
+      if (!hit) return { decision: "allow" };
       return {
         decision: "deny",
         reason: hit.reason,
